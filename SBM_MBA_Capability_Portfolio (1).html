@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SBM MBA · Capability Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#2957A4;--blue-dark:#1B3A6E;--blue-mid:#3D6DBF;--blue-pale:#EBF1FB;--blue-faint:#F4F7FD;
+  --gold:#C9A84C;--gold-pale:#FBF5E6;--gold-light:#F0E0B0;
+  --ink:#1A1A2E;--ink-mid:#3D3D55;--ink-light:#6B6B88;
+  --rule:#DDE3EE;--surface:#FFFFFF;--bg:#F6F8FC;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+  --radius:12px;--radius-sm:8px;--shadow:0 2px 12px rgba(41,87,164,.09);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;font-size:15px;min-height:100vh}
+.site-header{background:var(--blue-dark);color:#fff;padding:0 40px;display:flex;align-items:center;gap:20px;height:64px;position:sticky;top:0;z-index:200;border-bottom:3px solid var(--gold)}
+.site-header .logo-text{font-family:var(--serif);font-size:20px;font-weight:500;letter-spacing:.02em;color:#fff}
+.site-header .logo-text span{color:var(--gold-light);font-style:italic}
+.site-header .tagline{font-size:12px;color:rgba(255,255,255,.6);margin-left:auto;letter-spacing:.06em;text-transform:uppercase}
+.header-badge{background:rgba(201,168,76,.18);border:1px solid rgba(201,168,76,.45);color:var(--gold-light);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:20px}
+.domain-nav-wrap{background:var(--surface);border-bottom:1px solid var(--rule);padding:0 40px;position:sticky;top:64px;z-index:190;box-shadow:var(--shadow);overflow-x:auto}
+.domain-nav{display:flex;gap:0;min-width:max-content}
+.domain-tab{display:flex;flex-direction:column;align-items:center;padding:14px 20px 12px;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;gap:4px}
+.domain-tab .tab-icon{font-size:18px;line-height:1}
+.domain-tab .tab-label{font-size:12px;font-weight:500;color:var(--ink-light);letter-spacing:.03em}
+.domain-tab:hover .tab-label{color:var(--blue)}
+.domain-tab:hover{background:var(--blue-faint);border-bottom-color:var(--rule)}
+.domain-tab.active{border-bottom-color:var(--blue)}
+.domain-tab.active .tab-label{color:var(--blue)}
+.page-wrap{max-width:1100px;margin:0 auto;padding:40px 40px 80px}
+.domain-page{display:none}
+.domain-page.active{display:block}
+.domain-hero{background:var(--blue-dark);border-radius:var(--radius);padding:48px 52px;margin-bottom:36px;position:relative;overflow:hidden}
+.domain-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(201,168,76,.12) 0%,transparent 65%);pointer-events:none}
+.domain-hero::after{content:'';position:absolute;right:-60px;top:-60px;width:280px;height:280px;border:1px solid rgba(201,168,76,.12);border-radius:50%;pointer-events:none}
+.domain-number{font-family:var(--mono);font-size:12px;color:var(--gold-light);letter-spacing:.15em;opacity:.8;margin-bottom:12px;display:block}
+.domain-hero h1{font-family:var(--serif);font-size:40px;font-weight:500;line-height:1.15;color:#fff;margin-bottom:18px;letter-spacing:-.01em}
+.domain-hero h1 em{color:var(--gold-light);font-style:italic}
+.domain-hero .intro-text{font-size:16px;line-height:1.7;color:rgba(255,255,255,.78);max-width:640px}
+.domain-po-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.po-tag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85);font-size:11px;font-weight:500;letter-spacing:.05em;padding:4px 12px;border-radius:20px;font-family:var(--mono)}
+.section-block{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);margin-bottom:24px;overflow:hidden}
+.section-header{display:flex;align-items:center;gap:14px;padding:20px 28px;border-bottom:1px solid var(--rule);cursor:pointer;user-select:none;transition:background .15s}
+.section-header:hover{background:var(--blue-faint)}
+.section-num{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--mono)}
+.section-title{font-family:var(--serif);font-size:19px;font-weight:500;color:var(--blue-dark);flex:1}
+.section-chevron{font-size:14px;color:var(--ink-light);transition:transform .25s}
+.section-block.open .section-chevron{transform:rotate(180deg)}
+.section-body{display:none;padding:28px 32px}
+.section-block.open .section-body{display:block}
+.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4px}
+.value-card{background:var(--blue-faint);border:1px solid rgba(41,87,164,.12);border-radius:var(--radius-sm);padding:18px 20px}
+.value-card .vc-icon{font-size:22px;margin-bottom:8px}
+.value-card h4{font-family:var(--serif);font-size:16px;font-weight:500;color:var(--blue-dark);margin-bottom:6px}
+.value-card p{font-size:13px;color:var(--ink-mid);line-height:1.6}
+.po-table{width:100%;border-collapse:collapse;margin-top:4px}
+.po-table th{text-align:left;font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-light);padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--rule)}
+.po-table td{padding:12px 16px;font-size:14px;border-bottom:1px solid var(--rule);vertical-align:top}
+.po-table tr:last-child td{border-bottom:none}
+.po-badge{display:inline-flex;align-items:center;background:var(--blue);color:#fff;font-size:11px;font-weight:500;font-family:var(--mono);padding:3px 10px;border-radius:12px;white-space:nowrap}
+.bi-grid{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.bi-item{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:var(--blue-faint);border-radius:var(--radius-sm);border-left:3px solid var(--blue)}
+.bi-check{color:var(--blue);font-size:15px;flex-shrink:0;margin-top:1px}
+.bi-text{font-size:14px;color:var(--ink-mid);line-height:1.6}
+.level-intro{font-size:14px;color:var(--ink-mid);line-height:1.65;margin-bottom:20px;padding:14px 18px;background:var(--gold-pale);border:1px solid var(--gold-light);border-radius:var(--radius-sm)}
+.levels-stack{display:flex;flex-direction:column;gap:0;border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden}
+.level-item{padding:0;border-bottom:1px solid var(--rule);cursor:pointer;transition:background .15s}
+.level-item:last-child{border-bottom:none}
+.level-header{display:flex;align-items:center;gap:14px;padding:16px 20px}
+.level-pip{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.level-name{font-weight:500;font-size:15px;flex:1}
+.level-tag{font-size:11px;font-family:var(--mono);letter-spacing:.08em;padding:3px 10px;border-radius:10px;font-weight:500}
+.level-desc{display:none;padding:0 20px 18px 44px;font-size:14px;color:var(--ink-mid);line-height:1.7}
+.level-item.open .level-desc{display:block}
+.level-item.open .level-header{padding-bottom:10px}
+.level-item.selected .level-header{background:rgba(41,87,164,.06)}
+.lvl-1 .level-pip{background:#C0392B}.lvl-1 .level-name{color:#922B21}.lvl-1 .level-tag{background:#FDECEA;color:#922B21}
+.lvl-2 .level-pip{background:#E67E22}.lvl-2 .level-name{color:#A04000}.lvl-2 .level-tag{background:#FEF5E7;color:#A04000}
+.lvl-3 .level-pip{background:#2E86AB}.lvl-3 .level-name{color:#1A5276}.lvl-3 .level-tag{background:#EBF5FB;color:#1A5276}
+.lvl-4 .level-pip{background:#27AE60}.lvl-4 .level-name{color:#1E8449}.lvl-4 .level-tag{background:#EAFAF1;color:#1E8449}
+.lvl-5 .level-pip{background:#6C3483}.lvl-5 .level-name{color:#6C3483}.lvl-5 .level-tag{background:#F5EEF8;color:#6C3483}
+.self-assess-submit{margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;border:none;border-radius:var(--radius-sm);padding:10px 22px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--sans);transition:background .15s,transform .1s}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-1px)}
+.btn-secondary{background:transparent;color:var(--blue);border:1px solid var(--blue);border-radius:var(--radius-sm);padding:10px 22px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--sans);transition:all .15s}
+.btn-secondary:hover{background:var(--blue-faint)}
+.selected-level-display{font-size:13px;color:var(--ink-light);font-style:italic}
+.prompt-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+.prompt-card{border:1px solid var(--rule);border-radius:var(--radius-sm);padding:18px 20px;transition:border-color .2s,box-shadow .2s;cursor:pointer}
+.prompt-card:hover{border-color:var(--blue);box-shadow:var(--shadow)}
+.prompt-card .pc-num{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:500;letter-spacing:.1em;margin-bottom:8px}
+.prompt-card p{font-size:14px;color:var(--ink-mid);line-height:1.65}
+.prompt-textarea{width:100%;margin-top:16px;padding:14px 16px;border:1px solid var(--rule);border-radius:var(--radius-sm);font-family:var(--sans);font-size:14px;color:var(--ink);resize:vertical;min-height:100px;transition:border-color .2s;background:var(--bg)}
+.prompt-textarea:focus{outline:none;border-color:var(--blue);background:#fff}
+.evidence-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.ev-cat{border:1.5px dashed var(--rule);border-radius:var(--radius-sm);padding:16px;text-align:center;cursor:pointer;transition:all .2s}
+.ev-cat:hover{border-color:var(--blue);background:var(--blue-faint)}
+.ev-cat.selected{border-color:var(--blue);background:var(--blue-faint);border-style:solid}
+.ev-cat .ec-icon{font-size:22px;margin-bottom:6px}
+.ev-cat .ec-name{font-size:13px;font-weight:500;color:var(--ink-mid)}
+.ev-cat .ec-code{font-family:var(--mono);font-size:11px;color:var(--ink-light)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.form-group label{font-size:12px;font-weight:500;color:var(--ink-mid);letter-spacing:.04em;text-transform:uppercase}
+.form-control{padding:10px 14px;border:1px solid var(--rule);border-radius:var(--radius-sm);font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--bg);transition:border-color .2s}
+.form-control:focus{outline:none;border-color:var(--blue);background:#fff}
+.evidence-guide{background:var(--blue-faint);border:1px solid rgba(41,87,164,.15);border-radius:var(--radius-sm);padding:14px 18px;margin-bottom:18px}
+.evidence-guide h4{font-size:13px;font-weight:500;color:var(--blue-dark);margin-bottom:8px}
+.evidence-guide ul{list-style:none;padding:0}
+.evidence-guide ul li{font-size:13px;color:var(--ink-mid);padding:3px 0 3px 16px;position:relative;line-height:1.55}
+.evidence-guide ul li::before{content:'→';position:absolute;left:0;color:var(--blue);font-size:12px}
+.rubric-table{width:100%;border-collapse:collapse}
+.rubric-table th{padding:10px 14px;background:var(--blue-dark);color:#fff;font-size:12px;font-weight:500;letter-spacing:.05em;text-align:left}
+.rubric-table td{padding:12px 14px;font-size:13px;color:var(--ink-mid);border:1px solid var(--rule);vertical-align:top;line-height:1.55}
+.rubric-table tr:nth-child(even) td{background:var(--bg)}
+.rubric-level-badge{font-size:11px;font-weight:500;font-family:var(--mono);padding:2px 8px;border-radius:8px;display:inline-block;margin-bottom:4px}
+.faculty-notes{margin-top:18px;display:flex;flex-direction:column;gap:14px}
+.faculty-note{background:var(--gold-pale);border-left:3px solid var(--gold);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 16px;font-size:13px;color:var(--ink-mid);line-height:1.6}
+.faculty-note strong{color:var(--ink);font-weight:500}
+.dev-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+.dev-card{border:1px solid var(--rule);border-radius:var(--radius-sm);padding:18px 20px}
+.dev-card h4{font-family:var(--serif);font-size:16px;font-weight:500;color:var(--blue-dark);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.dev-card h4 .dc-icon{font-size:18px}
+.dev-card ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.dev-card ul li{font-size:13px;color:var(--ink-mid);padding-left:16px;position:relative;line-height:1.55}
+.dev-card ul li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:11px;top:2px}
+.pb-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.pb-label{font-size:13px;color:var(--ink-mid);width:160px;flex-shrink:0}
+.pb-track{flex:1;height:6px;background:var(--rule);border-radius:3px;overflow:hidden}
+.pb-fill{height:100%;border-radius:3px;background:var(--blue)}
+.pb-val{font-size:12px;font-family:var(--mono);color:var(--ink-light);width:40px;text-align:right}
+.progress-bar-wrap{margin-top:20px;padding-top:20px;border-top:1px solid var(--rule)}
+.progress-bar-wrap h4{font-size:13px;font-weight:500;color:var(--ink-mid);margin-bottom:12px}
+.section-controls{display:flex;gap:10px;margin-bottom:16px;justify-content:flex-end}
+.ctrl-btn{font-size:12px;color:var(--blue);cursor:pointer;background:none;border:none;font-family:var(--sans);padding:4px 10px;border-radius:4px;transition:background .15s}
+.ctrl-btn:hover{background:var(--blue-faint)}
+@media(max-width:768px){
+  .site-header{padding:0 20px}.domain-nav-wrap{padding:0 16px}.page-wrap{padding:24px 20px 60px}
+  .domain-hero{padding:32px 28px}.domain-hero h1{font-size:30px}
+  .value-grid,.prompt-grid,.dev-grid,.evidence-cats,.form-row{grid-template-columns:1fr}
+  .section-body{padding:20px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="logo-text">SBM&nbsp;<span>MBA</span></div>
+  <div class="header-badge">Capability Portfolio</div>
+  <div class="tagline">CHRIST (Deemed to be University)</div>
+</header>
+<div class="domain-nav-wrap">
+  <nav class="domain-nav" role="tablist">
+    <div class="domain-tab active" onclick="switchDomain(0)" role="tab"><span class="tab-icon">⚙️</span><span class="tab-label">Business Problem Solving</span></div>
+    <div class="domain-tab" onclick="switchDomain(1)" role="tab"><span class="tab-icon">📊</span><span class="tab-label">Analytical Decision Making</span></div>
+    <div class="domain-tab" onclick="switchDomain(2)" role="tab"><span class="tab-icon">🧭</span><span class="tab-label">Leadership &amp; Influence</span></div>
+    <div class="domain-tab" onclick="switchDomain(3)" role="tab"><span class="tab-icon">💡</span><span class="tab-label">Innovation &amp; Entrepreneurship</span></div>
+    <div class="domain-tab" onclick="switchDomain(4)" role="tab"><span class="tab-icon">🔬</span><span class="tab-label">Research Capability</span></div>
+    <div class="domain-tab" onclick="switchDomain(5)" role="tab"><span class="tab-icon">🌐</span><span class="tab-label">Global Awareness</span></div>
+    <div class="domain-tab" onclick="switchDomain(6)" role="tab"><span class="tab-icon">🌱</span><span class="tab-label">Sustainability</span></div>
+  </nav>
+</div>
+<main class="page-wrap">
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- DOMAIN 0: BUSINESS PROBLEM SOLVING -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="domain-page active" id="domain-0">
+  <div class="domain-hero">
+    <span class="domain-number">DOMAIN 01 · D1</span>
+    <h1>Business<br><em>Problem Solving</em></h1>
+    <p class="intro-text">The capacity to identify, frame, and resolve complex business challenges by drawing on functional knowledge, structured thinking, and contextual judgement. At SBM, this is the foundational capability that unifies all other domains — the engine through which knowledge becomes value.</p>
+    <div class="domain-po-tags"><span class="po-tag">PO1</span><span class="po-tag">PO2</span><span class="po-tag">PEO1</span><span class="po-tag">D1 · Business Acumen</span><span class="po-tag">D2 · Analytical Intelligence</span></div>
+  </div>
+  <div class="section-controls">
+    <button class="ctrl-btn" onclick="expandAll('domain-0')">Expand all</button>
+    <button class="ctrl-btn" onclick="collapseAll('domain-0')">Collapse all</button>
+  </div>
+  <!-- S1 -->
+  <div class="section-block open">
+    <div class="section-header" onclick="toggleSection(this)"><div class="section-num">1</div><div class="section-title">Domain Introduction</div><div class="section-chevron">▾</div></div>
+    <div class="section-body">
+      <p style="color:var(--ink-mid);line-height:1.75;margin-bottom:14px">Business Problem Solving is the discipline of navigating from an unclear, messy situation to a coherent diagnosis and actionable course of action. It encompasses problem recognition — noticing what is actually wrong, not just what looks wrong — diagnosis through structured frameworks, solution generation under constraints, decision-making under uncertainty, and implementation planning that accounts for organisational realities.</p>
+      <p style="color:var(--ink-mid);line-height:1.75;margin-bottom:14px">In the SBM MBA context, this capability is developed through case-based learning, live projects, and the Summer Internship, each of which places you in situations where the problem is yours to define before it can be solved. The transition from student to manager is precisely the transition from solving problems others have framed for you, to framing and solving problems that no one has yet named.</p>
+      <p style="color:var(--ink-mid);line-height:1.75">This domain sits at the intersection of Business Acumen (D1) and Analytical Intelligence (D2). It demands functional fluency, critical reasoning, communication skill, and the wisdom to know which tools apply to which situations.</p>
+    </div>
+  </div>
+  <!-- S2 -->
+  <div class="section-block">
+    <div class="section-header" onclick="toggleSection(this)"><div class="section-num">2</div><div class="section-title">Why Employers Value This Capability</div><div class="section-chevron">▾</div></div>
+    <div class="section-body">
+      <div class="value-grid">
+        <div class="value-card"><div class="vc-icon">🎯</div><h4>Day-1 Contribution</h4><p>Employers need graduates who can walk into a business situation, make sense of it quickly, and propose a credible path forward — without needing months of hand-holding.</p></div>
+        <div class="value-card"><div class="vc-icon">⚡</div><h4>Speed Under Ambiguity</h4><p>Real business problems rarely arrive with clean data and clear parameters. Firms prize those who can work effectively in ambiguous, time-pressured conditions.</p></div>
+        <div class="value-card"><div class="vc-icon">🔗</div><h4>Cross-functional Thinking</h4><p>The most valuable problem-solvers see across silos — connecting finance, operations, HR, and strategy — rather than optimising a single function in isolation.</p></div>
+        <div class="value-card"><div class="vc-icon">💬</div><h4>Communication of Solutions</h4><p>Insight has no value if it cannot be communicated. Employers demand rigour in the thinking AND clarity in the presentation to decision-makers.</p></div>
+        <div class="value-card"><div class="vc-icon">🔄</div><h4>Iterative Adaptation</h4><p>Initial solutions rarely survive contact with reality. Employers need those who treat implementation as a learning cycle, not a one-shot delivery.</p></div>
+        <div class="value-card"><div class="vc-icon">🏗️</div><h4>Structural Thinking</h4><p>Structured problem decomposition — MECE logic, issue trees, root-cause analysis — signals intellectual discipline that scales across every function and industry.</p></div>
+      </div>
+    </div>
+  </div>
+  <!-- S3 -->
+  <div class="section-block">
+    <div class="section-header" onclick="toggleSection(this)"><div class="section-num">3</div><div class="section-title">Connection to SBM MBA Outcomes</div><div class="section-chevron">▾</div></div>
+    <div class="section-body">
+      <table class="po-table">
+        <thead><tr><th>Programme Outcome</th><th>Connection to Business Problem Solving</th></tr></thead>
+        <tbody>
+          <tr><td><span class="po-badge">PO1</span></td><td>Directly activated — applying management knowledge and frameworks to diagnose and resolve real business problems is the primary expression of PO1.</td></tr>
+          <tr><td><span class="po-badge">PO2</span></td><td>Problem solving demands analytical and critical thinking: data interpretation, hypothesis-testing, root-cause analysis, and evidence-based recommendation.</td></tr>
+          <tr><td><span class="po-badge">PEO1</span></td><td>Graduates who can manage business must first be able to solve the problems that managing throws up. This capability is PEO1's most visible behavioural expression.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- S4 -->
+  <div class="section-block">
+    <div class="section-header" onclick="toggleSection(this)"><div class="section-num">4</div><div class="section-title">Behavioural Indicators</div><div class="section-chevron">▾</div></div>
+    <div class="section-body">
+      <p style="color:var(--ink-mid);font-size:14px;margin-bottom:16px">You are demonstrating this capability when you consistently exhibit these behaviours across multiple contexts:</p>
+      <div class="bi-grid">
+        <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Reframes vague complaints or symptoms into precise, actionable problem statements before attempting a solution.</span></div>
+        <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Applies structured frameworks (MECE logic, issue trees, root-cause analysis, SWOT, Porter's Five Forces) appropriately — choosing the tool for the context, not forcing context into the tool.</span></div>
+        <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Gathers and evaluates relevant data without collecting everything available — exercises judgement about what is sufficient.</span></div>
+        <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Generates multiple solution options before selecting one; stress-tests options against constraints and stakeholder realities.</span></div>
+        <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Communicates findings and recommendations with appropriate structure: clear headline, logical argument, actionable next steps, calibrated to the audience.</span></div>
+        <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Monitors implementation, adjusts course when the situation evolves, and documents what was learned for future problems.</span></div>
+      </div>
+    </div>
+  </div>
+  <!-- S5 -->
+  <div class="section-block">
+    <div class="section-header" onclick="toggleSection(this)"><div class="section-num">5</div><div class="section-title">Self-Assessment Framework</div><div class="section-chevron">▾</div></div>
+    <div class="section-body">
+      <div class="level-intro">📋 <strong>How to use this:</strong> Read each level carefully. Select the one that most honestly describes your <em>consistent, repeated behaviour</em> — not your best day or your ideal self. Your self-assessment will be reviewed by your faculty mentor at the start of each trimester. Click any level to read the full behavioural description.</div>
+      <div class="levels-stack" id="sa-0">
+        <div class="level-item lvl-1" onclick="toggleLevel(this,'sa-0')">
+          <div class="level-header"><div class="level-pip"></div><div class="level-name">Emerging</div><div class="level-tag">Level 1</div></div>
+          <div class="level-desc">You recognise that a problem exists but struggle to articulate it precisely. Your approach is largely intuitive or reactive — you tend to jump toward the first solution that comes to mind without systematically exploring alternatives. You are aware of frameworks like SWOT or root-cause analysis from coursework but are uncertain how and when to deploy them in real situations. When asked to present findings, your structure is unclear or your conclusion is buried. You benefit significantly from close guidance and worked examples to move forward.</div>
+        </div>
+        <div class="level-item lvl-2" onclick="toggleLevel(this,'sa-0')">
+          <div class="level-header"><div class="level-pip"></div><div class="level-name">Developing</div><div class="level-tag">Level 2</div></div>
+          <div class="level-desc">You can apply familiar frameworks to clearly defined problems with moderate support. Given a well-framed case study or assignment brief, you move through problem identification, analysis, and recommendation with reasonable coherence. However, when the situation is novel, ambiguous, or not pre-structured, you struggle to know where to start. You tend to apply frameworks mechanically rather than adapting them to context. Your communication of solutions is improving but still shows gaps in logical flow or audience calibration. You are beginning to notice when your initial problem frame needs revision.</div>
+        </div>
+        <div class="level-item lvl-3" onclick="toggleLevel(this,'sa-0')">
+          <div class="level-header"><div class="level-pip"></div><div class="level-name">Proficient</div><div class="level-tag">Level 3</div></div>
+          <div class="level-desc">You independently diagnose moderately complex problems in familiar domains. You move between inductive and deductive reasoning comfortably, adapt frameworks to context, and generate multiple solution options before selecting one you can defend with evidence. Your recommendations are logically structured and audience-aware. You handle ambiguity in known domains without significant disruption to your process. This is the level expected of a well-prepared MBA graduate entering their first professional role.</div>
+        </div>
+        <div class="level-item lvl-4" onclick="toggleLevel(this,'sa-0')">
+          <div class="level-header"><div class="level-pip"></div><div class="level-name">Advanced</div><div class="level-tag">Level 4</div></div>
+          <div class="level-desc">You operate effectively across unfamiliar domains and under genuine uncertainty. You anticipate second-order consequences, stress-test your own assumptions, and navigate trade-offs between competing stakeholder interests without losing analytical rigour. You integrate insights across functions — connecting a supply chain problem to a brand positioning implication — and do so visibly and persuasively. You coach others through their problem-solving process. You have a track record — with evidence — of solving problems that had real organisational impact.</div>
+        </div>
+        <div class="level-item lvl-5" onclick="toggleLevel(this,'sa-0')">
+          <div class="level-header"><div class="level-pip"></div><div class="level-name">Exemplary</div><div class="level-tag">Level 5</div></div>
+          <div class="level-desc">You not only solve complex problems but elevate the problem-solving capacity of teams and organisations around you. You design the frameworks others use. You identify systemic problems that no one had yet articulated. Your track record includes at least one high-stakes problem where your structured thinking materially changed an outcome. You are sought out as a thinking partner on difficult problems. Your portfolio contains evidence that would be credible to a senior professional or business leader, not just an academic assessor.</div>
+        </div>
+      </div>
+      <div class="self-assess-submit">
+        <button class="btn-primary" onclick="saveAssessment('sa-0','domain-0')">Save self-assessment</button>
+        <button class="btn-secondary" onclick="clearAssessment('sa-0')">Reset</button>
+        <span class="selected-level-display" id="sa-0-display">No level selected yet</span>
+      </div>
+    </div>
+  </div>
+  <!-- S6 -->
+  <div class="section-block">
+    <div class="section-header" onclick="toggleSection(this)"><div class="section-num">6</div><div class="section-title">Reflection Prompts</div><div class="section-chevron">▾</div></div>
+    <div class="section-body">
+      <p style="color:var(--ink-mid);font-size:14px;margin-bottom:16px">Select a prompt and write your reflection below. A strong reflection is specific, honest, and forward-looking — it names a real situation, not a hypothetical. Minimum 300 words for portfolio submission.</p>
+      <div class="prompt-grid">
+        <div class="prompt-card" onclick="selectPrompt(this,'rp-0','Describe a specific situation — from coursework, internship, or a club role — where you had to define a problem that was not clearly given to you. What did you do to understand what the problem actually was? What did you discover that surprised you?')"><div class="pc-num">PROMPT 01</div><p>Describe a situation where you had to define the problem itself — it was not given to you. What did you discover in that process?</p></div>
+        <div class="prompt-card" onclick="selectPrompt(this,'rp-0','Reflect on a time your first framing of a business problem turned out to be wrong. What made you realise this? How did you reframe it, and what did rethinking the problem change about your solution?')"><div class="pc-num">PROMPT 02</div><p>Reflect on a time your first reading of a problem turned out to be wrong. How did you discover this and what changed?</p></div>
+        <div class="prompt-card" onclick="selectPrompt(this,'rp-0','Describe a situation where you had multiple possible solutions but limited information to choose between them. How did you make the decision? Looking back, what would you do differently?')"><div class="pc-num">PROMPT 03</div><p>You had multiple plausible solutions but insufficient data to choose with certainty. How did you decide, and what did you learn?</p></div>
+        <div class="prompt-card" onclick="selectPrompt(this,'rp-0','Think about a complex business problem you studied or worked on. Which analytical framework did you use? Be honest — did you apply it because it fit the situation, or because it was familiar? What would a better-fitting approach have looked like?')"><div class="pc-num">PROMPT 04</div><p>Examine your framework choices honestly. Did you pick the tool that fit, or the tool you knew? What would better look like?</p></div>
+      </div>
+      <textarea class="prompt-textarea" id="rp-0" rows="6" placeholder="Select a prompt above to begin writing your reflection..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+        <button class="btn-primary" onclick="saveReflection('rp-0','domain-0')">Save reflection</button>
+        <span style="font-size:12px;color:var(--ink-light)" id="rp-0-count">0 words</span>
+      </div>
+    </div>
+  </div>
+  <!-- S7 -->
+  <div class="section-block">
+    <div class="section-header" onclick="toggleSection(this)"><div class="section-num">7</div><div class="section-title">Evidence Submission</div><div class="section-chevron">▾</div></div>
+    <div class="section-body">
+      <div class="evidence-guide"><h4>What counts as strong evidence for Business Problem Solving?</h4><ul>
+        <li>A case analysis or assignment where you defined the problem, applied a framework, and generated a structured recommendation</li>
+        <li>An internship or live project report where you solved a real organisational problem with visible impact</li>
+        <li>A competition entry (case competition, simulation) that required structured problem diagnosis under time pressure</li>
+        <li>A documented instance where you identified a problem no one had named — with evidence of the impact of naming it</li>
+      </ul></div>
+      <div class="evidence-cats">
+        <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">📄</div><div class="ec-name">Academic Output</div><div class="ec-code">E1</div></div>
+        <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🏢</div><div class="ec-name">Experiential Learning</div><div class="ec-code">E2</div></div>
+        <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🏆</div><div class="ec-name">Co-curricular</div><div class="ec-code">E3</div></div>
+        <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🪞</div><div class="ec-name">Reflective Practice</div><div class="ec-code">E4</div></div>
+        <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">⭐</div><div class="ec-name">External Recognition</div><div class="ec-code">E5</div></div>
+        <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🎓</div><div class="ec-name">Capstone / Integrative</div><div class="ec-code">E6</div></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Artifact title</label><input class="form-control" type="text" placeholder="e.g. IndiGo Case Analysis — T2 Strategy Module"></div>
+        <div class="form-group"><label>Trimester</label><select class="form-control"><option value="">Select trimester</option><option>Trimester 1</option><option>Trimester 2</option><option>Trimester 3</option><option>Trimester 4</option><option>Trimester 5</option><option>Trimester 6</option></select></div>
+      </div>
+      <div class="form-group"><label>Relevance note (100 words)</label><textarea class="form-control" rows="3" style="width:100%;padding:10px 14px;border:1px solid var(--rule);border-radius:var(--radius-sm);font-family:var(--sans);font-size:14px;background:var(--bg);resize:vertical" placeholder="Explain specifically which behavioural indicators this artifact demonstrates and at which level you believe it positions you..."></textarea></div>
+      <button class="btn-primary">Submit evidence for review</button>
+    </div>
+  </div>
+  <!-- S8 -->
+  <div class="section-block">
+    <div class="section-header" onclick="toggleSection(this)"><div class="section-num">8</div><div class="section-title">Faculty Review Section</div><div class="section-chevron">▾</div></div>
+    <div class="section-body">
+      <p style="color:var(--ink-mid);font-size:14px;margin-bottom:18px">Faculty advisors use the rubric below to score submitted evidence. The holistic level selected must represent the best-fit description of the evidence — not an average of sub-criteria. SLA: 5 working days from submission.</p>
+      <table class="rubric-table">
+        <thead><tr><th width="120">Level</th><th>What the faculty assessor looks for in the evidence</th></tr></thead>
+        <tbody>
+          <tr><td><span class="rubric-level-badge" style="background:#FDECEA;color:#922B21">Emerging</span></td><td>The student demonstrates awareness that a problem existed but does not show a structured process for defining or solving it. Frameworks are named but not meaningfully applied. No evidence of stakeholder or constraint awareness.</td></tr>
+          <tr><td><span class="rubric-level-badge" style="background:#FEF5E7;color:#A04000">Developing</span></td><td>The student applies one or more frameworks with some accuracy in a structured context. The problem definition is present but somewhat superficial. Multiple solutions are not explored. Communication is adequate but not audience-calibrated.</td></tr>
+          <tr><td><span class="rubric-level-badge" style="background:#EBF5FB;color:#1A5276">Proficient</span></td><td>The student demonstrates independent and coherent problem diagnosis. Frameworks are chosen and adapted to context. Multiple alternatives are considered and the selection is justified with evidence. Recommendations are structured, logical, and audience-appropriate.</td></tr>
+          <tr><td><span class="rubric-level-badge" style="background:#EAFAF1;color:#1E8449">Advanced</span></td><td>The student shows cross-functional integration, handles genuine ambiguity, and produces analysis credible in a professional setting. Trade-offs are explicitly addressed. Evidence is from a high-stakes or real organisational context with visible impact or influence.</td></tr>
+          <tr><td><span class="rubric-level-badge" style="background:#F5EEF8;color:#6C3483">Exemplary</span></td><td>The student demonstrates mastery that extends beyond solving the assigned problem — they reframe or elevate the problem itself, design the methodology others follow, or deliver impact that is verifiable and significant. Evidence would be credible to a senior professional audience.</td></tr>
+        </tbody>
+      </table>
+      <div class="faculty-notes">
+        <div class="faculty-note"><strong>Calibration note:</strong> A common over-scoring error is treating fluent framework citation as Proficient. The threshold is independent application in a real or realistic context — not accurate reproduction from a lecture.</div>
+        <div class="faculty-note"><strong>Evidence of impact:</strong> For Advanced and Exemplary, verifiable impact evidence is required. "The client approved our recommendation" is impact. "We made a recommendation" is not.</div>
+      </div>
+    </div>
+  </div>
+  <!-- S9 -->
+  <div class="section-block">
+    <div class="section-header" onclick="toggleSection(this)"><div class="section-num">9</div><div class="section-title">Development Recommendations</div><div class="section-chevron">▾</div></div>
+    <div class="section-body">
+      <div class="dev-grid">
+        <div class="dev-card"><h4><span class="dc-icon">📚</span> Academic pathways</h4><ul><li>Business Policy &amp; Strategy: deliberately apply issue-tree thinking before each case submission</li><li>Management Science: use quantitative models to stress-test solutions, not just to solve</li><li>Write a personal problem-solving protocol after each major assignment</li></ul></div>
+        <div class="dev-card"><h4><span class="dc-icon">🏢</span> Experiential pathways</h4><ul><li>Join or initiate at least one case competition per year — the time pressure is irreplaceable</li><li>During your internship, ask to observe a real business problem being worked on, not just deliver pre-assigned tasks</li><li>Request structured feedback from your SIP supervisor on your problem-diagnosis process</li></ul></div>
+        <div class="dev-card"><h4><span class="dc-icon">🛠️</span> Skill-building tools</h4><ul><li>Practice McKinsey-style hypothesis trees on newspaper business articles — 15 minutes per article</li><li>Barbara Minto's <em>The Pyramid Principle</em> — read and apply to every written deliverable</li><li>Case in Point (Cosentino) for structured case interview practice</li></ul></div>
+        <div class="dev-card"><h4><span class="dc-icon">🎓</span> Certifications &amp; external</h4><ul><li>KPMG Virtual Case Experience (free, structured, verifiable)</li><li>BCG Strategy &amp; Management online modules on Coursera</li><li>Participate in IIM/ISB national-level case competitions for external validation (E5 evidence)</li></ul></div>
+      </div>
+      <div class="progress-bar-wrap">
+        <h4>Typical progression timeline for this domain</h4>
+        <div class="pb-row"><span class="pb-label">Emerging → Developing</span><div class="pb-track"><div class="pb-fill" style="width:30%;background:#E67E22"></div></div><span class="pb-val">T1–T2</span></div>
+        <div class="pb-row"><span class="pb-label">Developing → Proficient</span><div class="pb-track"><div class="pb-fill" style="width:55%;background:#2E86AB"></div></div><span class="pb-val">T2–T3</span></div>
+        <div class="pb-row"><span class="pb-label">Proficient → Advanced</span><div class="pb-track"><div class="pb-fill" style="width:75%;background:#27AE60"></div></div><span class="pb-val">T4–T5</span></div>
+        <div class="pb-row"><span class="pb-label">Advanced → Exemplary</span><div class="pb-track"><div class="pb-fill" style="width:95%;background:#6C3483"></div></div><span class="pb-val">T5–T6</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- DOMAIN 1: ANALYTICAL DECISION MAKING -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="domain-page" id="domain-1">
+  <div class="domain-hero">
+    <span class="domain-number">DOMAIN 02 · D2</span>
+    <h1>Analytical<br><em>Decision Making</em></h1>
+    <p class="intro-text">The ability to gather, interpret, and synthesise quantitative and qualitative data to make well-reasoned decisions under conditions of uncertainty. In an era of information abundance, the competitive advantage is not access to data — it is the disciplined capacity to extract signal from noise and commit to a course of action with appropriate confidence.</p>
+    <div class="domain-po-tags"><span class="po-tag">PO2</span><span class="po-tag">PEO1</span><span class="po-tag">D2 · Analytical Intelligence</span></div>
+  </div>
+  <div class="section-controls"><button class="ctrl-btn" onclick="expandAll('domain-1')">Expand all</button><button class="ctrl-btn" onclick="collapseAll('domain-1')">Collapse all</button></div>
+  <div class="section-block open"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">1</div><div class="section-title">Domain Introduction</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <p style="color:var(--ink-mid);line-height:1.75;margin-bottom:14px">Analytical Decision Making integrates quantitative reasoning, statistical literacy, data visualisation, and critical evaluation of evidence into a coherent decision process. It is distinct from simply "being good with numbers" — numbers alone do not make decisions. Judgement, communication, and an understanding of the limits of data are equally essential.</p>
+    <p style="color:var(--ink-mid);line-height:1.75;margin-bottom:14px">The domain encompasses: selecting the right analytical method for the decision at hand; gathering and cleaning data with appropriate rigour; building and communicating models that make assumptions explicit; evaluating statistical significance and practical significance as separate questions; and resisting both the paralysis of over-analysis and the recklessness of premature data closure.</p>
+    <p style="color:var(--ink-mid);line-height:1.75">This maps primarily to D2 (Analytical Intelligence) and feeds directly into D1 (Business Acumen) when analytical conclusions are translated into strategic recommendations.</p>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">2</div><div class="section-title">Why Employers Value This Capability</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="value-grid">
+    <div class="value-card"><div class="vc-icon">📈</div><h4>Data-Driven Culture</h4><p>Organisations have invested heavily in data infrastructure. They need graduates who can activate that investment — not just access dashboards, but interrogate what the data is and is not saying.</p></div>
+    <div class="value-card"><div class="vc-icon">🎯</div><h4>Decision Quality</h4><p>Poor decisions are expensive. Analytical thinkers who structure decision criteria, stress-test assumptions, and track decision outcomes reduce the cost of error at every level of management.</p></div>
+    <div class="value-card"><div class="vc-icon">🤖</div><h4>AI &amp; Automation Literacy</h4><p>As AI tools proliferate, managers who understand model assumptions, interpret outputs critically, and know when to trust (and when to override) algorithms are extraordinarily valuable.</p></div>
+    <div class="value-card"><div class="vc-icon">💡</div><h4>Insight Generation</h4><p>Finding the non-obvious insight in a dataset — the customer segment no one was watching, the cost driver hiding in operational data — is a genuine source of competitive advantage.</p></div>
+    <div class="value-card"><div class="vc-icon">🗣️</div><h4>Numbers to Narrative</h4><p>Analytical skill without communication skill is trapped in a spreadsheet. Employers need people who can turn a regression output into a boardroom recommendation.</p></div>
+    <div class="value-card"><div class="vc-icon">⚖️</div><h4>Risk Calibration</h4><p>Every significant business decision involves risk. Managers who can quantify uncertainty, model scenarios, and communicate risk/return trade-offs are essential to sound governance.</p></div>
+  </div></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">3</div><div class="section-title">Connection to SBM MBA Outcomes</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><table class="po-table"><thead><tr><th>Programme Outcome</th><th>Connection to Analytical Decision Making</th></tr></thead><tbody>
+    <tr><td><span class="po-badge">PO2</span></td><td>This domain is the primary vehicle for PO2: fostering analytical and critical abilities for data-based decision making. Every element of PO2 is operationalised through this capability domain.</td></tr>
+    <tr><td><span class="po-badge">PO1</span></td><td>Analytical conclusions that are not translated into business decisions are incomplete. This domain feeds PO1 wherever analytical evidence is the basis for management action.</td></tr>
+    <tr><td><span class="po-badge">PEO1</span></td><td>Subject knowledge alone is insufficient without the analytical capacity to apply it in data-rich, dynamic environments. Analytical decision making is the amplifier of all functional knowledge.</td></tr>
+  </tbody></table></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">4</div><div class="section-title">Behavioural Indicators</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="bi-grid">
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Identifies the decision to be made before selecting the analytical method — avoids applying familiar tools to ill-fitting questions.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Evaluates data quality critically: identifies missing data, biases, outliers, and the limits of the sample before drawing conclusions.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Distinguishes between statistical significance and practical significance — a finding can be real without being important, and important without being statistically demonstrable.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Uses visualisation not just to display data but to reveal patterns, anomalies, and relationships that verbal description would obscure.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Makes assumptions explicit and documents them — so others can challenge them and so the model's limits are visible.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Commits to a decision recommendation with appropriate confidence — neither hedging everything nor overstating certainty from the data.</span></div>
+  </div></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">5</div><div class="section-title">Self-Assessment Framework</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="level-intro">📋 <strong>How to use this:</strong> Read each level carefully. Select the one that most honestly describes your consistent, repeated behaviour — not your best day. Click any level to read the full behavioural description.</div>
+    <div class="levels-stack" id="sa-1">
+      <div class="level-item lvl-1" onclick="toggleLevel(this,'sa-1')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Emerging</div><div class="level-tag">Level 1</div></div><div class="level-desc">You are comfortable with basic descriptive statistics and can read charts, but you approach data reactively — working with whatever is given without questioning its quality or appropriateness. You tend to equate "more data" with "better analysis." You find it difficult to choose between analytical methods and default to familiar tools (usually averages, percentages, or simple graphs) regardless of whether they suit the question. Your decision recommendations, if present, are loosely connected to your analysis. You rely on software to perform calculations without fully understanding the assumptions underlying them.</div></div>
+      <div class="level-item lvl-2" onclick="toggleLevel(this,'sa-1')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Developing</div><div class="level-tag">Level 2</div></div><div class="level-desc">You can perform a range of analyses (regression, segmentation, financial ratios, scenario modelling) with reasonable accuracy when the data is clean and the method is specified. You are developing the habit of checking data quality but do not yet do so systematically. You distinguish between correlation and causation in principle but occasionally conflate them in practice. Your visualisations communicate data accurately but are not yet crafted to direct the reader's attention to the key insight. Your recommendations are grounded in your analysis but sometimes over-hedge or under-commit.</div></div>
+      <div class="level-item lvl-3" onclick="toggleLevel(this,'sa-1')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Proficient</div><div class="level-tag">Level 3</div></div><div class="level-desc">You independently design an analytical approach for a moderately complex business question, select appropriate methods, evaluate data quality proactively, and build models with explicit assumptions. You distinguish statistical from practical significance. Your visualisations are purposeful — they serve the insight, not just the data. You communicate analytical findings to non-technical audiences with clarity, connecting numbers to business implications. You make confident, evidence-based recommendations while acknowledging uncertainty honestly. This is the level expected of an MBA graduate entering a business analyst or management role.</div></div>
+      <div class="level-item lvl-4" onclick="toggleLevel(this,'sa-1')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Advanced</div><div class="level-tag">Level 4</div></div><div class="level-desc">You design analytical frameworks that others can follow, combining multiple methods in service of complex, multi-criteria decisions. You work fluidly with ambiguous, incomplete, or contradictory data — making principled decisions about what to include and exclude rather than waiting for clean datasets. You anticipate where your analysis is vulnerable and address those vulnerabilities proactively. You have used advanced tools (Python, R, Power BI, machine learning models) in real decision-making contexts, not just as academic exercises. You can run a data war room — coordinating multiple analysts toward a shared analytical objective.</div></div>
+      <div class="level-item lvl-5" onclick="toggleLevel(this,'sa-1')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Exemplary</div><div class="level-tag">Level 5</div></div><div class="level-desc">You have a verifiable track record of analytical work that influenced real organisational decisions. You not only produce rigorous analysis but build the analytical capability of those around you — designing data protocols, mentoring peers, and identifying where organisational decision-making is systematically biased. You engage critically with AI and algorithmic outputs: knowing when to trust them, when to challenge them, and how to explain that assessment to a non-technical executive. Your portfolio contains evidence that a chief analytics officer or CFO would find credible and impressive.</div></div>
+    </div>
+    <div class="self-assess-submit"><button class="btn-primary" onclick="saveAssessment('sa-1','domain-1')">Save self-assessment</button><button class="btn-secondary" onclick="clearAssessment('sa-1')">Reset</button><span class="selected-level-display" id="sa-1-display">No level selected yet</span></div>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">6</div><div class="section-title">Reflection Prompts</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="prompt-grid">
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-1','Describe a specific situation where data you were given (or found) turned out to be incomplete, biased, or misleading. How did you discover this? What did you do, and what did it teach you about data quality?')"><div class="pc-num">PROMPT 01</div><p>Describe a time when data you were given turned out to be incomplete or misleading. How did you discover this and what did you do?</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-1','Reflect on a specific analytical decision you made — a recommendation based on data. Looking back, what were the key assumptions you made? Were they justified? What would you test differently?')"><div class="pc-num">PROMPT 02</div><p>Examine the assumptions behind an analytical recommendation you made. Were they justified? What would you test if you could start over?</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-1','Describe a situation where you had to communicate a complex analytical finding to a non-technical audience. What did you choose to show? What did you deliberately leave out, and why?')"><div class="pc-num">PROMPT 03</div><p>Describe translating a complex finding to a non-technical audience. What did you choose to show and leave out — and why?</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-1','Reflect on a situation where the data pointed in one direction but your instinct or qualitative evidence pointed another. How did you navigate that tension? What did you decide, and what happened?')"><div class="pc-num">PROMPT 04</div><p>Data pointed one way; instinct or qualitative signals pointed another. How did you navigate that tension and what did you learn?</p></div>
+    </div>
+    <textarea class="prompt-textarea" id="rp-1" rows="6" placeholder="Select a prompt above to begin writing your reflection..."></textarea>
+    <div style="margin-top:10px;display:flex;gap:10px;align-items:center"><button class="btn-primary" onclick="saveReflection('rp-1','domain-1')">Save reflection</button><span style="font-size:12px;color:var(--ink-light)" id="rp-1-count">0 words</span></div>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">7</div><div class="section-title">Evidence Submission</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="evidence-guide"><h4>What counts as strong evidence for Analytical Decision Making?</h4><ul>
+      <li>A quantitative assignment where you built, explained, and defended a model — not just ran it</li>
+      <li>A financial analysis, market research project, or operations study with real data and a decision recommendation</li>
+      <li>A data visualisation project where the insight is visible and the design is purposeful</li>
+      <li>A scenario analysis or sensitivity model developed for an internship or live project</li>
+      <li>Certification evidence from a data analytics platform (Google Data Analytics, IBM Data Science, Power BI)</li>
+    </ul></div>
+    <div class="evidence-cats">
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">📄</div><div class="ec-name">Academic Output</div><div class="ec-code">E1</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🏢</div><div class="ec-name">Experiential Learning</div><div class="ec-code">E2</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🏆</div><div class="ec-name">Co-curricular</div><div class="ec-code">E3</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🪞</div><div class="ec-name">Reflective Practice</div><div class="ec-code">E4</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">⭐</div><div class="ec-name">External Recognition</div><div class="ec-code">E5</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🎓</div><div class="ec-name">Capstone / Integrative</div><div class="ec-code">E6</div></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Artifact title</label><input class="form-control" type="text" placeholder="e.g. Customer Segmentation Analysis — SIP Project"></div>
+      <div class="form-group"><label>Trimester</label><select class="form-control"><option value="">Select trimester</option><option>Trimester 1</option><option>Trimester 2</option><option>Trimester 3</option><option>Trimester 4</option><option>Trimester 5</option><option>Trimester 6</option></select></div>
+    </div>
+    <div class="form-group"><label>Relevance note</label><textarea class="form-control" rows="3" style="width:100%;padding:10px 14px;border:1px solid var(--rule);border-radius:var(--radius-sm);font-family:var(--sans);font-size:14px;background:var(--bg);resize:vertical" placeholder="How does this artifact demonstrate Analytical Decision Making? Which specific sub-domains?"></textarea></div>
+    <button class="btn-primary">Submit evidence for review</button>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">8</div><div class="section-title">Faculty Review Section</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <table class="rubric-table"><thead><tr><th width="120">Level</th><th>What the faculty assessor looks for in the evidence</th></tr></thead><tbody>
+      <tr><td><span class="rubric-level-badge" style="background:#FDECEA;color:#922B21">Emerging</span></td><td>Descriptive statistics only; method not justified; data quality not evaluated; conclusions disconnected from analysis; over-reliance on software outputs without interpretation.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#FEF5E7;color:#A04000">Developing</span></td><td>Appropriate method applied to a structured dataset; basic data quality review present; analysis accurate but assumptions implicit; visualisations accurate but not insight-directed; recommendations hedged.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#EBF5FB;color:#1A5276">Proficient</span></td><td>Method selected and justified; data quality explicitly evaluated; assumptions documented; statistical vs practical significance distinguished; visualisations purposeful; recommendation is clear, calibrated, and evidence-connected.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#EAFAF1;color:#1E8449">Advanced</span></td><td>Multi-method design; real data with genuine quality challenges handled; advanced tool use in a decision context; analysis communicable to non-technical audience without loss of rigour; verifiable decision influence.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#F5EEF8;color:#6C3483">Exemplary</span></td><td>Analytical framework design for others to follow; critical engagement with AI/algorithm outputs; organisational impact verifiable; builds analytical capability in others; portfolio evidence credible to a senior analytical professional.</td></tr>
+    </tbody></table>
+    <div class="faculty-notes"><div class="faculty-note"><strong>Watch for:</strong> Students who run correct analyses but cannot explain their assumptions or interpret results in business terms should not score above Developing, regardless of technical complexity.</div></div>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">9</div><div class="section-title">Development Recommendations</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="dev-grid">
+    <div class="dev-card"><h4><span class="dc-icon">📚</span> Academic pathways</h4><ul><li>Business Analytics &amp; Decision Science: go beyond the assignment — replicate analysis on a different dataset</li><li>Financial Management: build financial models from first principles, not templates</li><li>Deliberately practice explaining every analysis you do to someone not in the course</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">🔧</span> Tools to learn</h4><ul><li>Python (pandas, matplotlib, sklearn) — even basic proficiency is highly valued</li><li>Power BI or Tableau — build one real dashboard, not a tutorial one</li><li>Excel: move beyond VLOOKUP to Power Query, data validation, and scenario manager</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">🏅</span> Certifications</h4><ul><li>Google Data Analytics Professional Certificate (Coursera)</li><li>IBM Data Science Professional Certificate</li><li>Microsoft Power BI Data Analyst (PL-300)</li><li>CFA Level 1 — builds financial modelling and data interpretation discipline</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">📖</span> Reading</h4><ul><li><em>Naked Statistics</em> (Wheelan) — statistical thinking without jargon</li><li><em>Storytelling with Data</em> (Knaflic) — visualisation as communication</li><li><em>Thinking in Bets</em> (Duke) — decision-making under uncertainty</li><li><em>The Alignment Problem</em> (Christian) — critical AI literacy</li></ul></div>
+  </div></div></div>
+</div>
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- DOMAIN 2: LEADERSHIP & INFLUENCE -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="domain-page" id="domain-2">
+  <div class="domain-hero">
+    <span class="domain-number">DOMAIN 03 · D3</span>
+    <h1>Leadership<br><em>&amp; Influence</em></h1>
+    <p class="intro-text">The capacity to guide, inspire, and mobilise others toward shared goals — from within formal authority and without it. Leadership in the SBM MBA context is inseparable from values: the discipline to lead with integrity when it would be easier not to is what separates a manager from a leader.</p>
+    <div class="domain-po-tags"><span class="po-tag">PO3</span><span class="po-tag">PO5</span><span class="po-tag">PEO3</span><span class="po-tag">D3 · Leadership &amp; Self-Mastery</span></div>
+  </div>
+  <div class="section-controls"><button class="ctrl-btn" onclick="expandAll('domain-2')">Expand all</button><button class="ctrl-btn" onclick="collapseAll('domain-2')">Collapse all</button></div>
+  <div class="section-block open"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">1</div><div class="section-title">Domain Introduction</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <p style="color:var(--ink-mid);line-height:1.75;margin-bottom:14px">Leadership and Influence is the most personally demanding domain in this portfolio. It requires honest self-examination — of your values, your impact on others, your default behaviours under pressure, and the gap between who you intend to be as a leader and who you actually are. This domain cannot be demonstrated through academic knowledge alone; it requires evidence from real situations in which you led, influenced, or developed others.</p>
+    <p style="color:var(--ink-mid);line-height:1.75;margin-bottom:14px">The domain spans four interconnected sub-domains: self-awareness and reflective practice (D3.1), team leadership (D3.2), organisational influence without formal authority (D3.3), and values-based integrity in leadership decisions (D3.4). Progress in this domain is rarely linear — it often involves confronting a failure or a piece of difficult feedback and rebuilding from it.</p>
+    <p style="color:var(--ink-mid);line-height:1.75">SBM's approach draws on the servant leadership tradition, adaptive leadership theory, and the values-based framework embedded in CHRIST University's ethos. The ambition is not charismatic leadership — it is consistent, principled leadership that others can depend on and learn from.</p>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">2</div><div class="section-title">Why Employers Value This Capability</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="value-grid">
+    <div class="value-card"><div class="vc-icon">🤝</div><h4>Team Productivity</h4><p>Leaders who develop the people around them multiply organisational output. Firms promote people who make their teams better, not just those who deliver individually.</p></div>
+    <div class="value-card"><div class="vc-icon">🌊</div><h4>Navigating Ambiguity</h4><p>When circumstances are unclear, teams look to their leader's behaviour as a signal of how to respond. Calm, principled leadership in uncertainty is rare and highly valued.</p></div>
+    <div class="value-card"><div class="vc-icon">🧲</div><h4>Influence Without Authority</h4><p>Most real work in organisations crosses functional lines. The ability to align people who do not report to you — through credibility, relationships, and persuasion — is essential.</p></div>
+    <div class="value-card"><div class="vc-icon">🛡️</div><h4>Ethical Anchoring</h4><p>Organisations that have failed publicly consistently trace the failure to leadership at some level. Firms invest in leaders who can be trusted to do the right thing.</p></div>
+    <div class="value-card"><div class="vc-icon">🌱</div><h4>Talent Development</h4><p>Senior roles are defined by the ability to develop others. MBA graduates who demonstrate mentoring and coaching capacity are fast-tracked because they scale the organisation's capability.</p></div>
+    <div class="value-card"><div class="vc-icon">📣</div><h4>Change Leadership</h4><p>Organisations restructure, pivot, and transform constantly. Leaders who can take teams through change — maintaining morale, communicating honestly, and sustaining performance — are irreplaceable.</p></div>
+  </div></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">3</div><div class="section-title">Connection to SBM MBA Outcomes</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><table class="po-table"><thead><tr><th>Programme Outcome</th><th>Connection to Leadership &amp; Influence</th></tr></thead><tbody>
+    <tr><td><span class="po-badge">PO3</span></td><td>Developing value-based leadership ability is the explicit objective of PO3. Every sub-domain in this capability domain contributes evidence of PO3 attainment.</td></tr>
+    <tr><td><span class="po-badge">PO5</span></td><td>The ability to lead yourself and others toward organisational goals is the behavioural specification of PO5. Self-mastery (D3.1) and team leadership (D3.2) are its direct expressions.</td></tr>
+    <tr><td><span class="po-badge">PEO3</span></td><td>PEO3 explicitly names value-based leadership as a graduate attribute. This domain is the primary evidence vehicle for that objective.</td></tr>
+  </tbody></table></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">4</div><div class="section-title">Behavioural Indicators</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="bi-grid">
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Seeks, receives, and acts on feedback — not just accepts it graciously but makes documented changes to behaviour in response.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Takes visible responsibility for team outcomes — does not externalise blame when things go wrong and does not hoard credit when things go right.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Adapts leadership style to the person and situation — directive when clarity is needed, participative when ownership matters, coaching when development is the goal.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Raises ethical concerns in group settings even when it is socially uncomfortable to do so — demonstrates courage of conviction, not just compliance.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Invests time in the development of others — giving specific, actionable feedback, creating learning opportunities, and celebrating team members' growth.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Builds coalitions and manages conflict constructively — addresses tension directly rather than avoiding it or allowing it to damage the team.</span></div>
+  </div></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">5</div><div class="section-title">Self-Assessment Framework</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="level-intro">📋 <strong>Important:</strong> This is the domain where honest self-assessment is hardest and most valuable. Before selecting a level, ask: "Could someone who has worked with me point to specific, concrete examples of this behaviour?" If the answer is no, the level does not fit you yet.</div>
+    <div class="levels-stack" id="sa-2">
+      <div class="level-item lvl-1" onclick="toggleLevel(this,'sa-2')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Emerging</div><div class="level-tag">Level 1</div></div><div class="level-desc">You are in the early stages of understanding what leadership requires of you personally. You participate in group work and contribute, but you have not yet consistently taken initiative to lead — to set direction, resolve conflict, develop others, or hold yourself publicly accountable for outcomes. You are aware of leadership models from coursework but have not yet applied them intentionally in real situations. You tend to avoid difficult conversations or defer to whoever holds formal authority. Your self-awareness about your leadership style is largely theoretical — you know what you think you value, but have limited feedback from others to test this.</div></div>
+      <div class="level-item lvl-2" onclick="toggleLevel(this,'sa-2')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Developing</div><div class="level-tag">Level 2</div></div><div class="level-desc">You take on leadership roles in structured settings (project teams, club committees, class representative positions) and deliver on the basic requirements of those roles. You are beginning to develop others around you — giving informal guidance, sharing information, stepping in when a peer needs support. You have received some feedback on your leadership behaviour and integrated at least one piece of it in a visible way. However, you still find it difficult to lead in ambiguous or conflicted situations, tend toward a single leadership style regardless of context, and sometimes avoid raising uncomfortable truths in group settings.</div></div>
+      <div class="level-item lvl-3" onclick="toggleLevel(this,'sa-2')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Proficient</div><div class="level-tag">Level 3</div></div><div class="level-desc">You lead with consistency across multiple contexts — academic projects, professional settings, and co-curricular roles. You adapt your approach to the situation and the person. You take responsibility publicly when your leadership produces poor outcomes and document what you have changed. You have a practice of seeking regular feedback — from peers, supervisors, and faculty — and your reflective writing demonstrates genuine integration of that feedback, not just reporting it. You navigate conflict directly and constructively. This is the level expected of an MBA graduate in their first management responsibility.</div></div>
+      <div class="level-item lvl-4" onclick="toggleLevel(this,'sa-2')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Advanced</div><div class="level-tag">Level 4</div></div><div class="level-desc">You have demonstrable impact on organisations beyond your immediate team — you have led initiatives, changed group norms, or built culture in meaningful ways. You handle high-stakes conflicts and difficult decisions with composure and principled clarity. Your values are visible in your behaviour under pressure, not just in how you describe yourself. You mentor others formally or informally, with evidence of their growth. You have navigated at least one significant ethical dilemma in a real professional or leadership context and can articulate the reasoning behind your decision.</div></div>
+      <div class="level-item lvl-5" onclick="toggleLevel(this,'sa-2')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Exemplary</div><div class="level-tag">Level 5</div></div><div class="level-desc">You have built leadership capacity in others as a primary output of your MBA experience — not as a by-product. Others you have mentored demonstrate measurable growth and credit your investment in them. You have led through significant change, adversity, or ethical challenge in a context where the stakes were real. Your portfolio contains at least one piece of 360° feedback, verified peer testimony, or supervisor endorsement that independently corroborates your self-assessment. You can articulate a coherent, grounded personal leadership philosophy — tested against real experience — that you live visibly and consistently.</div></div>
+    </div>
+    <div class="self-assess-submit"><button class="btn-primary" onclick="saveAssessment('sa-2','domain-2')">Save self-assessment</button><button class="btn-secondary" onclick="clearAssessment('sa-2')">Reset</button><span class="selected-level-display" id="sa-2-display">No level selected yet</span></div>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">6</div><div class="section-title">Reflection Prompts</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="prompt-grid">
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-2','Describe a specific leadership failure or a moment when you did not show up as the leader you intended to be. Be precise about what happened, what you did or failed to do, what the impact was, and what you have changed as a result.')"><div class="pc-num">PROMPT 01</div><p>Describe a specific leadership failure — a moment when you did not show up as the leader you intended to be. What changed in you?</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-2','Reflect on a situation where you had to influence people who did not report to you and who had no formal reason to follow your lead. What did you do? What worked and what did not?')"><div class="pc-num">PROMPT 02</div><p>Influencing people who had no reason to follow your lead. What worked, what did not, and what did this reveal about you?</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-2','Describe a piece of difficult feedback you received about your leadership behaviour. Be honest about your initial reaction, how you processed it, and what you concretely changed. How do you know the change stuck?')"><div class="pc-num">PROMPT 03</div><p>Describe a piece of difficult feedback about your leadership. What was your reaction, what did you change, and how do you know it stuck?</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-2','Reflect on a situation where you faced an ethical dilemma in a team or professional context. What were the competing pressures? What did you do? Looking back, are you satisfied with your decision?')"><div class="pc-num">PROMPT 04</div><p>You faced an ethical dilemma in a team or professional setting. What were the pressures, what did you do, and do you stand by it?</p></div>
+    </div>
+    <textarea class="prompt-textarea" id="rp-2" rows="6" placeholder="Select a prompt above to begin writing your reflection..."></textarea>
+    <div style="margin-top:10px;display:flex;gap:10px;align-items:center"><button class="btn-primary" onclick="saveReflection('rp-2','domain-2')">Save reflection</button><span style="font-size:12px;color:var(--ink-light)" id="rp-2-count">0 words</span></div>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">7</div><div class="section-title">Evidence Submission</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="evidence-guide"><h4>What counts as strong evidence for Leadership &amp; Influence?</h4><ul>
+      <li>A 360° feedback report or structured peer assessment of your leadership with your written response and action plan</li>
+      <li>A documented club leadership role with specific outcomes: events delivered, team members developed, conflicts navigated</li>
+      <li>An internship supervisor's assessment specifically referencing your team contribution or leadership behaviour</li>
+      <li>A reflective essay on a leadership challenge that demonstrates genuine self-examination (not a success story)</li>
+      <li>Evidence that someone you mentored or supported grew — their testimony, their outcome, or both</li>
+    </ul></div>
+    <div class="evidence-cats">
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">📄</div><div class="ec-name">Academic Output</div><div class="ec-code">E1</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🏢</div><div class="ec-name">Experiential Learning</div><div class="ec-code">E2</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🏆</div><div class="ec-name">Co-curricular</div><div class="ec-code">E3</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🪞</div><div class="ec-name">Reflective Practice</div><div class="ec-code">E4</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">⭐</div><div class="ec-name">External Recognition</div><div class="ec-code">E5</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🎓</div><div class="ec-name">Capstone / Integrative</div><div class="ec-code">E6</div></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Artifact title</label><input class="form-control" type="text" placeholder="e.g. 360° Feedback Report with Action Plan — T3"></div>
+      <div class="form-group"><label>Trimester</label><select class="form-control"><option value="">Select trimester</option><option>Trimester 1</option><option>Trimester 2</option><option>Trimester 3</option><option>Trimester 4</option><option>Trimester 5</option><option>Trimester 6</option></select></div>
+    </div>
+    <div class="form-group"><label>Relevance note</label><textarea class="form-control" rows="3" style="width:100%;padding:10px 14px;border:1px solid var(--rule);border-radius:var(--radius-sm);font-family:var(--sans);font-size:14px;background:var(--bg);resize:vertical" placeholder="How does this artifact demonstrate leadership or influence? Which behavioural indicators does it evidence?"></textarea></div>
+    <button class="btn-primary">Submit evidence for review</button>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">8</div><div class="section-title">Faculty Review Section</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <table class="rubric-table"><thead><tr><th width="120">Level</th><th>What the faculty assessor looks for in the evidence</th></tr></thead><tbody>
+      <tr><td><span class="rubric-level-badge" style="background:#FDECEA;color:#922B21">Emerging</span></td><td>Group participation without leadership initiative; no evidence of feedback-seeking or reflection; values-discussion is theoretical not experiential.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#FEF5E7;color:#A04000">Developing</span></td><td>Formal role held with basic outputs; some feedback received and acknowledged; leadership style is narrow; avoids conflict; influence largely positional.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#EBF5FB;color:#1A5276">Proficient</span></td><td>Consistent leadership across multiple contexts; documented feedback integration; adaptive style; direct conflict navigation; influence beyond formal role; reflective writing shows genuine self-examination.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#EAFAF1;color:#1E8449">Advanced</span></td><td>Demonstrable organisational impact; principled behaviour under pressure evidenced; formal or informal mentoring with growth evidence; ethical dilemma navigated and documented; credible stakeholder endorsement.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#F5EEF8;color:#6C3483">Exemplary</span></td><td>Leadership capacity built in others as primary output; verified independent testimony (360°, supervisor); coherent tested leadership philosophy; significant challenge navigated with real stakes; portfolio evidence credible to a CHRO or leadership development professional.</td></tr>
+    </tbody></table>
+    <div class="faculty-notes"><div class="faculty-note"><strong>Critical check:</strong> Leadership evidence must come from real situations, not hypothetical responses. Reflective essays that describe ideal leadership without referencing a specific lived experience should not advance above Emerging.</div></div>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">9</div><div class="section-title">Development Recommendations</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="dev-grid">
+    <div class="dev-card"><h4><span class="dc-icon">🎭</span> Experiential</h4><ul><li>Take on at least one formal leadership role in SBM — department, club, or event — with a deliberate development plan attached</li><li>Initiate a monthly feedback conversation with your mentor: "Here is what I tried. Here is what I observed. Here is what I am changing."</li><li>Volunteer to lead the most ambiguous team task, not the clearest one</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">📚</span> Reading</h4><ul><li><em>The Fifth Discipline</em> (Senge) — systems and servant leadership</li><li><em>Leadership on the Line</em> (Heifetz &amp; Linsky) — adaptive leadership under pressure</li><li><em>Dare to Lead</em> (Brown) — vulnerability, values, and courageous leadership</li><li><em>Principles</em> (Dalio) — explicit values-based decision-making systems</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">🧩</span> Practices</h4><ul><li>Keep a weekly leadership journal: one specific situation, what you did, what you intended, what you learned</li><li>Seek 360° feedback at least once per year — design the questions, share the results, write a public action plan</li><li>Practice "management by walking around" with your team — informal check-ins build trust faster than formal structures</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">🌟</span> CEE Programmes</h4><ul><li>ALeX Emerging / ALeX Advanced — SBM's leadership development track (priority enrolment for portfolio participants)</li><li>FEAEP — for those on a faculty or institutional leadership track</li><li>Executive coaching session with CEE-affiliated coach (available T4 onwards)</li></ul></div>
+  </div></div></div>
+</div>
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- DOMAIN 3: INNOVATION & ENTREPRENEURSHIP -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="domain-page" id="domain-3">
+  <div class="domain-hero">
+    <span class="domain-number">DOMAIN 04 · D5</span>
+    <h1>Innovation &amp;<br><em>Entrepreneurship</em></h1>
+    <p class="intro-text">The ability to identify opportunities that others overlook, challenge assumptions that others accept, and build something — a product, a process, a venture, a movement — where nothing existed before. Innovation is not a personality type; it is a set of practised disciplines that this domain develops systematically.</p>
+    <div class="domain-po-tags"><span class="po-tag">PO6</span><span class="po-tag">PEO2</span><span class="po-tag">PEO3</span><span class="po-tag">D5 · Innovation &amp; Entrepreneurship</span></div>
+  </div>
+  <div class="section-controls"><button class="ctrl-btn" onclick="expandAll('domain-3')">Expand all</button><button class="ctrl-btn" onclick="collapseAll('domain-3')">Collapse all</button></div>
+  <div class="section-block open"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">1</div><div class="section-title">Domain Introduction</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <p style="color:var(--ink-mid);line-height:1.75;margin-bottom:14px">Innovation and Entrepreneurship at SBM is not restricted to students who plan to start companies. It encompasses the capacity to think entrepreneurially within existing organisations (intrapreneurship), to apply design thinking to service or process improvement, and to generate and evaluate ideas with commercial and social rigour.</p>
+    <p style="color:var(--ink-mid);line-height:1.75;margin-bottom:14px">The domain covers four sub-domains: design thinking (D5.1), opportunity recognition (D5.2), venture creation (D5.3), and innovation management (D5.4). Students working toward careers in consulting, FMCG product management, corporate strategy, or social enterprise will find this domain as central to their employability as those explicitly pursuing entrepreneurship.</p>
+    <p style="color:var(--ink-mid);line-height:1.75">The progression from Emerging to Exemplary in this domain is characterised by a single shift: from generating ideas to taking ideas through the full cycle of validation, iteration, and impact.</p>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">2</div><div class="section-title">Why Employers Value This Capability</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="value-grid">
+    <div class="value-card"><div class="vc-icon">🚀</div><h4>Competitive Renewal</h4><p>Markets change. Products age. Business models erode. Organisations that survive hire people who can see what's next and act on it before competitors do.</p></div>
+    <div class="value-card"><div class="vc-icon">🔍</div><h4>Problem Anticipation</h4><p>The most valuable innovators don't wait for problems to become crises. They spot the weak signal and propose the solution before the board asks for one.</p></div>
+    <div class="value-card"><div class="vc-icon">🧪</div><h4>Experimentation Discipline</h4><p>Innovation is not brainstorming; it is structured experimentation. Firms need people who know how to design a test, read results without bias, and fail productively.</p></div>
+    <div class="value-card"><div class="vc-icon">👥</div><h4>User-Centred Thinking</h4><p>Design thinking — starting with the user's experience, not the firm's convenience — produces solutions that actually get adopted. This is scarce and valuable.</p></div>
+    <div class="value-card"><div class="vc-icon">📊</div><h4>Commercial Rigour</h4><p>Ideas without business models are hobbies. Employers value innovation capability that is yoked to commercial reality: unit economics, go-to-market, and scalability thinking.</p></div>
+    <div class="value-card"><div class="vc-icon">🏛️</div><h4>Intrapreneurship</h4><p>Large organisations urgently need people who can act like founders within institutional constraints — moving fast, building coalitions, and launching initiatives without waiting for permission.</p></div>
+  </div></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">3</div><div class="section-title">Connection to SBM MBA Outcomes</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><table class="po-table"><thead><tr><th>Programme Outcome</th><th>Connection to Innovation &amp; Entrepreneurship</th></tr></thead><tbody>
+    <tr><td><span class="po-badge">PO6</span></td><td>PO6 directly mandates identifying business opportunities and designing and implementing innovations. This domain is its primary operationalisation.</td></tr>
+    <tr><td><span class="po-badge">PEO2</span></td><td>The spirit of inquiry, innovation, and dynamic problem-solving described in PEO2 is developed precisely through the design thinking, experimentation, and opportunity recognition sub-domains.</td></tr>
+    <tr><td><span class="po-badge">PEO3</span></td><td>Entrepreneurial capabilities serving enterprise and society sit explicitly in PEO3. Social entrepreneurship and responsible innovation are dimensions of this capability, not additions to it.</td></tr>
+  </tbody></table></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">4</div><div class="section-title">Behavioural Indicators</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="bi-grid">
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Notices patterns, frictions, and gaps that others normalise — and articulates them as opportunities worth investigating.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Starts with the user, not the product — spends time understanding the experience of the person who has the problem before proposing a solution.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Generates multiple conceptually distinct options before evaluating any — defers judgement during ideation, applies rigour during evaluation.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Builds low-fidelity prototypes or tests to learn before investing in full solutions — designs the cheapest experiment that can answer the most important question.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Connects an innovative idea to a viable business or social model — not just "this is interesting" but "this is how it creates sustainable value."</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Learns from failed experiments without abandoning the problem — distinguishes between a failed hypothesis and a failed initiative.</span></div>
+  </div></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">5</div><div class="section-title">Self-Assessment Framework</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="level-intro">📋 <strong>How to use this:</strong> Innovation capability is most honestly assessed by looking at what you have actually built, tested, or launched — not what you have conceived. Idea-generation without validation counts at Emerging or Developing. Testing counts as Proficient. Verifiable impact counts as Advanced or Exemplary.</div>
+    <div class="levels-stack" id="sa-3">
+      <div class="level-item lvl-1" onclick="toggleLevel(this,'sa-3')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Emerging</div><div class="level-tag">Level 1</div></div><div class="level-desc">You are curious and generative — you enjoy brainstorming and produce ideas readily. However, you have not yet developed the discipline of taking an idea through structured validation. Your understanding of design thinking, business model frameworks (Lean Canvas, Business Model Canvas), or opportunity evaluation methods is largely theoretical. You tend to fall in love with your first idea and resist testing it. You have not yet built or launched anything — a prototype, a pilot, a product — even in a small way. Innovation feels like a creative act rather than a structured process to you at this stage.</div></div>
+      <div class="level-item lvl-2" onclick="toggleLevel(this,'sa-3')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Developing</div><div class="level-tag">Level 2</div></div><div class="level-desc">You have applied design thinking or entrepreneurship frameworks in a structured academic or co-curricular context — a Design Thinking workshop, an entrepreneurship assignment, a hackathon. You can conduct basic user research (interviews, observation) and use the findings to sharpen a problem statement. You have produced a prototype or minimal product in at least one setting, even if it did not reach real users. You are developing the habit of separating idea generation from idea evaluation. Your business model thinking is improving — you can identify key revenue and cost components — but you have not yet stress-tested these against market reality.</div></div>
+      <div class="level-item lvl-3" onclick="toggleLevel(this,'sa-3')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Proficient</div><div class="level-tag">Level 3</div></div><div class="level-desc">You have moved an idea through the full design thinking cycle at least once in a real or realistic context — from empathy research through prototyping to testing with actual users. You treat innovation as a hypothesis-testing process. You can build a business model for an idea, identify its riskiest assumptions, and design an experiment to test those assumptions with minimum resources. You have a track record of generating ideas that others find credible enough to pursue or invest in. You contribute creative energy and structural discipline to innovation team settings. This is the level expected of an MBA graduate entering product management, consulting, or an innovation function.</div></div>
+      <div class="level-item lvl-4" onclick="toggleLevel(this,'sa-3')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Advanced</div><div class="level-tag">Level 4</div></div><div class="level-desc">You have launched something — a product, a service, a social initiative, an internal venture — that reached real users or customers and produced verifiable results. You have managed the full innovation cycle including the difficult middle stages: pivot decisions, resource constraints, stakeholder resistance, and iteration under pressure. You can evaluate other people's innovations rigorously and add structural value to their development. You understand the difference between a validated learning and a vanity metric. Your approach integrates commercial, social, and operational dimensions simultaneously.</div></div>
+      <div class="level-item lvl-5" onclick="toggleLevel(this,'sa-3')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Exemplary</div><div class="level-tag">Level 5</div></div><div class="level-desc">You have a verifiable innovation track record — something you built or led that reached real scale, or generated independently documented impact. Beyond your own work, you build innovation capacity in organisations and people around you: you design ideation processes that others use, mentor early-stage innovators, or create the conditions in which innovation happens. Your portfolio contains evidence that a venture capitalist, social investor, innovation director, or design firm would find compelling — not just interesting. You think about systemic innovation: changing the environment in which problems occur, not just solving the problems one at a time.</div></div>
+    </div>
+    <div class="self-assess-submit"><button class="btn-primary" onclick="saveAssessment('sa-3','domain-3')">Save self-assessment</button><button class="btn-secondary" onclick="clearAssessment('sa-3')">Reset</button><span class="selected-level-display" id="sa-3-display">No level selected yet</span></div>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">6</div><div class="section-title">Reflection Prompts</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="prompt-grid">
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-3','Describe an idea you had that you were convinced was good, but that user research or testing revealed was wrong. What did you learn? How did the idea change? What did this experience teach you about the relationship between ideas and evidence?')"><div class="pc-num">PROMPT 01</div><p>Describe an idea you were convinced was good until testing or research proved otherwise. What changed in the idea — and in you?</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-3','Reflect on a time you identified an opportunity or problem that no one else in your team or organisation had noticed. How did you see it? What did you do with it? What happened?')"><div class="pc-num">PROMPT 02</div><p>Describe noticing an opportunity or problem that no one else had seen. How did you see it? What did you do, and what happened?</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-3','Describe a failed innovation or experiment you were part of. Be specific about what you built, what you tested, what the results were, and what you would do differently. What do you think you learned that you could not have learned any other way?')"><div class="pc-num">PROMPT 03</div><p>Describe a failed innovation experiment. What did you build, what happened, and what did you learn that no other path could have taught?</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-3','Reflect on an existing product, process, or service you interact with regularly that you believe is poorly designed for its user. Conduct a brief design thinking analysis: what is the real unmet need, what assumptions is the current solution making, and what would a better solution look like?')"><div class="pc-num">PROMPT 04</div><p>Apply design thinking to something you find poorly designed. What is the real need, what assumptions fail, what would better look like?</p></div>
+    </div>
+    <textarea class="prompt-textarea" id="rp-3" rows="6" placeholder="Select a prompt above to begin writing your reflection..."></textarea>
+    <div style="margin-top:10px;display:flex;gap:10px;align-items:center"><button class="btn-primary" onclick="saveReflection('rp-3','domain-3')">Save reflection</button><span style="font-size:12px;color:var(--ink-light)" id="rp-3-count">0 words</span></div>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">7</div><div class="section-title">Evidence Submission</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="evidence-guide"><h4>What counts as strong evidence for Innovation &amp; Entrepreneurship?</h4><ul>
+      <li>A user research report: empathy interviews, journey maps, or observation studies with clear insights</li>
+      <li>A prototype (physical, digital, or service blueprint) tested with real users and iterated based on feedback</li>
+      <li>A business plan or Lean Canvas with validated assumptions — not just completed, but tested against reality</li>
+      <li>A hackathon or startup competition entry with a verifiable result (shortlisted, won, or received industry feedback)</li>
+      <li>A launched initiative — a product, service, event, or social venture — with evidence of uptake or impact</li>
+    </ul></div>
+    <div class="evidence-cats">
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">📄</div><div class="ec-name">Academic Output</div><div class="ec-code">E1</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🏢</div><div class="ec-name">Experiential Learning</div><div class="ec-code">E2</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🏆</div><div class="ec-name">Co-curricular</div><div class="ec-code">E3</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🪞</div><div class="ec-name">Reflective Practice</div><div class="ec-code">E4</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">⭐</div><div class="ec-name">External Recognition</div><div class="ec-code">E5</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🎓</div><div class="ec-name">Capstone / Integrative</div><div class="ec-code">E6</div></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Artifact title</label><input class="form-control" type="text" placeholder="e.g. Smart Waste Management App — NASSCOM Hackathon Prototype"></div>
+      <div class="form-group"><label>Trimester</label><select class="form-control"><option value="">Select trimester</option><option>Trimester 1</option><option>Trimester 2</option><option>Trimester 3</option><option>Trimester 4</option><option>Trimester 5</option><option>Trimester 6</option></select></div>
+    </div>
+    <div class="form-group"><label>Relevance note</label><textarea class="form-control" rows="3" style="width:100%;padding:10px 14px;border:1px solid var(--rule);border-radius:var(--radius-sm);font-family:var(--sans);font-size:14px;background:var(--bg);resize:vertical" placeholder="What did you build? What did you test? What happened? How does this demonstrate innovation capability?"></textarea></div>
+    <button class="btn-primary">Submit evidence for review</button>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">8</div><div class="section-title">Faculty Review Section</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <table class="rubric-table"><thead><tr><th width="120">Level</th><th>What the faculty assessor looks for in the evidence</th></tr></thead><tbody>
+      <tr><td><span class="rubric-level-badge" style="background:#FDECEA;color:#922B21">Emerging</span></td><td>Ideas generated; no testing. Framework knowledge theoretical. No prototype or pilot. No user contact beyond the student's own assumptions. No business model thinking.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#FEF5E7;color:#A04000">Developing</span></td><td>Framework applied in structured context; basic user research conducted; prototype produced in academic or workshop setting; business model drafted but not tested; idea evaluation emerging.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#EBF5FB;color:#1A5276">Proficient</span></td><td>Full design thinking cycle completed in real or realistic context; hypothesis-based experimentation; user testing with actual (not imagined) users; business model with identified and partially tested assumptions.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#EAFAF1;color:#1E8449">Advanced</span></td><td>Launched and reached real users; managed pivot or iteration under pressure; verifiable impact or uptake evidence; commercial, social, and operational integration; can evaluate others' innovations rigorously.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#F5EEF8;color:#6C3483">Exemplary</span></td><td>Scale or independently documented impact; innovation capacity building in others; portfolio evidence compelling to professional innovation practitioners or investors; systemic thinking about root conditions.</td></tr>
+    </tbody></table>
+    <div class="faculty-notes"><div class="faculty-note"><strong>Key distinction:</strong> Ideas that were never tested — regardless of how elaborate the plan — should not score above Developing. The threshold for Proficient is user contact and hypothesis testing, not business plan completion.</div></div>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">9</div><div class="section-title">Development Recommendations</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="dev-grid">
+    <div class="dev-card"><h4><span class="dc-icon">🧪</span> Practice</h4><ul><li>Run a personal 30-day experiment: identify a small real problem, prototype a solution in 48 hours, and test it with 5 real people</li><li>Conduct 5 user interviews on any product you use regularly — you will be surprised what you learn</li><li>Join every hackathon available regardless of domain — the discipline of building in 24 hours is irreplaceable</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">🌐</span> External opportunities</h4><ul><li>NASSCOM, T-Hub, iCreate hackathons and startup challenges</li><li>Smart India Hackathon — national scale, cross-disciplinary teams</li><li>Social Alpha or UnLtd India for social entrepreneurship track students</li><li>iDEA Portal (Government of India) — startup registration and ecosystem access</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">📚</span> Reading</h4><ul><li><em>The Lean Startup</em> (Ries) — hypothesis testing and validated learning</li><li><em>Sprint</em> (Knapp et al.) — Google Ventures' 5-day design sprint methodology</li><li><em>The Mom Test</em> (Fitzpatrick) — how to conduct user interviews that actually tell the truth</li><li><em>Zero to One</em> (Thiel) — contrarian thinking about what innovation actually requires</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">🎓</span> Certifications</h4><ul><li>IDEO Design Thinking Certificate (Coursera)</li><li>Stanford d.school Virtual Crash Course in Design Thinking (free)</li><li>NITI Aayog AIM curriculum for innovation ecosystem literacy</li><li>Google for Startups resources for go-to-market and product thinking</li></ul></div>
+  </div></div></div>
+</div>
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- DOMAIN 4: RESEARCH CAPABILITY -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="domain-page" id="domain-4">
+  <div class="domain-hero">
+    <span class="domain-number">DOMAIN 05 · D6</span>
+    <h1>Research<br><em>Capability</em></h1>
+    <p class="intro-text">The discipline of generating knowledge through rigorous enquiry — formulating questions that matter, designing studies that can answer them, and communicating findings with precision and integrity. Research capability is what allows a manager to contribute to knowledge, not just consume it.</p>
+    <div class="domain-po-tags"><span class="po-tag">PO7</span><span class="po-tag">PEO2</span><span class="po-tag">D6 · Research &amp; Inquiry</span></div>
+  </div>
+  <div class="section-controls"><button class="ctrl-btn" onclick="expandAll('domain-4')">Expand all</button><button class="ctrl-btn" onclick="collapseAll('domain-4')">Collapse all</button></div>
+  <div class="section-block open"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">1</div><div class="section-title">Domain Introduction</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <p style="color:var(--ink-mid);line-height:1.75;margin-bottom:14px">Research Capability in the MBA context is not about becoming an academic — it is about developing the intellectual discipline of systematic, evidence-based inquiry that distinguishes a thoughtful manager from one who operates on anecdote and assumption. The same rigour that produces a publishable paper produces a credible market analysis, a reliable internal audit, or a trustworthy due diligence report.</p>
+    <p style="color:var(--ink-mid);line-height:1.75;margin-bottom:14px">This domain encompasses three sub-domains: research design (D6.1), scholarly and professional communication (D6.2), and applied research — translating findings into recommendations (D6.3). The progression from Emerging to Exemplary mirrors the transition from "I can read research" to "I can produce research that others build on."</p>
+    <p style="color:var(--ink-mid);line-height:1.75">SBM students pursuing academic careers, doctoral programmes, or high-intensity analytical roles in consulting, finance, or policy will find this domain among their highest-priority capability investments.</p>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">2</div><div class="section-title">Why Employers Value This Capability</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="value-grid">
+    <div class="value-card"><div class="vc-icon">🧬</div><h4>Evidence Over Opinion</h4><p>Organisations that make decisions based on rigorous evidence consistently outperform those that rely on intuition alone. Research-capable managers raise the evidentiary standard in every room they enter.</p></div>
+    <div class="value-card"><div class="vc-icon">🔎</div><h4>Due Diligence Quality</h4><p>Investment decisions, acquisitions, partnerships, and market entries all require research. Managers who can design and evaluate a research process are disproportionately valuable in these moments.</p></div>
+    <div class="value-card"><div class="vc-icon">📝</div><h4>Communication Precision</h4><p>Research forces precision — in defining terms, specifying what was studied, and distinguishing what was found from what is implied. These disciplines improve every piece of communication a manager produces.</p></div>
+    <div class="value-card"><div class="vc-icon">🏛️</div><h4>Credibility with Experts</h4><p>Managers who can engage with domain experts, academic literature, and technical specialists — reading and evaluating their work critically — are trusted interlocutors in cross-functional settings.</p></div>
+    <div class="value-card"><div class="vc-icon">🌍</div><h4>Policy &amp; Consulting Impact</h4><p>In consulting, public policy, and think-tank environments, research capability is the primary professional currency. MBAs who can produce credible primary research command premium roles.</p></div>
+    <div class="value-card"><div class="vc-icon">♾️</div><h4>Lifelong Learning Foundation</h4><p>Research capability makes continuous learning possible. A manager who can evaluate new evidence, update beliefs accordingly, and distinguish noise from signal will never be trapped by outdated mental models.</p></div>
+  </div></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">3</div><div class="section-title">Connection to SBM MBA Outcomes</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><table class="po-table"><thead><tr><th>Programme Outcome</th><th>Connection to Research Capability</th></tr></thead><tbody>
+    <tr><td><span class="po-badge">PO7</span></td><td>Enhancing capabilities for generating research ideas is PO7's explicit mandate. This domain is its direct expression — from question formulation through methodology to publication-ready output.</td></tr>
+    <tr><td><span class="po-badge">PEO2</span></td><td>The spirit of inquiry named in PEO2 is operationalised through research capability: asking questions that matter, designing studies that can answer them, and contributing to the body of management knowledge.</td></tr>
+  </tbody></table></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">4</div><div class="section-title">Behavioural Indicators</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="bi-grid">
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Formulates research questions that are specific, answerable, and significant — not just broad topics or vague curiosities.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Selects research methodology on the basis of fit with the question — not familiarity or convenience — and can justify the choice.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Evaluates sources critically — assessing research design quality, potential biases, sample limitations, and strength of conclusions before citing or relying on a finding.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Writes with the precision that research demands: definitions are explicit, methodology is replicable, findings are distinguished from interpretations, and limitations are acknowledged.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Translates research findings into management recommendations without overstating what the evidence supports.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Contributes to a community of inquiry — presenting work to peers, receiving critique, and using it to improve.</span></div>
+  </div></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">5</div><div class="section-title">Self-Assessment Framework</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="level-intro">📋 <strong>How to use this:</strong> Research capability is demonstrated through what you have produced, not just what you have read. Be specific about the most rigorous piece of research work you have done — and assess yourself against that, not your aspirations.</div>
+    <div class="levels-stack" id="sa-4">
+      <div class="level-item lvl-1" onclick="toggleLevel(this,'sa-4')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Emerging</div><div class="level-tag">Level 1</div></div><div class="level-desc">You can find and read relevant sources on a topic. You are aware of the difference between primary and secondary research, qualitative and quantitative methods, and academic and popular sources — but your ability to evaluate these critically is still developing. You tend to cite sources uncritically — accepting conclusions without examining the quality of the underlying study. Your research writing is organised but may lack precision: terms are used loosely, methodology is not specified, and the line between what you found and what you infer is blurred. You use literature reviews as summaries rather than as critical syntheses.</div></div>
+      <div class="level-item lvl-2" onclick="toggleLevel(this,'sa-4')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Developing</div><div class="level-tag">Level 2</div></div><div class="level-desc">You can design a simple research study — you understand how to formulate a research question, choose between qualitative and quantitative approaches, select an appropriate data collection method (survey, interview, observation), and structure a basic analysis. You evaluate sources with moderate critical capacity — you identify obvious limitations and consider sample size and bias. Your academic writing is improving in precision: you define key terms, follow a citation standard consistently, and structure arguments logically. You may struggle with more nuanced methodological choices and tend to understate limitations in your own work.</div></div>
+      <div class="level-item lvl-3" onclick="toggleLevel(this,'sa-4')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Proficient</div><div class="level-tag">Level 3</div></div><div class="level-desc">You design and execute sound research studies with appropriate methodology for the question. Your literature reviews are critical — you synthesise multiple perspectives rather than reporting them sequentially, and you identify gaps that your study addresses. You make methodology choices transparent and justify them, acknowledging trade-offs. You write with precision: constructs are operationalised, findings are distinguished from interpretations, and limitations are addressed substantively rather than formulaically. You translate research findings into implications for practice without overstating what the data supports. Your work is of the standard required for a well-regarded management research project or applied thesis.</div></div>
+      <div class="level-item lvl-4" onclick="toggleLevel(this,'sa-4')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Advanced</div><div class="level-tag">Level 4</div></div><div class="level-desc">You have produced research that has been evaluated by someone beyond your immediate faculty — submitted to a conference, reviewed by an external expert, or used by an organisation as a genuine input to decision-making. Your research design integrates multiple methods where appropriate and your analysis goes beyond surface description to theoretical interpretation. You engage with literature at the level of paradigm and debate — you can place your work within a scholarly conversation and contribute a distinctive position. You support other researchers through peer review, co-authorship, or mentoring, adding genuine value rather than just administrative collaboration.</div></div>
+      <div class="level-item lvl-5" onclick="toggleLevel(this,'sa-4')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Exemplary</div><div class="level-tag">Level 5</div></div><div class="level-desc">You have published or presented research in a recognised academic or professional forum — a peer-reviewed journal, a national conference, a policy brief with documented uptake, or an industry research report with named authorship and real-world application. Your research contributes something genuinely new — a finding, a framework, or a methodological approach that others in your field will find useful. You supervise, mentor, or co-author research with peers, helping them develop their research capability. Your portfolio demonstrates that you can produce knowledge, not just consume or apply it.</div></div>
+    </div>
+    <div class="self-assess-submit"><button class="btn-primary" onclick="saveAssessment('sa-4','domain-4')">Save self-assessment</button><button class="btn-secondary" onclick="clearAssessment('sa-4')">Reset</button><span class="selected-level-display" id="sa-4-display">No level selected yet</span></div>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">6</div><div class="section-title">Reflection Prompts</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="prompt-grid">
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-4','Describe the most rigorous piece of research you have designed and conducted. What question were you trying to answer? Why did you choose the methodology you did? What limitations did you discover during the process, and how did you handle them?')"><div class="pc-num">PROMPT 01</div><p>Describe the most rigorous research you have designed. What question drove it, why that method, and what limitations did you encounter?</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-4','Reflect on a time you read a research paper, report, or article and found yourself questioning its conclusions. What specifically raised your scepticism? How did you investigate further? What did you ultimately conclude about the reliability of the finding?')"><div class="pc-num">PROMPT 02</div><p>Describe reading something that made you sceptical. What raised the doubt, how did you investigate, and what did you conclude?</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-4','Reflect on your research writing. Identify the most significant weakness in how you currently write up research findings. What specifically is the weakness, where does it come from, and what are you doing to address it?')"><div class="pc-num">PROMPT 03</div><p>What is your most significant weakness in research writing? Be specific: what is it, why does it persist, and how are you addressing it?</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-4','Describe a situation where your research findings had to inform a practical decision. How did you translate what you found into a recommendation? What did you have to leave out, and what were the risks of simplifying?')"><div class="pc-num">PROMPT 04</div><p>Describe translating research findings into a practical recommendation. What did you simplify, what were the risks, and what did you decide?</p></div>
+    </div>
+    <textarea class="prompt-textarea" id="rp-4" rows="6" placeholder="Select a prompt above to begin writing your reflection..."></textarea>
+    <div style="margin-top:10px;display:flex;gap:10px;align-items:center"><button class="btn-primary" onclick="saveReflection('rp-4','domain-4')">Save reflection</button><span style="font-size:12px;color:var(--ink-light)" id="rp-4-count">0 words</span></div>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">7</div><div class="section-title">Evidence Submission</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="evidence-guide"><h4>What counts as strong evidence for Research Capability?</h4><ul>
+      <li>A Management Research Project (MRP) or dissertation with faculty guide's assessment report</li>
+      <li>A conference paper or journal submission — even under review, with the submission and referee feedback attached</li>
+      <li>A research-based consulting report for an organisation that used the findings</li>
+      <li>A critical literature review demonstrating synthesis (not summary) and argument</li>
+      <li>A peer-reviewed contribution to a faculty research project as a named research associate</li>
+    </ul></div>
+    <div class="evidence-cats">
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">📄</div><div class="ec-name">Academic Output</div><div class="ec-code">E1</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🏢</div><div class="ec-name">Experiential Learning</div><div class="ec-code">E2</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🏆</div><div class="ec-name">Co-curricular</div><div class="ec-code">E3</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🪞</div><div class="ec-name">Reflective Practice</div><div class="ec-code">E4</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">⭐</div><div class="ec-name">External Recognition</div><div class="ec-code">E5</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🎓</div><div class="ec-name">Capstone / Integrative</div><div class="ec-code">E6</div></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Artifact title</label><input class="form-control" type="text" placeholder="e.g. MRP: Gig Worker Wellbeing in Platform Organisations — T5"></div>
+      <div class="form-group"><label>Trimester</label><select class="form-control"><option value="">Select trimester</option><option>Trimester 1</option><option>Trimester 2</option><option>Trimester 3</option><option>Trimester 4</option><option>Trimester 5</option><option>Trimester 6</option></select></div>
+    </div>
+    <div class="form-group"><label>Relevance note</label><textarea class="form-control" rows="3" style="width:100%;padding:10px 14px;border:1px solid var(--rule);border-radius:var(--radius-sm);font-family:var(--sans);font-size:14px;background:var(--bg);resize:vertical" placeholder="What research question did you address? What methodology? What were the key findings and how were they applied?"></textarea></div>
+    <button class="btn-primary">Submit evidence for review</button>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">8</div><div class="section-title">Faculty Review Section</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <table class="rubric-table"><thead><tr><th width="120">Level</th><th>What the faculty assessor looks for in the evidence</th></tr></thead><tbody>
+      <tr><td><span class="rubric-level-badge" style="background:#FDECEA;color:#922B21">Emerging</span></td><td>Sources found and cited uncritically; no methodology specified; findings and interpretations conflated; writing imprecise; no engagement with limitations.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#FEF5E7;color:#A04000">Developing</span></td><td>Simple study designed and executed; some source evaluation; methodology stated if not fully justified; academic writing style present; limitations understated; recommendations may overextend findings.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#EBF5FB;color:#1A5276">Proficient</span></td><td>Appropriate and justified methodology; critical synthesis (not summary) in literature; constructs operationalised; findings separated from interpretations; limitations substantively addressed; recommendations accurately scoped to evidence.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#EAFAF1;color:#1E8449">Advanced</span></td><td>External evaluation (conference, expert review, organisational uptake); multi-method integration where appropriate; theoretical contribution visible; participation in scholarly community; rigour that would pass peer review at a good management journal.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#F5EEF8;color:#6C3483">Exemplary</span></td><td>Published or presented in recognised forum; genuine knowledge contribution; research mentoring of others; portfolio evidence that a doctoral admissions committee or research director would find compelling.</td></tr>
+    </tbody></table>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">9</div><div class="section-title">Development Recommendations</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="dev-grid">
+    <div class="dev-card"><h4><span class="dc-icon">🔬</span> Research practice</h4><ul><li>Join a faculty research project as a research associate — even a minor data-collection role builds process literacy</li><li>Submit to at least one national student research conference during the MBA</li><li>Write a 1000-word research brief on a current management topic using only peer-reviewed sources — once per trimester</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">📖</span> Reading</h4><ul><li><em>Research Methods for Business Students</em> (Saunders et al.) — the standard reference</li><li><em>The Craft of Research</em> (Booth et al.) — argument and evidence in academic writing</li><li>Academy of Management Journal and Strategic Management Journal — read 2 papers per month to absorb the standard</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">🛠️</span> Tools</h4><ul><li>NVivo or ATLAS.ti for qualitative coding — even basic proficiency is impressive</li><li>SPSS or R for quantitative analysis beyond Excel</li><li>Zotero or Mendeley for citation management — eliminates reference errors</li><li>Elicit.org — AI-assisted literature discovery (use critically, not uncritically)</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">🎓</span> Pathways</h4><ul><li>Bishal Patangia (Research Associate, SBM) — connect for collaborative case and research projects</li><li>Anuradha Sathiyaseelan (School of Psychological Sciences) — for cross-disciplinary research</li><li>Consider the FPM (Fellow Programme in Management) at IIMs if doctoral research appeals</li></ul></div>
+  </div></div></div>
+</div>
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- DOMAIN 5: GLOBAL AWARENESS -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="domain-page" id="domain-5">
+  <div class="domain-hero">
+    <span class="domain-number">DOMAIN 06 · D4</span>
+    <h1>Global<br><em>Awareness</em></h1>
+    <p class="intro-text">The capacity to understand, navigate, and contribute effectively in business environments that cross national, cultural, regulatory, and linguistic boundaries. In a world of interconnected supply chains, globally distributed workforces, and cross-border capital flows, parochialism is not just a limitation — it is a liability.</p>
+    <div class="domain-po-tags"><span class="po-tag">PO4</span><span class="po-tag">PEO3</span><span class="po-tag">D4 · Global &amp; Ethical Awareness</span></div>
+  </div>
+  <div class="section-controls"><button class="ctrl-btn" onclick="expandAll('domain-5')">Expand all</button><button class="ctrl-btn" onclick="collapseAll('domain-5')">Collapse all</button></div>
+  <div class="section-block open"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">1</div><div class="section-title">Domain Introduction</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <p style="color:var(--ink-mid);line-height:1.75;margin-bottom:14px">Global Awareness encompasses four interconnected competencies: understanding the global economic environment and international business dynamics (D4.1); cultural intelligence — the ability to work effectively across cultural differences (D4.2); legal and regulatory literacy in international contexts (D4.3); and ethical reasoning that holds up across cultural and national boundaries (D4.4).</p>
+    <p style="color:var(--ink-mid);line-height:1.75;margin-bottom:14px">This domain is not about geographic mobility — it is about intellectual openness, the discipline of questioning one's own cultural assumptions, and the capacity to build genuine trust with people who see the world differently. At SBM, this is developed through curriculum, through India's own extraordinary internal diversity, and through intentional cross-cultural engagement within and beyond the university.</p>
+    <p style="color:var(--ink-mid);line-height:1.75">The ethical dimension of this domain is distinctive: SBM graduates operate in environments where legal, customary, and ethical standards diverge. The capacity to navigate this complexity with principled clarity — rather than simply deferring to local norms — is central to value-based global leadership.</p>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">2</div><div class="section-title">Why Employers Value This Capability</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="value-grid">
+    <div class="value-card"><div class="vc-icon">🌏</div><h4>Global Markets</h4><p>Indian companies are expanding globally; MNCs are deepening India operations. Managers who understand both global context and local nuance are essential at the interface.</p></div>
+    <div class="value-card"><div class="vc-icon">🤲</div><h4>Cross-Cultural Teams</h4><p>Remote and distributed teams routinely cross cultural, linguistic, and time-zone boundaries. Cultural intelligence — the ability to build trust across difference — is increasingly a core management competency.</p></div>
+    <div class="value-card"><div class="vc-icon">⚖️</div><h4>Regulatory Navigation</h4><p>Cross-border business involves competing and sometimes conflicting regulatory frameworks. Managers who can identify, interpret, and navigate this complexity protect their organisations from costly errors.</p></div>
+    <div class="value-card"><div class="vc-icon">📈</div><h4>Emerging Market Insight</h4><p>India, Southeast Asia, Africa, and Latin America are the fastest-growing markets globally. Managers with genuine emerging market literacy are disproportionately valued in global strategy roles.</p></div>
+    <div class="value-card"><div class="vc-icon">🛡️</div><h4>Ethical Consistency</h4><p>Global businesses face pressure to adopt local ethical standards that may conflict with corporate values. Leaders who can hold a principled ethical position across cultural contexts protect both the firm and its stakeholders.</p></div>
+    <div class="value-card"><div class="vc-icon">🗣️</div><h4>Global Communication</h4><p>Communicating effectively across cultures — adapting style without abandoning substance, understanding high-context vs low-context norms — is a daily leadership competency in global organisations.</p></div>
+  </div></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">3</div><div class="section-title">Connection to SBM MBA Outcomes</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><table class="po-table"><thead><tr><th>Programme Outcome</th><th>Connection to Global Awareness</th></tr></thead><tbody>
+    <tr><td><span class="po-badge">PO4</span></td><td>PO4 explicitly requires the ability to understand, analyse, communicate global economic, legal, and ethical aspects of business. This domain is its direct and complete operationalisation.</td></tr>
+    <tr><td><span class="po-badge">PEO3</span></td><td>Global awareness — expressed as cross-cultural competence, international business literacy, and ethical reasoning across borders — is a core component of PEO3's ambition for graduates serving enterprises and society.</td></tr>
+  </tbody></table></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">4</div><div class="section-title">Behavioural Indicators</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="bi-grid">
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Contextualises business decisions within global economic trends — trade policy, currency dynamics, supply chain geography, geopolitical risk — without treating these as background noise.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Adapts communication style, relationship-building approach, and decision-making process when working with people from different cultural backgrounds — consciously and without condescension.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Identifies and investigates the legal and regulatory environment relevant to a business context — including international compliance requirements, IP regimes, and labour law — before relying on assumptions.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Questions their own cultural assumptions — does not mistake "normal" for "universal" and actively seeks perspectives that challenge their default view of how business should work.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Applies ethical reasoning consistently across cultural contexts — distinguishes between cultural difference (to be respected and navigated) and ethical violation (to be named and resisted).</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Builds genuine relationships across cultural difference — not surface-level tolerance, but substantive understanding, mutual learning, and trust.</span></div>
+  </div></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">5</div><div class="section-title">Self-Assessment Framework</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="level-intro">📋 <strong>Note:</strong> Exposure to global content (travelling, reading international news, studying international business) is not the same as demonstrated capability. This framework asks for evidence of how you think and behave — not what you have encountered.</div>
+    <div class="levels-stack" id="sa-5">
+      <div class="level-item lvl-1" onclick="toggleLevel(this,'sa-5')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Emerging</div><div class="level-tag">Level 1</div></div><div class="level-desc">You have a general awareness that business operates in a global context and that cultural differences matter. You follow international business news with moderate regularity and recognise major global economic developments. However, you have not yet developed a systematic framework for understanding or navigating cultural differences — you rely largely on generalisation, stereotype, or your own cultural default. Your understanding of international trade, regulatory frameworks, or cross-border legal requirements is surface-level. You have had limited substantive interaction with people from substantially different cultural or national backgrounds in a professional or academic context.</div></div>
+      <div class="level-item lvl-2" onclick="toggleLevel(this,'sa-5')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Developing</div><div class="level-tag">Level 2</div></div><div class="level-desc">You apply frameworks for cultural analysis (Hofstede's dimensions, GLOBE project, high/low context communication) in structured academic contexts. You can analyse a global business case with reasonable accuracy — identifying market entry challenges, regulatory risks, or cultural communication failures. You are developing cultural self-awareness: you can identify at least two or three ways in which your own cultural background shapes your assumptions about how business should work. You have had some substantive cross-cultural interaction and have begun to adjust your behaviour in response to these experiences.</div></div>
+      <div class="level-item lvl-3" onclick="toggleLevel(this,'sa-5')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Proficient</div><div class="level-tag">Level 3</div></div><div class="level-desc">You analyse global business situations with fluency — integrating economic, regulatory, cultural, and ethical dimensions without treating any one of them as the whole picture. You adapt your behaviour in cross-cultural settings in ways that others can observe: you adjust communication style, build relationships differently, and navigate ambiguity with cultural awareness. You maintain ethical clarity across cultural contexts — you can articulate the difference between cultural adaptation (appropriate) and ethical compromise (not). You follow global economic developments with analytical depth, connecting macro trends to business implications. This is the level expected of an MBA graduate in a cross-functional or client-facing role.</div></div>
+      <div class="level-item lvl-4" onclick="toggleLevel(this,'sa-5')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Advanced</div><div class="level-tag">Level 4</div></div><div class="level-desc">You have demonstrable experience working effectively in genuinely cross-cultural or international contexts — an overseas internship, a cross-border project, a multinational team, or sustained engagement with an international partner organisation. You have navigated a real instance of cultural or regulatory complexity — not just studied one — and can describe specifically what you did, what you learned, and how you adapted. You actively build cross-cultural understanding in teams you lead or participate in — creating space for different perspectives, managing cultural tension constructively, and learning from difference rather than merely tolerating it.</div></div>
+      <div class="level-item lvl-5" onclick="toggleLevel(this,'sa-5')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Exemplary</div><div class="level-tag">Level 5</div></div><div class="level-desc">You have built genuine cross-cultural capability — in yourself and in others. Your portfolio contains evidence from multiple international or cross-cultural contexts in which you have operated effectively, including at least one where the stakes were real and the cultural complexity was substantial. You have developed frameworks or practices that help teams navigate cultural difference more effectively. You engage with global ethical dilemmas — anti-bribery compliance in a high-corruption context, labour standards in a low-regulation market — with the sophistication that a senior international manager would recognise as exemplary.</div></div>
+    </div>
+    <div class="self-assess-submit"><button class="btn-primary" onclick="saveAssessment('sa-5','domain-5')">Save self-assessment</button><button class="btn-secondary" onclick="clearAssessment('sa-5')">Reset</button><span class="selected-level-display" id="sa-5-display">No level selected yet</span></div>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">6</div><div class="section-title">Reflection Prompts</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="prompt-grid">
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-5','Describe a specific moment when you became aware that your own cultural assumptions were shaping how you were interpreting a situation or person. What did you assume? When did you notice? What did you do differently as a result?')"><div class="pc-num">PROMPT 01</div><p>Describe a moment when you noticed your own cultural assumptions at work. What did you assume, when did you see it, and what changed?</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-5','Describe a cross-cultural interaction or team experience that went wrong — where cultural difference contributed to misunderstanding, conflict, or failure. What happened? What did you do? What did you learn about your own approach to cultural difference?')"><div class="pc-num">PROMPT 02</div><p>Describe a cross-cultural interaction that went wrong. What happened, what was your role, and what did it teach you about yourself?</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-5','Identify a current global economic or geopolitical trend that you believe is underappreciated in Indian business discourse. Explain what the trend is, why it matters for the industries or functions you care about, and what a well-informed manager should be doing in response.')"><div class="pc-num">PROMPT 03</div><p>Identify a global trend underappreciated in Indian business discourse. What is it, why does it matter, and what should a manager do?</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-5','Describe a situation where you faced a business context in which local practice conflicted with your ethical principles. How did you navigate it? What did you prioritise? How do you reflect on that decision now?')"><div class="pc-num">PROMPT 04</div><p>Describe a context where local practice conflicted with your ethical principles. How did you navigate it, and how do you reflect on that now?</p></div>
+    </div>
+    <textarea class="prompt-textarea" id="rp-5" rows="6" placeholder="Select a prompt above to begin writing your reflection..."></textarea>
+    <div style="margin-top:10px;display:flex;gap:10px;align-items:center"><button class="btn-primary" onclick="saveReflection('rp-5','domain-5')">Save reflection</button><span style="font-size:12px;color:var(--ink-light)" id="rp-5-count">0 words</span></div>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">7</div><div class="section-title">Evidence Submission</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="evidence-guide"><h4>What counts as strong evidence for Global Awareness?</h4><ul>
+      <li>An international business case analysis that integrates economic, cultural, legal, and ethical dimensions substantively</li>
+      <li>A reflection essay on a cross-cultural team experience with specific examples and honest analysis</li>
+      <li>An overseas internship or exchange report with cultural reflection integrated throughout</li>
+      <li>A global business simulation performance report (e.g. Capsim Global, Markstrat International)</li>
+      <li>Evidence of legal or regulatory analysis for an international market entry scenario</li>
+    </ul></div>
+    <div class="evidence-cats">
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">📄</div><div class="ec-name">Academic Output</div><div class="ec-code">E1</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🏢</div><div class="ec-name">Experiential Learning</div><div class="ec-code">E2</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🏆</div><div class="ec-name">Co-curricular</div><div class="ec-code">E3</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🪞</div><div class="ec-name">Reflective Practice</div><div class="ec-code">E4</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">⭐</div><div class="ec-name">External Recognition</div><div class="ec-code">E5</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🎓</div><div class="ec-name">Capstone / Integrative</div><div class="ec-code">E6</div></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Artifact title</label><input class="form-control" type="text" placeholder="e.g. Cross-Cultural Reflection — Virtual Collaboration with TU Berlin Team, T4"></div>
+      <div class="form-group"><label>Trimester</label><select class="form-control"><option value="">Select trimester</option><option>Trimester 1</option><option>Trimester 2</option><option>Trimester 3</option><option>Trimester 4</option><option>Trimester 5</option><option>Trimester 6</option></select></div>
+    </div>
+    <div class="form-group"><label>Relevance note</label><textarea class="form-control" rows="3" style="width:100%;padding:10px 14px;border:1px solid var(--rule);border-radius:var(--radius-sm);font-family:var(--sans);font-size:14px;background:var(--bg);resize:vertical" placeholder="What global, cultural, legal, or ethical dimensions does this artifact demonstrate?"></textarea></div>
+    <button class="btn-primary">Submit evidence for review</button>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">8</div><div class="section-title">Faculty Review Section</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <table class="rubric-table"><thead><tr><th width="120">Level</th><th>What the faculty assessor looks for in the evidence</th></tr></thead><tbody>
+      <tr><td><span class="rubric-level-badge" style="background:#FDECEA;color:#922B21">Emerging</span></td><td>Surface awareness only; cultural frameworks cited without application; global context mentioned but not integrated; own cultural assumptions unexamined.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#FEF5E7;color:#A04000">Developing</span></td><td>Frameworks applied in structured academic context; emerging cultural self-awareness; some cross-cultural adjustment in behaviour; global economic context present but shallow; ethical reasoning emerging.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#EBF5FB;color:#1A5276">Proficient</span></td><td>Multi-dimensional global analysis (economic, cultural, legal, ethical integrated); observable cross-cultural behavioural adaptation; ethical clarity maintained across cultural contexts; analytical depth in global economic dimensions.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#EAFAF1;color:#1E8449">Advanced</span></td><td>Real cross-cultural experience navigated with documented complexity; cultural tension managed constructively; cross-cultural learning facilitated in others; real regulatory or ethical challenge handled.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#F5EEF8;color:#6C3483">Exemplary</span></td><td>Multiple substantive international contexts; cross-cultural capability built in others; sophisticated ethical reasoning under cultural pressure; portfolio credible to a global HR leader or international business executive.</td></tr>
+    </tbody></table>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">9</div><div class="section-title">Development Recommendations</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="dev-grid">
+    <div class="dev-card"><h4><span class="dc-icon">🌐</span> Exposure</h4><ul><li>Seek a cross-border project, collaboration, or internship — even virtual — with an overseas university or company</li><li>Engage seriously with SBM's international visiting faculty: go beyond the lecture, ask about their country's business environment</li><li>Follow Financial Times, The Economist, or Nikkei Asia for analytical global coverage — not just headlines</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">📚</span> Reading</h4><ul><li><em>The Culture Map</em> (Meyer) — the most practical cross-cultural guide for managers</li><li><em>When Cultures Collide</em> (Lewis) — cultural dimensions in professional settings</li><li><em>The Globalization Paradox</em> (Rodrik) — sophisticated critique of global economic orthodoxy</li><li><em>Poor Economics</em> (Banerjee &amp; Duflo) — rigorous emerging market thinking</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">🎓</span> Programmes</h4><ul><li>CHRIST University international exchange partnerships — apply early, spaces are competitive</li><li>UN SDG Learning modules — global governance and development framework literacy</li><li>Aperian Global CultureWizard — cultural intelligence self-assessment and development tool</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">📜</span> Certifications</h4><ul><li>EXIM Bank / FIEO Export-Import literacy programmes</li><li>WTO e-Learning certificates in international trade law</li><li>CQ (Cultural Intelligence) assessment and development programme</li><li>Harvard Kennedy School online modules in global governance and ethics</li></ul></div>
+  </div></div></div>
+</div>
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- DOMAIN 6: SUSTAINABILITY & RESPONSIBLE BUSINESS -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="domain-page" id="domain-6">
+  <div class="domain-hero">
+    <span class="domain-number">DOMAIN 07 · D7</span>
+    <h1>Sustainability &amp;<br><em>Responsible Business</em></h1>
+    <p class="intro-text">The commitment to understanding and addressing the environmental, social, and governance consequences of business decisions — and the capacity to integrate this understanding into every domain of management practice. Sustainability is not a specialist function; it is a lens through which every manager must learn to see.</p>
+    <div class="domain-po-tags"><span class="po-tag">PO8</span><span class="po-tag">PEO3</span><span class="po-tag">D7 · Sustainability &amp; Lifelong Learning</span></div>
+  </div>
+  <div class="section-controls"><button class="ctrl-btn" onclick="expandAll('domain-6')">Expand all</button><button class="ctrl-btn" onclick="collapseAll('domain-6')">Collapse all</button></div>
+  <div class="section-block open"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">1</div><div class="section-title">Domain Introduction</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <p style="color:var(--ink-mid);line-height:1.75;margin-bottom:14px">Sustainability in the SBM MBA is framed around three interconnected capacities: ESG literacy (understanding environmental, social, and governance frameworks and their business implications), systems thinking (the ability to see how business decisions ripple through complex social and ecological systems), and professional development orientation (the commitment to lifelong learning as a managerial responsibility).</p>
+    <p style="color:var(--ink-mid);line-height:1.75;margin-bottom:14px">This domain is cross-cutting — it does not sit in isolation from Business Problem Solving, Leadership, or Innovation. A business problem solver who ignores ESG risks is not proficient; a leader who does not develop their teams is not leading sustainably; an innovator who designs for profit without social consequence is not innovating responsibly. The ambition of this domain is to make sustainability not an add-on but a constitutive dimension of how you think about every other capability.</p>
+    <p style="color:var(--ink-mid);line-height:1.75">India's context gives this domain particular urgency and richness: climate risk, water scarcity, informal economy integration, SEBI's BRSR reporting mandate, and India's Net Zero commitments create a live, high-stakes laboratory for sustainable business thinking available to every SBM student.</p>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">2</div><div class="section-title">Why Employers Value This Capability</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="value-grid">
+    <div class="value-card"><div class="vc-icon">🌿</div><h4>ESG Regulatory Pressure</h4><p>SEBI's BRSR mandate, EU taxonomy requirements, and investor ESG screening mean that every listed company needs managers who understand what ESG means for strategy, operations, and reporting.</p></div>
+    <div class="value-card"><div class="vc-icon">💰</div><h4>Risk Management</h4><p>Climate, social, and governance risks are financial risks. Managers who can identify, assess, and mitigate ESG risks protect companies from stranded assets, supply chain disruption, and reputational crisis.</p></div>
+    <div class="value-card"><div class="vc-icon">🏆</div><h4>Talent Attraction</h4><p>The generation entering the workforce evaluates employers on ESG credentials. Companies that cannot articulate and demonstrate sustainability commitments struggle to attract and retain the best talent.</p></div>
+    <div class="value-card"><div class="vc-icon">🔄</div><h4>Circular Economy Opportunity</h4><p>The transition to circular business models — reducing waste, recovering materials, extending product life — represents both cost reduction and revenue opportunity that sustainability-literate managers can exploit.</p></div>
+    <div class="value-card"><div class="vc-icon">📊</div><h4>ESG Reporting &amp; Disclosure</h4><p>GRI, TCFD, SASB, and BRSR reporting frameworks require managers who can collect, interpret, and disclose non-financial performance data with the same rigour applied to financial data.</p></div>
+    <div class="value-card"><div class="vc-icon">🌱</div><h4>Social Licence to Operate</h4><p>Communities, regulators, and civil society demand that companies justify their social footprint. Managers who understand and can navigate this stakeholder environment are essential for operational continuity.</p></div>
+  </div></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">3</div><div class="section-title">Connection to SBM MBA Outcomes</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><table class="po-table"><thead><tr><th>Programme Outcome</th><th>Connection to Sustainability &amp; Responsible Business</th></tr></thead><tbody>
+    <tr><td><span class="po-badge">PO8</span></td><td>PO8 explicitly requires demonstrating sensitivity to sustainability issues and preparing for lifelong learning. This domain is its direct operationalisation — both the ESG and professional development dimensions.</td></tr>
+    <tr><td><span class="po-badge">PEO3</span></td><td>PEO3's ambition for graduates serving enterprises and society is not achievable without sustainability awareness. A leader who ignores ESG consequences is not serving society — they are externalising costs onto it.</td></tr>
+  </tbody></table></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">4</div><div class="section-title">Behavioural Indicators</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="bi-grid">
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Raises ESG considerations in business discussions where others have not — identifies the environmental, social, or governance implication of a proposed business decision without being prompted.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Reads ESG developments — SEBI BRSR reports, TCFD disclosures, sustainability indexes — with analytical intent, connecting developments to business strategy rather than treating them as compliance documents.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Applies systems thinking: traces how a business decision might produce second and third-order effects through social or ecological systems, identifying consequences that first-order analysis misses.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Demonstrates a professional development practice — reading, certification, mentoring relationships, skill development — that is active, intentional, and documented.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Evaluates business models and corporate strategies for sustainability risks and opportunities, not just financial performance — integrating ESG into strategic analysis rather than appending it.</span></div>
+    <div class="bi-item"><span class="bi-check">✦</span><span class="bi-text">Contributes to social or environmental initiatives with measurable engagement — not just awareness or financial donation, but time, skill, or leadership applied to a sustainability challenge.</span></div>
+  </div></div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">5</div><div class="section-title">Self-Assessment Framework</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="level-intro">📋 <strong>Note:</strong> Sustainability is especially prone to the gap between stated values and actual behaviour. Assess yourself on what you have demonstrably done, not what you believe or intend. Also reflect on the lifelong learning dimension: your professional development practice is as much a part of this domain as your environmental or social engagement.</div>
+    <div class="levels-stack" id="sa-6">
+      <div class="level-item lvl-1" onclick="toggleLevel(this,'sa-6')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Emerging</div><div class="level-tag">Level 1</div></div><div class="level-desc">You care about sustainability and have a general awareness of the issues — climate change, social inequality, corporate governance failures. You follow sustainability news with interest. However, you have not yet developed the conceptual frameworks (ESG metrics, materiality assessment, lifecycle analysis, systems thinking) to engage analytically with sustainability as a business discipline. You tend to treat sustainability as a values question rather than a strategic and operational one. You have engaged with sustainability topics primarily through consumption choices and personal values rather than professional or organisational action. Your professional development practice is informal and reactive — you learn when required, rather than from a structured plan.</div></div>
+      <div class="level-item lvl-2" onclick="toggleLevel(this,'sa-6')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Developing</div><div class="level-tag">Level 2</div></div><div class="level-desc">You understand the major ESG frameworks (GRI, TCFD, SASB, BRSR) and can discuss them accurately in a business context. You apply sustainability frameworks in structured academic settings — CSR reports, ESG case analyses, sustainability strategy assignments. You are beginning to integrate sustainability considerations into business analysis beyond dedicated sustainability courses. You have engaged in at least one sustainability-oriented activity beyond coursework — a community project, a volunteer role, an environmental initiative — with meaningful time investment. You are developing a professional development plan but it is not yet consistently implemented.</div></div>
+      <div class="level-item lvl-3" onclick="toggleLevel(this,'sa-6')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Proficient</div><div class="level-tag">Level 3</div></div><div class="level-desc">You integrate sustainability into business analysis across domains — not just in dedicated sustainability assignments. When analysing a business problem, you routinely identify the relevant environmental, social, and governance dimensions without being prompted. You can conduct a basic ESG materiality assessment for a company and evaluate its sustainability reporting against disclosure standards. You apply systems thinking to identify second-order business consequences of sustainability decisions. You have an active, documented professional development practice. You have contributed meaningfully to at least one sustainability initiative with verifiable engagement. This is the level expected of an MBA graduate who will be a credible sustainability advocate in any management role.</div></div>
+      <div class="level-item lvl-4" onclick="toggleLevel(this,'sa-6')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Advanced</div><div class="level-tag">Level 4</div></div><div class="level-desc">You have designed, led, or contributed substantively to a sustainability initiative in an organisational or community context — not just participated in one. You can evaluate corporate ESG strategies critically — identifying greenwashing, assessing the rigour of net-zero commitments, and benchmarking against industry peers. You connect sustainability to financial value creation, not just risk mitigation — you can articulate business cases for specific ESG investments. You are a sustainability advocate in non-sustainability settings: you raise ESG considerations in strategy, finance, and operations discussions in ways that shift the conversation. Your professional development is structured, active, and visible.</div></div>
+      <div class="level-item lvl-5" onclick="toggleLevel(this,'sa-6')"><div class="level-header"><div class="level-pip"></div><div class="level-name">Exemplary</div><div class="level-tag">Level 5</div></div><div class="level-desc">You have created verifiable, documented impact on a sustainability challenge — through an initiative you led, a policy you influenced, an organisation whose practices you changed, or a piece of research that shifted how others understand a problem. You build sustainability capability in others — designing frameworks, mentoring advocates, or creating the conditions in which organisations take sustainability seriously. Your professional development is a model for others — visible, documented, and demonstrably impactful. Your portfolio would be compelling to a Chief Sustainability Officer, an ESG analyst at a major investor, or a social enterprise leader as evidence of a commitment that is intellectual, behavioural, and generative — not performative.</div></div>
+    </div>
+    <div class="self-assess-submit"><button class="btn-primary" onclick="saveAssessment('sa-6','domain-6')">Save self-assessment</button><button class="btn-secondary" onclick="clearAssessment('sa-6')">Reset</button><span class="selected-level-display" id="sa-6-display">No level selected yet</span></div>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">6</div><div class="section-title">Reflection Prompts</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="prompt-grid">
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-6','Describe a specific business decision — one you studied, worked on, or observed — where sustainability considerations were either absent or handled inadequately. What should have been considered? Who was affected by the omission? What would a sustainability-integrated approach have looked like?')"><div class="pc-num">PROMPT 01</div><p>Describe a business decision where sustainability was absent or inadequate. Who was affected, and what would an integrated approach have looked like?</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-6','Identify a gap between your stated sustainability values and your actual behaviour — as a consumer, as a team member, or as a professional. Be honest and specific. What accounts for the gap? What would closing it require of you?')"><div class="pc-num">PROMPT 02</div><p>Identify an honest gap between your sustainability values and your actual behaviour. What accounts for it, and what would closing it require?</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-6','Apply systems thinking to a sustainability challenge relevant to Indian business — water scarcity, urban air quality, agricultural supply chains, or informal waste management. Trace the system: who are the actors, what are the feedback loops, where are the leverage points, and what interventions might produce unintended consequences?')"><div class="pc-num">PROMPT 03</div><p>Apply systems thinking to an Indian sustainability challenge. Map the actors, feedback loops, leverage points, and unintended consequences.</p></div>
+      <div class="prompt-card" onclick="selectPrompt(this,'rp-6','Reflect on your professional development practice over the past six months. What new capabilities have you deliberately built? What reading, certification, or skill development have you completed? Be specific. Now evaluate honestly: is this the pace and depth of development that the career you want actually requires?')"><div class="pc-num">PROMPT 04</div><p>Reflect honestly on your professional development practice. What have you built, at what pace — and is it what the career you want demands?</p></div>
+    </div>
+    <textarea class="prompt-textarea" id="rp-6" rows="6" placeholder="Select a prompt above to begin writing your reflection..."></textarea>
+    <div style="margin-top:10px;display:flex;gap:10px;align-items:center"><button class="btn-primary" onclick="saveReflection('rp-6','domain-6')">Save reflection</button><span style="font-size:12px;color:var(--ink-light)" id="rp-6-count">0 words</span></div>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">7</div><div class="section-title">Evidence Submission</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <div class="evidence-guide"><h4>What counts as strong evidence for Sustainability &amp; Responsible Business?</h4><ul>
+      <li>An ESG analysis or corporate sustainability report evaluation that goes beyond summary to critical assessment</li>
+      <li>A documented community or environmental initiative in which you played a substantive role — not just attended</li>
+      <li>A business plan or strategy recommendation that explicitly integrates ESG considerations into the financial model</li>
+      <li>A BRSR, GRI, or TCFD-aligned sustainability reporting exercise with verifiable inputs</li>
+      <li>A professional development record: certifications completed, reading logs, mentoring relationships, skills built — with evidence</li>
+    </ul></div>
+    <div class="evidence-cats">
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">📄</div><div class="ec-name">Academic Output</div><div class="ec-code">E1</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🏢</div><div class="ec-name">Experiential Learning</div><div class="ec-code">E2</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🏆</div><div class="ec-name">Co-curricular</div><div class="ec-code">E3</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🪞</div><div class="ec-name">Reflective Practice</div><div class="ec-code">E4</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">⭐</div><div class="ec-name">External Recognition</div><div class="ec-code">E5</div></div>
+      <div class="ev-cat" onclick="selectEvCat(this)"><div class="ec-icon">🎓</div><div class="ec-name">Capstone / Integrative</div><div class="ec-code">E6</div></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Artifact title</label><input class="form-control" type="text" placeholder="e.g. ESG Materiality Assessment — Tata Steel BRSR Report Analysis, T3"></div>
+      <div class="form-group"><label>Trimester</label><select class="form-control"><option value="">Select trimester</option><option>Trimester 1</option><option>Trimester 2</option><option>Trimester 3</option><option>Trimester 4</option><option>Trimester 5</option><option>Trimester 6</option></select></div>
+    </div>
+    <div class="form-group"><label>Relevance note</label><textarea class="form-control" rows="3" style="width:100%;padding:10px 14px;border:1px solid var(--rule);border-radius:var(--radius-sm);font-family:var(--sans);font-size:14px;background:var(--bg);resize:vertical" placeholder="What sustainability dimension does this artifact demonstrate? ESG literacy, systems thinking, or professional development? Be specific."></textarea></div>
+    <button class="btn-primary">Submit evidence for review</button>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">8</div><div class="section-title">Faculty Review Section</div><div class="section-chevron">▾</div></div>
+  <div class="section-body">
+    <table class="rubric-table"><thead><tr><th width="120">Level</th><th>What the faculty assessor looks for in the evidence</th></tr></thead><tbody>
+      <tr><td><span class="rubric-level-badge" style="background:#FDECEA;color:#922B21">Emerging</span></td><td>Sustainability treated as values/awareness only; no ESG framework application; no systems thinking; professional development reactive and unplanned; engagement performative rather than substantive.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#FEF5E7;color:#A04000">Developing</span></td><td>ESG frameworks known and applied in dedicated sustainability context; beginning cross-domain integration; some substantive non-academic sustainability engagement; professional development plan emerging.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#EBF5FB;color:#1A5276">Proficient</span></td><td>ESG integrated into non-sustainability business analysis unprompted; materiality assessment competence; active professional development practice documented; systems thinking applied; verifiable sustainability engagement.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#EAFAF1;color:#1E8449">Advanced</span></td><td>Sustainability initiative led or substantially contributed to with documented outcomes; ESG financial value case articulated; advocacy in non-sustainability settings; structured visible professional development; critical evaluation of greenwashing.</td></tr>
+      <tr><td><span class="rubric-level-badge" style="background:#F5EEF8;color:#6C3483">Exemplary</span></td><td>Verifiable sustainability impact; capability building in others; professional development that is exemplary and documented; portfolio compelling to a CSO, ESG analyst, or social investor; systemic contribution, not just individual action.</td></tr>
+    </tbody></table>
+    <div class="faculty-notes"><div class="faculty-note"><strong>Watch for portfolio greenwashing:</strong> Students who list many sustainability activities without substantive engagement evidence should not advance beyond Developing. "I attended a talk on ESG" is awareness. "I conducted an ESG analysis used by the company" is proficiency.</div></div>
+  </div></div>
+  <div class="section-block"><div class="section-header" onclick="toggleSection(this)"><div class="section-num">9</div><div class="section-title">Development Recommendations</div><div class="section-chevron">▾</div></div>
+  <div class="section-body"><div class="dev-grid">
+    <div class="dev-card"><h4><span class="dc-icon">🌱</span> Action</h4><ul><li>Choose one sustainability initiative at SBM, in Bengaluru, or in your home community and commit substantively — minimum 20 hours per trimester, documented</li><li>Conduct a personal carbon and social impact audit — what does your lifestyle cost the planet and produce for your community?</li><li>Read one company's BRSR or GRI report per trimester and write a one-page critical evaluation</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">📚</span> Reading</h4><ul><li><em>Doughnut Economics</em> (Raworth) — the most accessible framework for sustainability-integrated economic thinking</li><li><em>The Fifth Discipline</em> (Senge) — systems thinking as a management discipline</li><li><em>Let My People Go Surfing</em> (Chouinard) — values-led business model in practice</li><li>SEBI BRSR framework — read the actual regulatory document, not a summary</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">🏅</span> Certifications</h4><ul><li>GARP SCR (Sustainability and Climate Risk) — rigorous, recognised, growing in demand</li><li>GRI Certified Sustainability Professional</li><li>CFA ESG Investing Certificate</li><li>Cambridge Institute for Sustainability Leadership online programmes</li></ul></div>
+    <div class="dev-card"><h4><span class="dc-icon">🔗</span> Connections</h4><ul><li>CSRbox — India's largest CSR database for project and partnership identification</li><li>Social Alpha, Villgro — social innovation ecosystem entry points</li><li>NASSCOM Foundation — tech-for-good projects with structured student engagement</li><li>UN PRME — Principles for Responsible Management Education network events</li></ul></div>
+  </div></div></div>
+</div>
+
+</main>
+<script>
+function switchDomain(idx) {
+  document.querySelectorAll('.domain-page').forEach((p,i) => p.classList.toggle('active', i === idx));
+  document.querySelectorAll('.domain-tab').forEach((t,i) => {
+    t.classList.toggle('active', i === idx);
+    t.setAttribute('aria-selected', i === idx);
+  });
+  window.scrollTo({top: 0, behavior:'smooth'});
+}
+function toggleSection(header) {
+  header.closest('.section-block').classList.toggle('open');
+}
+function expandAll(domainId) {
+  document.getElementById(domainId).querySelectorAll('.section-block').forEach(b => b.classList.add('open'));
+}
+function collapseAll(domainId) {
+  document.getElementById(domainId).querySelectorAll('.section-block').forEach(b => b.classList.remove('open'));
+}
+function toggleLevel(item, stackId) {
+  const stack = document.getElementById(stackId);
+  const wasOpen = item.classList.contains('open');
+  stack.querySelectorAll('.level-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+function saveAssessment(stackId, domainId) {
+  const stack = document.getElementById(stackId);
+  const selected = stack.querySelector('.level-item.open');
+  const display = document.getElementById(stackId + '-display');
+  if (!selected) { display.textContent = '⚠ Please select a level first.'; return; }
+  const levelName = selected.querySelector('.level-name').textContent;
+  const levelTag = selected.querySelector('.level-tag').textContent;
+  stack.querySelectorAll('.level-item').forEach(i => i.classList.remove('selected'));
+  selected.classList.add('selected');
+  display.textContent = '✓ Saved: ' + levelName + ' (' + levelTag + ')';
+  display.style.color = 'var(--blue)';
+}
+function clearAssessment(stackId) {
+  document.getElementById(stackId).querySelectorAll('.level-item').forEach(i => i.classList.remove('open','selected'));
+  const display = document.getElementById(stackId + '-display');
+  display.textContent = 'No level selected yet';
+  display.style.color = '';
+}
+function selectPrompt(card, textareaId, promptText) {
+  card.closest('.section-body').querySelectorAll('.prompt-card').forEach(c => c.style.borderColor = '');
+  card.style.borderColor = 'var(--blue)';
+  const ta = document.getElementById(textareaId);
+  if (ta) { ta.placeholder = promptText; ta.focus(); }
+}
+function selectEvCat(el) {
+  el.closest('.evidence-cats').querySelectorAll('.ev-cat').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function saveReflection(textareaId, domainId) {
+  const ta = document.getElementById(textareaId);
+  if (!ta) return;
+  const words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+  if (words < 50) { alert('Please write at least 50 words before saving your reflection.'); return; }
+  const countEl = document.getElementById(textareaId + '-count');
+  if (countEl) { countEl.textContent = words + ' words — saved ✓'; countEl.style.color = 'var(--blue)'; }
+}
+// Word count for all reflection textareas
+document.querySelectorAll('.prompt-textarea').forEach(ta => {
+  if (!ta.id) return;
+  const countEl = document.getElementById(ta.id + '-count');
+  if (!countEl) return;
+  ta.addEventListener('input', () => {
+    const words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+    countEl.textContent = words + (words === 1 ? ' word' : ' words');
+    countEl.style.color = words >= 300 ? 'var(--blue)' : 'var(--ink-light)';
+  });
+});
+</script>
+</body>
+</html>
