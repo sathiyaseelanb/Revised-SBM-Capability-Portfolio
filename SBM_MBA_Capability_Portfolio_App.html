@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SBM MBA · Capability Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#2957A4;--blue-d:#1B3A6E;--blue-m:#3D6DBF;--blue-p:#EBF1FB;--blue-f:#F4F7FD;
+  --gold:#C9A84C;--gold-p:#FBF5E6;--gold-l:#F0E0B0;
+  --ink:#1A1A2E;--ink-m:#3D3D55;--ink-l:#6B6B88;
+  --rule:#DDE3EE;--surf:#FFFFFF;--bg:#F6F8FC;
+  --em:#C0392B;--dev:#E67E22;--pro:#2E86AB;--adv:#27AE60;--ex:#6C3483;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+  --r:12px;--rs:8px;
+  --shadow:0 2px 12px rgba(41,87,164,.09);
+  --shadow-md:0 4px 24px rgba(41,87,164,.14);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;font-size:15px;min-height:100vh}
+/* HEADER */
+.site-hdr{background:var(--blue-d);color:#fff;padding:0 32px;display:flex;align-items:center;gap:14px;height:58px;position:sticky;top:0;z-index:300;border-bottom:3px solid var(--gold)}
+.hdr-logo{font-family:var(--serif);font-size:18px;font-weight:500;color:#fff}
+.hdr-logo em{color:var(--gold-l);font-style:italic}
+.hdr-badge{background:rgba(201,168,76,.2);border:1px solid rgba(201,168,76,.4);color:var(--gold-l);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:20px}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.hdr-name{font-size:13px;color:rgba(255,255,255,.8)}
+.hdr-spec{font-size:11px;font-family:var(--mono);background:rgba(255,255,255,.12);padding:2px 9px;border-radius:10px;color:rgba(255,255,255,.7)}
+/* AP NAV */
+.ap-nav-wrap{background:var(--surf);border-bottom:1px solid var(--rule);padding:0 32px;position:sticky;top:58px;z-index:290;box-shadow:var(--shadow);overflow-x:auto}
+.ap-nav{display:flex;gap:0;min-width:max-content}
+.ap-tab{display:flex;flex-direction:column;align-items:center;padding:9px 20px 7px;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;gap:2px;min-width:72px}
+.ap-tab:hover{background:var(--blue-f);border-bottom-color:var(--rule)}
+.ap-tab.active{border-bottom-color:var(--blue)}
+.ap-code{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--blue-d)}
+.ap-tab.active .ap-code{color:var(--blue)}
+.ap-label{font-size:9px;color:var(--ink-l);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.ap-tab.active .ap-label{color:var(--blue)}
+.ap-stage-tag{font-size:8px;font-family:var(--mono);padding:1px 5px;border-radius:6px;margin-top:1px}
+.s1t{background:rgba(41,87,164,.12);color:var(--blue-d)}
+.s2t{background:rgba(39,174,96,.12);color:#1E8449}
+.ap-sep{align-self:center;color:var(--rule);font-size:16px;padding:0 2px;margin-bottom:12px}
+/* APP SHELL */
+.app-shell{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 100px)}
+/* SIDEBAR */
+.sidebar{background:var(--surf);border-right:1px solid var(--rule);padding:16px 0;position:sticky;top:100px;height:calc(100vh - 100px);overflow-y:auto}
+.sb-section{margin-bottom:4px}
+.sb-lbl{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-l);padding:4px 16px 2px;margin-top:8px}
+.sb-item{display:flex;align-items:center;gap:9px;padding:8px 16px;cursor:pointer;transition:all .15s;border-left:3px solid transparent;font-size:12px;color:var(--ink-m)}
+.sb-item:hover{background:var(--blue-f);color:var(--blue)}
+.sb-item.active{background:var(--blue-p);border-left-color:var(--blue);color:var(--blue);font-weight:500}
+.sb-ic{font-size:14px;flex-shrink:0;width:16px;text-align:center}
+.sb-sp-badge{font-size:9px;font-family:var(--mono);background:rgba(39,174,96,.15);color:#1E8449;padding:1px 5px;border-radius:6px;margin-left:auto}
+/* MAIN */
+.main-content{padding:28px 32px 60px;overflow-y:auto}
+.view{display:none}
+.view.active{display:block}
+/* DASH HERO */
+.dash-hero{background:var(--blue-d);border-radius:var(--r);padding:28px 32px;margin-bottom:22px;position:relative;overflow:hidden}
+.dash-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 75% 50%,rgba(201,168,76,.12) 0%,transparent 65%);pointer-events:none}
+.dash-hero h1{font-family:var(--serif);font-size:30px;font-weight:500;color:#fff;margin-bottom:6px}
+.dash-hero h1 em{color:var(--gold-l);font-style:italic}
+.dash-hero p{font-size:13px;color:rgba(255,255,255,.72);max-width:540px}
+.ap-progress{display:flex;align-items:center;gap:6px;margin-top:16px;flex-wrap:wrap}
+.apd{display:flex;flex-direction:column;align-items:center;gap:3px}
+.apd-c{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;font-weight:500;border:2px solid rgba(255,255,255,.25);color:rgba(255,255,255,.45)}
+.apd-c.done{background:var(--gold);border-color:var(--gold);color:#fff}
+.apd-c.current{background:#fff;border-color:#fff;color:var(--blue-d);font-weight:600}
+.apd-l{font-size:8px;color:rgba(255,255,255,.45);letter-spacing:.04em}
+.apd-c.done~.apd-l,.apd-c.current~.apd-l{color:rgba(255,255,255,.75)}
+.apc{width:20px;height:2px;background:rgba(255,255,255,.18);align-self:center;margin-bottom:12px}
+.apc.done{background:var(--gold)}
+/* KPI GRID */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.kpi-card{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px}
+.kpi-lbl{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-l);margin-bottom:5px}
+.kpi-val{font-family:var(--serif);font-size:26px;font-weight:500;color:var(--blue-d);margin-bottom:3px}
+.kpi-sub{font-size:11px;color:var(--ink-l)}
+/* DUAL CHARTS */
+.dual-charts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.chart-card{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);padding:20px}
+.chart-card h3{font-family:var(--serif);font-size:16px;font-weight:500;color:var(--blue-d);margin-bottom:2px}
+.chart-sub{font-size:11px;color:var(--ink-l);margin-bottom:12px}
+/* LONGI BARS */
+.longi-section{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);padding:20px;margin-bottom:18px}
+.longi-section h3{font-family:var(--serif);font-size:16px;font-weight:500;color:var(--blue-d);margin-bottom:3px}
+.longi-sub{font-size:11px;color:var(--ink-l);margin-bottom:16px}
+.longi-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.longi-lbl{font-size:11px;color:var(--ink-m);width:170px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.longi-bars{flex:1;display:flex;gap:2px;align-items:flex-end;height:28px}
+.longi-bw{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%}
+.longi-b{width:100%;border-radius:2px 2px 0 0;min-height:2px}
+.longi-bl{font-size:7px;font-family:var(--mono);color:var(--ink-l)}
+.longi-legend{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}
+.longi-li{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-l)}
+.longi-ld{width:9px;height:9px;border-radius:2px}
+/* LEVEL COLORS */
+.c-em{background:#C0392B}.c-dev{background:#E67E22}.c-pro{background:#2E86AB}.c-adv{background:#27AE60}.c-ex{background:#6C3483}
+.t-em{color:#C0392B}.t-dev{color:#E67E22}.t-pro{color:#2E86AB}.t-adv{color:#27AE60}.t-ex{color:#6C3483}
+/* SECTION CARDS */
+.section-card{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.sc-hdr{display:flex;align-items:center;gap:11px;padding:14px 18px;border-bottom:1px solid var(--rule);cursor:pointer;transition:background .15s;user-select:none}
+.sc-hdr:hover{background:var(--blue-f)}
+.sc-num{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;font-family:var(--mono);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sc-title{font-family:var(--serif);font-size:16px;font-weight:500;color:var(--blue-d);flex:1}
+.sc-chev{font-size:12px;color:var(--ink-l);transition:transform .25s}
+.section-card.sc-open .sc-chev{transform:rotate(180deg)}
+.sc-body{display:none;padding:20px 22px}
+.section-card.sc-open .sc-body{display:block}
+/* ASSESS HERO */
+.assess-hero{background:var(--blue-d);border-radius:var(--r);padding:24px 28px;margin-bottom:18px;position:relative;overflow:hidden}
+.assess-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(201,168,76,.1) 0%,transparent 65%);pointer-events:none}
+.d-num{font-family:var(--mono);font-size:11px;color:var(--gold-l);letter-spacing:.14em;margin-bottom:7px;display:block;opacity:.8}
+.assess-hero h2{font-family:var(--serif);font-size:26px;font-weight:500;color:#fff;margin-bottom:6px}
+.assess-hero h2 em{color:var(--gold-l);font-style:italic}
+.assess-hero p{font-size:13px;color:rgba(255,255,255,.72);max-width:540px}
+.po-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.po-tag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.82);font-size:10px;font-weight:500;letter-spacing:.05em;padding:2px 9px;border-radius:14px;font-family:var(--mono)}
+/* LEVEL SELECTOR */
+.level-hint{font-size:13px;color:var(--ink-l);margin-bottom:14px;font-style:italic}
+.level-pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.level-pill{display:flex;align-items:center;gap:7px;padding:9px 14px;border:2px solid var(--rule);border-radius:var(--rs);cursor:pointer;transition:all .2s;flex:1;min-width:120px}
+.level-pill:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.lp-sel-em{border-color:#C0392B;background:#FDECEA}
+.lp-sel-dev{border-color:#E67E22;background:#FEF5E7}
+.lp-sel-pro{border-color:#2E86AB;background:#EBF5FB}
+.lp-sel-adv{border-color:#27AE60;background:#EAFAF1}
+.lp-sel-ex{border-color:#6C3483;background:#F5EEF8}
+.lp-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.lp-name{font-weight:500;font-size:13px;flex:1}
+.lp-num{font-family:var(--mono);font-size:10px;color:var(--ink-l)}
+.level-desc{display:none;background:var(--blue-f);border:1px solid var(--rule);border-radius:var(--rs);padding:14px 16px;margin-bottom:8px;font-size:13px;color:var(--ink-m);line-height:1.7}
+.level-desc.ld-open{display:block}
+/* REFLECT */
+.reflect-card{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);padding:20px;margin-bottom:14px}
+.reflect-card h3{font-family:var(--serif);font-size:16px;font-weight:500;color:var(--blue-d);margin-bottom:3px}
+.reflect-sub{font-size:12px;color:var(--ink-l);margin-bottom:14px}
+.rf-field{margin-bottom:12px}
+.rf-lbl{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-m);margin-bottom:5px;display:flex;align-items:center;gap:7px}
+.rf-n{width:19px;height:19px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;font-family:var(--mono);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.rf-prompt{font-size:11px;color:var(--ink-l);font-style:italic;margin-bottom:5px}
+.rf-ta{width:100%;padding:10px 12px;border:1px solid var(--rule);border-radius:var(--rs);font-family:var(--sans);font-size:13px;color:var(--ink);resize:vertical;min-height:72px;background:var(--bg);transition:border-color .2s;line-height:1.6}
+.rf-ta:focus{outline:none;border-color:var(--blue);background:#fff}
+.wc{font-size:11px;color:var(--ink-l);text-align:right;margin-top:3px}
+.wc.wc-ok{color:var(--adv)}
+/* EVIDENCE */
+.evidence-card{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);padding:20px;margin-bottom:14px}
+.evidence-card h3{font-family:var(--serif);font-size:16px;font-weight:500;color:var(--blue-d);margin-bottom:12px}
+.ev-prompt{background:var(--blue-f);border:1px solid rgba(41,87,164,.1);border-radius:var(--rs);padding:10px 13px;font-size:13px;color:var(--ink-m);margin-bottom:8px;line-height:1.6}
+.ev-prompt::before{content:'▸ ';color:var(--gold);font-weight:600}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:var(--rs);font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .15s}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-d);transform:translateY(-1px)}
+.btn-secondary{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+.btn-secondary:hover{background:var(--blue-p)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#A8892A}
+.btn-sm{padding:6px 13px;font-size:12px}
+/* CAP TABLE */
+.cap-table{width:100%;border-collapse:collapse;margin-bottom:16px}
+.cap-table th{padding:9px 12px;background:var(--blue-d);color:#fff;font-size:11px;font-weight:500;letter-spacing:.05em;text-align:left}
+.cap-table td{padding:10px 12px;font-size:13px;color:var(--ink-m);border-bottom:1px solid var(--rule);vertical-align:top}
+.cap-table tr:hover td{background:var(--blue-f)}
+.lb{font-size:10px;font-family:var(--mono);font-weight:500;padding:2px 7px;border-radius:7px;display:inline-block;white-space:nowrap}
+.lb-em{background:#FDECEA;color:#C0392B}.lb-dev{background:#FEF5E7;color:#E67E22}
+.lb-pro{background:#EBF5FB;color:#2E86AB}.lb-adv{background:#EAFAF1;color:#27AE60}
+.lb-ex{background:#F5EEF8;color:#6C3483}.lb-none{background:var(--bg);color:var(--ink-l)}
+/* SPEC LOCKED */
+.spec-locked{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:52px 36px;text-align:center;background:var(--surf);border:1px solid var(--rule);border-radius:var(--r)}
+.spec-locked-icon{font-size:44px;margin-bottom:14px;opacity:.35}
+.spec-locked h3{font-family:var(--serif);font-size:20px;font-weight:500;color:var(--ink-m);margin-bottom:6px}
+.spec-locked p{font-size:13px;color:var(--ink-l);max-width:380px}
+/* SPEC SELECTOR */
+.spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.spec-opt{border:2px solid var(--rule);border-radius:var(--rs);padding:12px 14px;cursor:pointer;transition:all .2s;text-align:center}
+.spec-opt:hover{border-color:var(--blue);background:var(--blue-f)}
+.spec-opt.sel{border-color:var(--blue);background:var(--blue-p)}
+.spec-opt-ic{font-size:22px;margin-bottom:5px}
+.spec-opt-nm{font-size:12px;font-weight:500;color:var(--ink-m)}
+.spec-opt.sel .spec-opt-nm{color:var(--blue)}
+/* GRAD */
+.grad-hero{background:linear-gradient(135deg,var(--blue-d) 0%,#2E4A8C 100%);border-radius:var(--r);padding:32px 36px;margin-bottom:22px;position:relative;overflow:hidden;text-align:center}
+.grad-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,.16) 0%,transparent 65%)}
+.grad-hero h1{font-family:var(--serif);font-size:32px;font-weight:500;color:#fff;margin-bottom:6px}
+.grad-hero h1 em{color:var(--gold-l)}
+.grad-hero p{font-size:14px;color:rgba(255,255,255,.72)}
+.readiness-ring{display:flex;justify-content:center;gap:36px;margin-top:20px;flex-wrap:wrap}
+.rr-item{display:flex;flex-direction:column;align-items:center;gap:6px}
+.rr-lbl{font-size:10px;color:rgba(255,255,255,.65);letter-spacing:.05em;text-transform:uppercase}
+.rr-score{font-family:var(--serif);font-size:32px;font-weight:500;color:var(--gold-l)}
+.rr-sub{font-size:10px;color:rgba(255,255,255,.45)}
+.grad-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.grad-card{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);padding:20px}
+.grad-card h3{font-family:var(--serif);font-size:16px;font-weight:500;color:var(--blue-d);margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.strength-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.strength-list li{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--ink-m);padding:7px 11px;background:var(--blue-f);border-radius:var(--rs)}
+.sl-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.priority-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.priority-list li{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--ink-m);padding:9px 11px;background:#FEF5E7;border-left:3px solid var(--dev);border-radius:0 var(--rs) var(--rs) 0}
+/* ENDORSE */
+.endorse-card{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);padding:20px;margin-bottom:14px}
+.endorse-card h3{font-family:var(--serif);font-size:16px;font-weight:500;color:var(--blue-d);margin-bottom:12px}
+.endorse-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ef label{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-m);margin-bottom:5px;display:block}
+.ef input,.ef textarea,.ef select{width:100%;padding:9px 12px;border:1px solid var(--rule);border-radius:var(--rs);font-family:var(--sans);font-size:13px;color:var(--ink);background:var(--bg)}
+.ef textarea{resize:vertical;min-height:72px}
+.ef input:focus,.ef textarea:focus,.ef select:focus{outline:none;border-color:var(--blue);background:#fff}
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--blue-d);color:#fff;padding:10px 18px;border-radius:var(--rs);font-size:13px;box-shadow:var(--shadow-md);z-index:1000;transform:translateY(80px);opacity:0;transition:all .3s;display:flex;align-items:center;gap:7px}
+.toast.show{transform:translateY(0);opacity:1}
+/* MISC */
+.info-note{background:var(--gold-p);border:1px solid var(--gold-l);border-radius:var(--rs);padding:11px 14px;font-size:13px;color:var(--ink-m);margin-bottom:14px}
+.info-note strong{color:var(--blue-d)}
+.flex-gap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mt-3{margin-top:12px}.mt-4{margin-top:16px}.mb-3{margin-bottom:12px}
+@media(max-width:860px){
+  .app-shell{grid-template-columns:1fr}.sidebar{display:none}
+  .dual-charts,.grad-grid,.endorse-grid,.kpi-grid{grid-template-columns:1fr}
+  .spec-grid{grid-template-columns:1fr 1fr}.main-content{padding:18px 16px 40px}
+}
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<header class="site-hdr">
+  <div class="hdr-logo">SBM&nbsp;<em>MBA</em></div>
+  <div class="hdr-badge">Capability Portfolio</div>
+  <div class="hdr-right">
+    <span class="hdr-name" id="hdr-name">Student Name</span>
+    <span class="hdr-spec" id="hdr-spec">Common MBA</span>
+  </div>
+</header>
+<!-- AP NAV -->
+<div class="ap-nav-wrap">
+  <nav class="ap-nav">
+    <div class="ap-tab active" onclick="setAP(0)" id="apt0"><span class="ap-code">A0</span><span class="ap-label">Joining</span><span class="ap-stage-tag s1t">Stage 1</span></div>
+    <div class="ap-sep">·</div>
+    <div class="ap-tab" onclick="setAP(1)" id="apt1"><span class="ap-code">A1</span><span class="ap-label">End T1</span><span class="ap-stage-tag s1t">Stage 1</span></div>
+    <div class="ap-sep">·</div>
+    <div class="ap-tab" onclick="setAP(2)" id="apt2"><span class="ap-code">A2</span><span class="ap-label">End T2</span><span class="ap-stage-tag s1t">Stage 1</span></div>
+    <div class="ap-sep">·</div>
+    <div class="ap-tab" onclick="setAP(3)" id="apt3"><span class="ap-code">A3</span><span class="ap-label">End T3</span><span class="ap-stage-tag s2t">Stage 2</span></div>
+    <div class="ap-sep">·</div>
+    <div class="ap-tab" onclick="setAP(4)" id="apt4"><span class="ap-code">A4</span><span class="ap-label">End T4</span><span class="ap-stage-tag s2t">Stage 2</span></div>
+    <div class="ap-sep">·</div>
+    <div class="ap-tab" onclick="setAP(5)" id="apt5"><span class="ap-code">A5</span><span class="ap-label">End T5</span><span class="ap-stage-tag s2t">Stage 2</span></div>
+    <div class="ap-sep">·</div>
+    <div class="ap-tab" onclick="setAP(6)" id="apt6"><span class="ap-code">A6</span><span class="ap-label">Graduation</span><span class="ap-stage-tag s2t">Stage 2</span></div>
+  </nav>
+</div>
+<!-- APP SHELL -->
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="sb-section">
+    <div class="sb-lbl">Portfolio</div>
+    <div class="sb-item active" onclick="showView('dashboard')" id="sb-dashboard"><span class="sb-ic">📊</span>Dashboard</div>
+  </div>
+  <div class="sb-section">
+    <div class="sb-lbl">Common MBA Track</div>
+    <div class="sb-item" onclick="showView('d1')" id="sb-d1"><span class="sb-ic">⚙️</span>Business Problem Solving</div>
+    <div class="sb-item" onclick="showView('d2')" id="sb-d2"><span class="sb-ic">📈</span>Analytical Decision Making</div>
+    <div class="sb-item" onclick="showView('d3')" id="sb-d3"><span class="sb-ic">🧭</span>Leadership &amp; Influence</div>
+    <div class="sb-item" onclick="showView('d4')" id="sb-d4"><span class="sb-ic">🌐</span>Global, Ethical &amp; Legal</div>
+    <div class="sb-item" onclick="showView('d5')" id="sb-d5"><span class="sb-ic">🤝</span>Teamwork &amp; Self Leadership</div>
+    <div class="sb-item" onclick="showView('d6')" id="sb-d6"><span class="sb-ic">💡</span>Innovation &amp; Entrepreneurship</div>
+    <div class="sb-item" onclick="showView('d7')" id="sb-d7"><span class="sb-ic">🔬</span>Research &amp; Knowledge</div>
+    <div class="sb-item" onclick="showView('d8')" id="sb-d8"><span class="sb-ic">🌱</span>Sustainability &amp; Lifelong</div>
+  </div>
+  <div class="sb-section">
+    <div class="sb-lbl">Specialization Track</div>
+    <div class="sb-item" onclick="showView('spec')" id="sb-spec"><span class="sb-ic">🎓</span><span id="sb-spec-lbl">Specialization</span><span class="sb-sp-badge">A3+</span></div>
+  </div>
+  <div class="sb-section">
+    <div class="sb-lbl">Programme End</div>
+    <div class="sb-item" onclick="showView('graduation')" id="sb-graduation"><span class="sb-ic">🏆</span>Graduation Readiness</div>
+  </div>
+</aside>
+<main class="main-content">
+<!-- DASHBOARD VIEW -->
+<div class="view active" id="view-dashboard">
+  <div class="dash-hero">
+    <h1>Capability <em>Portfolio</em></h1>
+    <p>Your longitudinal development record across the SBM MBA. Two developmental journeys: Common MBA capabilities (A0→A6) and Specialization capabilities (A3→A6).</p>
+    <div class="ap-progress" id="ap-progress-dots"></div>
+  </div>
+  <!-- Student Setup -->
+  <div class="section-card sc-open" style="margin-bottom:18px">
+    <div class="sc-hdr" onclick="toggleCard(this)"><div class="sc-num">★</div><div class="sc-title">Student Profile &amp; Specialization</div><div class="sc-chev">▾</div></div>
+    <div class="sc-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+        <div><label style="font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-m);margin-bottom:5px;display:block">Student Name</label>
+        <input type="text" id="inp-name" placeholder="Your full name" oninput="updateProfile()" style="width:100%;padding:9px 12px;border:1px solid var(--rule);border-radius:var(--rs);font-family:var(--sans);font-size:13px;background:var(--bg)"></div>
+        <div><label style="font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-m);margin-bottom:5px;display:block">Registration Number</label>
+        <input type="text" id="inp-reg" placeholder="e.g. SBM2024MBA001" style="width:100%;padding:9px 12px;border:1px solid var(--rule);border-radius:var(--rs);font-family:var(--sans);font-size:13px;background:var(--bg)"></div>
+      </div>
+      <div style="font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-m);margin-bottom:8px">Select Specialization <span style="color:var(--ink-l);font-weight:400;text-transform:none">(active from A3 onwards)</span></div>
+      <div class="spec-grid">
+        <div class="spec-opt" onclick="selectSpec('bai')" id="sopt-bai"><div class="spec-opt-ic">🤖</div><div class="spec-opt-nm">Business Analytics &amp; AI</div></div>
+        <div class="spec-opt" onclick="selectSpec('fin')" id="sopt-fin"><div class="spec-opt-ic">💰</div><div class="spec-opt-nm">Finance</div></div>
+        <div class="spec-opt" onclick="selectSpec('hrm')" id="sopt-hrm"><div class="spec-opt-ic">👥</div><div class="spec-opt-nm">Human Resource Management</div></div>
+        <div class="spec-opt" onclick="selectSpec('los')" id="sopt-los"><div class="spec-opt-ic">⚙️</div><div class="spec-opt-nm">Lean Operations &amp; Systems</div></div>
+        <div class="spec-opt" onclick="selectSpec('mkt')" id="sopt-mkt"><div class="spec-opt-ic">📣</div><div class="spec-opt-nm">Marketing</div></div>
+        <div class="spec-opt" onclick="selectSpec('ib')" id="sopt-ib"><div class="spec-opt-ic">✈️</div><div class="spec-opt-nm">International Business</div></div>
+      </div>
+    </div>
+  </div>
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-lbl">Current Assessment</div><div class="kpi-val" id="kpi-ap">A0</div><div class="kpi-sub" id="kpi-ap-sub">Joining Assessment</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Domains Assessed</div><div class="kpi-val" id="kpi-doms">0/8</div><div class="kpi-sub">Common MBA Track</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Average Level</div><div class="kpi-val" id="kpi-avg">—</div><div class="kpi-sub" id="kpi-avg-sub">No assessments yet</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Portfolio Stage</div><div class="kpi-val" id="kpi-stage">1</div><div class="kpi-sub" id="kpi-stage-sub">Foundation MBA Development</div></div>
+  </div>
+  <!-- Dual Radar Charts -->
+  <div class="dual-charts">
+    <div class="chart-card">
+      <h3>MBA Capability Profile</h3>
+      <div class="chart-sub">Common Track · A0 → A6 · Blue = current, Dashed = previous</div>
+      <svg viewBox="0 0 280 280" style="width:100%;max-height:250px">
+        <g transform="translate(140,140)" id="mba-radar"></g>
+      </svg>
+    </div>
+    <div class="chart-card">
+      <h3>Specialization Capability Profile</h3>
+      <div class="chart-sub" id="spec-chart-sub">Active from A3 after specialization selection</div>
+      <svg viewBox="0 0 280 280" style="width:100%;max-height:250px">
+        <g transform="translate(140,140)" id="spec-radar"></g>
+      </svg>
+    </div>
+  </div>
+  <!-- Longitudinal Growth Bars -->
+  <div class="longi-section">
+    <h3>Longitudinal Growth — MBA Capability Track</h3>
+    <div class="longi-sub">Progress across all eight Common MBA domains from A0 to A6. Current assessment point highlighted.</div>
+    <div id="longi-bars"></div>
+    <div class="longi-legend">
+      <div class="longi-li"><div class="longi-ld c-em"></div>Emerging</div>
+      <div class="longi-li"><div class="longi-ld c-dev"></div>Developing</div>
+      <div class="longi-li"><div class="longi-ld c-pro"></div>Proficient</div>
+      <div class="longi-li"><div class="longi-ld c-adv"></div>Advanced</div>
+      <div class="longi-li"><div class="longi-ld c-ex"></div>Exemplary</div>
+    </div>
+  </div>
+  <!-- Domain Summary -->
+  <div class="section-card sc-open">
+    <div class="sc-hdr" onclick="toggleCard(this)"><div class="sc-num">↗</div><div class="sc-title">Domain Summary — Current Assessment Point</div><div class="sc-chev">▾</div></div>
+    <div class="sc-body"><div id="dom-summary"></div></div>
+  </div>
+</div>
+<!-- DOMAIN VIEWS (D1-D8) -->
+<div class="view" id="view-d1"></div>
+<div class="view" id="view-d2"></div>
+<div class="view" id="view-d3"></div>
+<div class="view" id="view-d4"></div>
+<div class="view" id="view-d5"></div>
+<div class="view" id="view-d6"></div>
+<div class="view" id="view-d7"></div>
+<div class="view" id="view-d8"></div>
+<!-- SPECIALIZATION VIEW -->
+<div class="view" id="view-spec"><div id="spec-view-inner"></div></div>
+<!-- GRADUATION VIEW -->
+<div class="view" id="view-graduation">
+  <div class="grad-hero">
+    <h1>Graduation <em>Readiness</em> Report</h1>
+    <p>A comprehensive summary of your development — demonstrating what kind of MBA graduate and what kind of specialist you have become.</p>
+    <div class="readiness-ring">
+      <div class="rr-item"><span class="rr-score" id="grad-mba">—</span><span class="rr-lbl">MBA Capability</span><span class="rr-sub">Common Track</span></div>
+      <div class="rr-item"><span class="rr-score" id="grad-spec">—</span><span class="rr-lbl">Specialization</span><span class="rr-sub" id="grad-spec-sub">Not selected</span></div>
+      <div class="rr-item"><span class="rr-score" id="grad-day1">—</span><span class="rr-lbl">Day-1 Readiness</span><span class="rr-sub">Employer Ready</span></div>
+    </div>
+  </div>
+  <div class="grad-grid">
+    <div class="grad-card"><h3>💪 MBA Strength Areas</h3><ul class="strength-list" id="mba-strengths"><li><span class="sl-dot" style="background:var(--rule)"></span>Complete assessments to identify strengths</li></ul></div>
+    <div class="grad-card"><h3>🎯 Specialization Strengths</h3><ul class="strength-list" id="spec-strengths"><li><span class="sl-dot" style="background:var(--rule)"></span>Complete specialization assessment (A3+)</li></ul></div>
+    <div class="grad-card"><h3>📈 Development Priorities</h3><ul class="priority-list" id="dev-priorities"><li>Complete all assessment points to generate priorities</li></ul></div>
+    <div class="grad-card"><h3>📊 MBA Capability Profile</h3><div id="grad-mba-table"></div></div>
+  </div>
+  <!-- Faculty Endorsement -->
+  <div class="endorse-card">
+    <h3>Faculty Endorsement</h3>
+    <div class="endorse-grid">
+      <div class="ef"><label>Faculty Mentor Name</label><input type="text" placeholder="Faculty name"></div>
+      <div class="ef"><label>Endorsement Date</label><input type="date"></div>
+      <div class="ef" style="grid-column:span 2"><label>Faculty Assessment &amp; Endorsement Statement</label><textarea rows="4" placeholder="Holistic assessment of the student's development journey across the programme..."></textarea></div>
+      <div class="ef"><label>Day-1 Readiness Assessment</label><select><option value="">Select</option><option>Highly Ready — Recommend without reservation</option><option>Ready — Recommend with confidence</option><option>Broadly Ready — Minor development needed</option><option>Developing — Targeted support recommended</option></select></div>
+      <div class="ef"><label>Specialization Readiness</label><select><option value="">Select</option><option>Exemplary specialist</option><option>Strong specialist</option><option>Competent specialist</option><option>Developing specialist</option></select></div>
+    </div>
+  </div>
+  <!-- Graduate Reflection -->
+  <div class="endorse-card">
+    <h3>Graduate Reflection</h3>
+    <p style="font-size:13px;color:var(--ink-l);margin-bottom:14px"><em>"What kind of MBA graduate have I become? What kind of specialist have I become?"</em></p>
+    <div class="ef mb-3"><label>What kind of MBA graduate have I become?</label><textarea rows="5" placeholder="Reflect holistically on your growth across the eight capability domains. What are your defining strengths? How have you grown since A0?"></textarea></div>
+    <div class="ef mb-3"><label>What kind of specialist have I become?</label><textarea rows="5" placeholder="Reflect on your specialization journey from A3 to A6. What specialist capabilities have you developed? What professional identity have you built?"></textarea></div>
+    <div class="ef mb-3"><label>My vision for the first year of my career</label><textarea rows="4" placeholder="What do you intend to do with these capabilities in your first year of professional life?"></textarea></div>
+    <button class="btn btn-gold mt-3" onclick="generateGradReport()">Generate Readiness Report</button>
+  </div>
+</div>
+</main>
+</div>
+<div class="toast" id="toast"><span>✓</span><span id="toast-msg">Saved</span></div>
+<script>
+// ═══════════════════════════════════════════════════
+// APPLICATION STATE
+// ═══════════════════════════════════════════════════
+const S = {
+  ap: 0, spec: null, name: 'Student Name',
+  data: {},   // key: "d1_A0" → { level, reflections:{} }
+  sdata: {}   // key: "bai_data-analytics_A3" → { level, reflection }
+};
+
+// ═══════════════════════════════════════════════════
+// STATIC DATA
+// ═══════════════════════════════════════════════════
+const APS = [
+  {code:'A0',label:'Joining Assessment',trim:'Joining',stage:1},
+  {code:'A1',label:'End of Trimester 1',trim:'T1',stage:1},
+  {code:'A2',label:'End of Trimester 2',trim:'T2',stage:1},
+  {code:'A3',label:'End of Trimester 3',trim:'T3',stage:2},
+  {code:'A4',label:'End of Trimester 4',trim:'T4',stage:2},
+  {code:'A5',label:'End of Trimester 5',trim:'T5',stage:2},
+  {code:'A6',label:'Graduation Assessment',trim:'Grad',stage:2}
+];
+const LVS = [
+  {id:'em',label:'Emerging',lb:'lb-em',cls:'c-em',tcls:'t-em',color:'#C0392B',selcls:'lp-sel-em',num:1},
+  {id:'dev',label:'Developing',lb:'lb-dev',cls:'c-dev',tcls:'t-dev',color:'#E67E22',selcls:'lp-sel-dev',num:2},
+  {id:'pro',label:'Proficient',lb:'lb-pro',cls:'c-pro',tcls:'t-pro',color:'#2E86AB',selcls:'lp-sel-pro',num:3},
+  {id:'adv',label:'Advanced',lb:'lb-adv',cls:'c-adv',tcls:'t-adv',color:'#27AE60',selcls:'lp-sel-adv',num:4},
+  {id:'ex',label:'Exemplary',lb:'lb-ex',cls:'c-ex',tcls:'t-ex',color:'#6C3483',selcls:'lp-sel-ex',num:5}
+];
+const lvl = id => LVS.find(l=>l.id===id);
+const lvlNum = id => lvl(id)?.num || 0;
+
+const DOMAINS = [
+  {id:'d1',code:'D1',po:'PO1',icon:'⚙️',name:'Business Problem Solving',short:'Problem Solving',
+   intro:'The capacity to identify, structure, and resolve complex business challenges using frameworks, evidence, and contextual judgement — the engine through which MBA knowledge becomes professional value.',
+   lvls:{
+     em:'You recognise problems as presented but lack systematic approaches to problem framing or analysis. You tend to move to solutions before fully understanding the problem. Your use of frameworks is surface-level and drawn primarily from recent coursework.',
+     dev:'You apply structured frameworks to moderately defined problems. You are developing the habit of questioning initial problem frames and generating alternatives. You require guidance with highly ambiguous or novel situations.',
+     pro:'You independently diagnose complex problems in familiar domains. You adapt frameworks to context, generate and evaluate multiple options, and communicate recommendations in a structured, audience-aware manner. This is the expected Day-1 level for MBA graduates.',
+     adv:'You operate effectively across unfamiliar domains and under genuine uncertainty. You integrate cross-functional thinking, anticipate second-order consequences, and have a track record of real organisational problem-solving with demonstrable impact.',
+     ex:'You elevate the problem-solving capacity of organisations around you. You design frameworks others use. You identify systemic problems before they are articulated. Your track record includes high-stakes situations where your thinking changed outcomes that mattered.'
+   },
+   reflPrompts:['Describe a situation where you had to define the problem itself — it was not given to you. What did discovering the real problem reveal?','Reflect on a time your first reading of a problem turned out to be wrong. What changed when you reframed it?','Examine your framework choices honestly — did you pick the tool that fit, or the tool you knew?','How has your approach to problem solving changed since your previous assessment point?','What one aspect of your problem-solving capability do you most need to develop before the next assessment?','What is your specific, time-bound action plan to close this development gap?'],
+   evPrompts:['A case analysis where you defined the problem, applied a framework, and generated a structured recommendation','An internship or live project report demonstrating real organisational problem-solving with visible impact','A competition entry requiring structured problem diagnosis under time pressure','A documented instance where you identified a problem no one had yet named']},
+  {id:'d2',code:'D2',po:'PO2',icon:'📈',name:'Analytical Decision Making',short:'Analytical Thinking',
+   intro:'The ability to gather, interpret, and synthesise data to make well-reasoned decisions under uncertainty. Analytical capability is the amplifier of all other management knowledge.',
+   lvls:{
+     em:'You work with whatever data is provided without questioning its quality or appropriateness. You use familiar descriptive tools regardless of whether they suit the question. Decision recommendations are loosely connected to your analysis.',
+     dev:'You perform a range of analyses with reasonable accuracy when the data is clean and the method is specified. You are developing data quality habits. You distinguish correlation from causation in principle but occasionally conflate them in practice.',
+     pro:'You independently design an analytical approach, select appropriate methods, evaluate data quality proactively, and build models with explicit assumptions. You communicate findings to non-technical audiences clearly, connecting numbers to business implications.',
+     adv:'You design analytical frameworks others can follow. You work fluidly with ambiguous, incomplete, or contradictory data. You have used advanced tools in real decision-making contexts. You can coordinate analytical teams toward shared objectives.',
+     ex:'You have a verifiable track record of analytical work that influenced real organisational decisions. You build analytical capability in others and engage critically with AI outputs — knowing when to trust and when to challenge them.'
+   },
+   reflPrompts:['Describe a time when data you were given turned out to be incomplete or misleading — what did you discover and what did you do?','Examine the assumptions behind an analytical recommendation you made — were they justified?','Describe translating a complex finding to a non-technical audience — what did you show and what did you leave out?','How has your analytical capability developed since the previous assessment point?','Where does your analytical thinking most need to develop before the next assessment?','What is your specific action plan to close this development gap?'],
+   evPrompts:['A quantitative assignment where you built, explained, and defended a model — not just ran it','A financial analysis, market research, or operations study with real data and a decision recommendation','A data visualisation project where the insight is visible and the design is purposeful','A scenario analysis or sensitivity model developed for an internship or live project']},
+  {id:'d3',code:'D3',po:'PO3',icon:'🧭',name:'Leadership and Influence',short:'Leadership',
+   intro:'The capacity to guide, inspire, and mobilise others toward shared goals — from within formal authority and without it. Leadership in the SBM MBA is inseparable from values: the discipline to lead with integrity when it would be easier not to.',
+   lvls:{
+     em:'You participate in group settings but have not yet consistently taken initiative to lead — to set direction, develop others, or hold yourself accountable for team outcomes. You tend to avoid difficult conversations.',
+     dev:'You take on leadership roles in structured settings and deliver on their basic requirements. You are beginning to develop others informally. You have received feedback on your leadership and made some visible adjustment in response.',
+     pro:'You lead with consistency across multiple contexts. You adapt your style to the person and situation. You take public responsibility for outcomes. You have a practice of seeking and genuinely integrating feedback. You navigate conflict directly and constructively.',
+     adv:'You have demonstrable impact on organisations beyond your immediate team. You handle high-stakes conflicts with composure and principled clarity. Your values are visible under pressure. You mentor others with evidence of their growth.',
+     ex:'You have built leadership capacity in others as a primary output of your MBA experience. You have led through significant change, adversity, or ethical challenge where the stakes were real. Your portfolio contains independently verifiable evidence of leadership impact.'
+   },
+   reflPrompts:['Describe a specific leadership failure — a moment you did not show up as the leader you intended to be. What changed in you?','Describe influencing people who had no formal reason to follow your lead — what worked and what did not?','Describe a piece of difficult feedback about your leadership — what was your reaction and what did you concretely change?','How has your leadership approach developed since the previous assessment point?','What leadership capability do you most need to develop before the next assessment?','What is your specific, time-bound action plan to develop this?'],
+   evPrompts:['A 360° feedback report or structured peer assessment with your response and action plan','A documented leadership role with specific outcomes: team results, conflicts navigated, development delivered','An internship supervisor assessment referencing your team contribution or leadership behaviour','Evidence that someone you mentored grew — their testimony, their outcome, or both']},
+  {id:'d4',code:'D4',po:'PO4',icon:'🌐',name:'Global, Ethical and Legal Awareness',short:'Global & Ethical',
+   intro:'The capacity to understand and navigate business environments that cross national, cultural, regulatory, and ethical boundaries — maintaining principled clarity when legal compliance and ethical obligation diverge.',
+   lvls:{
+     em:'You have general awareness that business operates globally and that cultural and legal differences matter, but you have not developed systematic frameworks for navigating these differences. Your ethical reasoning is primarily intuitive.',
+     dev:'You apply cultural analysis frameworks in structured academic contexts. You understand major international trade and regulatory frameworks in principle. You are developing cultural self-awareness and beginning to question your own assumptions.',
+     pro:'You analyse global business situations with fluency, integrating economic, cultural, legal, and ethical dimensions. You adapt behaviour in cross-cultural settings observably. You maintain ethical clarity, distinguishing cultural adaptation from ethical compromise.',
+     adv:'You have demonstrable experience navigating real cross-cultural or international complexity. You have handled a genuine regulatory or ethical dilemma professionally. You build cross-cultural understanding in teams you lead.',
+     ex:'You have built cross-cultural capability across multiple substantive international contexts. You engage with global ethical dilemmas with the sophistication of a senior international manager without losing ethical grounding.'
+   },
+   reflPrompts:['Describe a moment when you noticed your own cultural assumptions shaping your interpretation — what changed in your behaviour?','Describe a cross-cultural interaction that went wrong — what did it teach you about yourself?','Identify a global trend underappreciated in Indian business discourse and explain its strategic implications.','How has your global and ethical awareness developed since the previous assessment?','What aspect of global or ethical capability most needs your attention before the next assessment?','What is your action plan to develop this capability?'],
+   evPrompts:['An international business case analysis integrating economic, cultural, legal, and ethical dimensions','A reflection essay on a cross-cultural experience with specific examples and honest self-analysis','Evidence of a regulatory or ethical dilemma navigated in a professional or project context','A global business simulation performance report with reflective analysis']},
+  {id:'d5',code:'D5',po:'PO5',icon:'🤝',name:'Teamwork and Self Leadership',short:'Teamwork & Self',
+   intro:'The ability to contribute effectively to collaborative work, manage your own performance and emotional state, and sustain productive professional relationships — especially under pressure and across difference.',
+   lvls:{
+     em:'You participate in team settings and complete assigned tasks. You have limited awareness of how your behaviour impacts team dynamics. Your self-management under pressure is inconsistent. You rely on external structure to stay on track.',
+     dev:'You contribute reliably to team processes and are developing awareness of team dynamics beyond your own contribution. You manage routine workloads effectively but struggle with high-pressure or conflicted team situations.',
+     pro:'You contribute strategically to team success — not just completing tasks but understanding and enhancing how the team functions. You manage your performance and emotional response under significant pressure. You build productive relationships across difference.',
+     adv:'You consistently elevate team performance. You navigate interpersonal tension with maturity and skill. You have a documented self-development practice — beyond coursework — that is visible and intentional.',
+     ex:'You transform team culture. You have built self-leadership capacity in others. Your self-mastery under genuinely challenging conditions is evident in your portfolio and corroborated by others.'
+   },
+   reflPrompts:['Describe a team experience that was genuinely difficult — what was your contribution to both the difficulty and the resolution?','Reflect on your self-management under the most intense pressure you faced in the MBA — what did you do well and what would you change?','Describe a relationship in a team that you found difficult to navigate — what did you do and what did you learn?','How has your teamwork and self-leadership developed since the previous assessment?','What is your most significant remaining development need in this domain?','What is your action plan to address this before the next assessment?'],
+   evPrompts:['A team feedback record with specific behavioural observations from peers','A self-leadership record: personal development plan, reflection journal, feedback log','An internship supervisor assessment referencing your team contribution and self-management','Evidence of navigating a specific team conflict with a constructive documented outcome']},
+  {id:'d6',code:'D6',po:'PO6',icon:'💡',name:'Innovation and Entrepreneurship',short:'Innovation',
+   intro:'The ability to identify opportunities others overlook, challenge assumptions others accept, and build something where nothing existed before. Innovation is a practised discipline, not a personality type.',
+   lvls:{
+     em:'You are curious and generative — you enjoy ideating — but have not yet developed the discipline to take an idea through structured validation. Innovation feels like a creative act rather than a hypothesis-testing process. You have not built or launched anything in a real context.',
+     dev:'You have applied design thinking or entrepreneurship frameworks in a structured academic or co-curricular context. You have conducted user research and produced a prototype in at least one setting. You are developing the habit of separating ideation from evaluation.',
+     pro:'You have moved an idea through the full design thinking cycle in a real or realistic context. You treat innovation as hypothesis-testing. You can build a business model, identify its riskiest assumptions, and design a test. This is Day-1 readiness for an innovation role.',
+     adv:'You have launched something that reached real users or customers with verifiable results. You have managed a pivot, resource constraint, or stakeholder resistance in the innovation process. You can rigorously evaluate others\' innovations.',
+     ex:'You have a verifiable innovation track record at real scale with documented impact. Beyond your own work, you build innovation capacity in others — designing processes, mentoring innovators, creating conditions in which innovation happens.'
+   },
+   reflPrompts:['Describe an idea you were convinced was good until user research or testing proved otherwise — what changed?','Describe a failed innovation experiment — what did you learn that no other path could have taught?','Apply design thinking to a product you use regularly that you believe is poorly designed for its user.','How has your innovation and entrepreneurship capability developed since the previous assessment?','What is the most important innovation capability you need to develop before the next assessment?','What is your action plan — with a specific prototype, test, or launch — to develop this?'],
+   evPrompts:['A user research report: empathy interviews, journey maps, or observation studies with clear insights','A prototype tested with real users and iterated based on their feedback','A business plan with validated (not just documented) assumptions','A launched initiative — product, service, event, or social venture — with evidence of uptake or impact']},
+  {id:'d7',code:'D7',po:'PO7',icon:'🔬',name:'Research and Knowledge Creation',short:'Research',
+   intro:'The discipline of generating knowledge through rigorous enquiry — formulating questions that matter, designing studies that can answer them, and communicating findings with precision and integrity.',
+   lvls:{
+     em:'You can find and read relevant sources. You cite sources largely uncritically. Your research writing lacks precision in distinguishing findings from interpretations. You use literature reviews as summaries rather than critical syntheses.',
+     dev:'You can design a simple research study and select appropriate data collection methods. You evaluate sources with moderate critical capacity. Your writing is improving in precision, though limitations are often understated.',
+     pro:'You design and execute sound research with appropriate methodology for the question. Your literature reviews are critical and synthetic. You make methodology choices transparent and justify them. You translate findings into implications without overstating the evidence.',
+     adv:'You have produced research evaluated by someone beyond your immediate faculty — conference, expert review, or organisational uptake. Your analysis goes beyond description to theoretical interpretation. You support other researchers with genuine intellectual contribution.',
+     ex:'You have published or presented in a recognised academic or professional forum. Your research contributes something genuinely new. You supervise, mentor, or co-author with others, helping them develop research capability. You produce knowledge, not merely consume it.'
+   },
+   reflPrompts:['Describe the most rigorous piece of research you have designed — what limitations did you encounter and how did you handle them?','Describe reading something that made you sceptical — how did you investigate and what did you conclude?','What is your most significant weakness in research writing? What causes it and what are you doing about it?','How has your research capability developed since the previous assessment?','What research capability most needs development before the next assessment?','What is your action plan — a specific study, submission, or collaboration — to develop this?'],
+   evPrompts:['A Management Research Project or dissertation with faculty assessment','A conference paper or journal submission — even under review — with referee feedback','A research-based consulting report used by an organisation as a genuine input','A critical literature review demonstrating synthesis and argument, not summary']},
+  {id:'d8',code:'D8',po:'PO8',icon:'🌱',name:'Sustainability and Lifelong Learning',short:'Sustainability',
+   intro:'The commitment to understanding and addressing the ESG consequences of business decisions — and the discipline of continuous professional development as a managerial responsibility, not an option.',
+   lvls:{
+     em:'You care about sustainability and have general ESG awareness but have not developed the analytical frameworks to engage with sustainability as a strategic and operational business discipline. Your professional development is informal and reactive.',
+     dev:'You understand major ESG frameworks (GRI, TCFD, SASB, BRSR) and apply them in structured academic contexts. You are beginning to integrate sustainability thinking beyond dedicated courses. You have engaged in at least one sustainability initiative. Your professional development plan is emerging.',
+     pro:'You integrate sustainability into business analysis across domains unprompted. You can conduct a basic ESG materiality assessment. You apply systems thinking to identify second-order business consequences. You have an active documented professional development practice.',
+     adv:'You have designed, led, or contributed substantively to a sustainability initiative — not just participated. You can critically evaluate corporate ESG strategies, identify greenwashing, and assess net-zero commitments. You raise ESG considerations in non-sustainability business discussions.',
+     ex:'You have created verifiable, documented impact on a sustainability challenge. You build sustainability capability in others. Your professional development is a model for others — visible, documented, and demonstrably impactful. Your portfolio would be compelling to a Chief Sustainability Officer.'
+   },
+   reflPrompts:['Describe a business decision where sustainability was absent or inadequately considered — what should have been different?','Identify an honest gap between your stated sustainability values and your actual behaviour — what would closing it require?','Apply systems thinking to an Indian sustainability challenge — trace actors, feedback loops, and leverage points.','How has your sustainability thinking and professional development practice evolved since the previous assessment?','What sustainability or professional development gap most needs attention before the next assessment?','What is your specific action plan — a certification, an initiative, a commitment — to address this?'],
+   evPrompts:['An ESG analysis or corporate sustainability report evaluation that goes beyond summary to critical assessment','A documented sustainability initiative with substantive role and verifiable engagement (not just attendance)','A BRSR, GRI, or TCFD-aligned analysis with verifiable inputs','A professional development record: certifications completed, reading logs, mentoring relationships, new skills built']}
+];
+// ═══════════════════════════════════════════════════
+// SPECIALIZATION DATA
+// ═══════════════════════════════════════════════════
+const SPECS = {
+  bai:{name:'Business Analytics & Artificial Intelligence',short:'Analytics & AI',icon:'🤖',
+    areas:[
+      {id:'data-analytics',name:'Data Analytics',icon:'📊',desc:'The ability to collect, process, interrogate, and communicate insights from structured and unstructured datasets using appropriate analytical methods.',
+       lvls:{em:'You query pre-structured datasets and create basic charts. You describe data rather than analysing it.',dev:'You apply statistical methods and build dashboards with guidance. You identify patterns but struggle with data quality issues.',pro:'You design end-to-end analytics pipelines, select methods for context, evaluate data quality proactively, and communicate insights to non-technical audiences.',adv:'You lead analytics projects, build reusable frameworks, and translate complex findings into strategic recommendations with measurable business impact.',ex:'You define analytics strategy for initiatives. You build analytics capability in others and have a track record of analytics-driven decisions changing outcomes.'}},
+      {id:'ai-application',name:'AI Application',icon:'🤖',desc:'The ability to identify appropriate AI/ML methods for business problems, evaluate model outputs critically, and operationalise AI solutions responsibly.',
+       lvls:{em:'You are aware of AI capabilities from coursework but have not applied them to real business problems. You treat AI outputs as authoritative.',dev:'You have implemented basic ML models in structured assignments. You understand precision/recall trade-offs and basic ethical considerations.',pro:'You select AI methods for business context, build and evaluate models with appropriate metrics, communicate limitations, and address bias proactively.',adv:'You design and deploy AI solutions in real operational contexts. You critically evaluate commercial AI tools. You lead responsible AI governance discussions.',ex:'You architect AI systems at scale. You drive AI strategy and have a track record of AI implementation with measurable, ethically sound organisational impact.'}},
+      {id:'predictive-modelling',name:'Predictive Modelling',icon:'🔮',desc:'The capacity to build, validate, and interpret statistical and ML models that support forecasting and decision-making under uncertainty.',
+       lvls:{em:'You are familiar with regression from coursework but cannot independently select, validate, or interpret models.',dev:'You build and validate simple predictive models with guidance. You understand overfitting in principle. You communicate model outputs numerically.',pro:'You independently design validation strategies, select models for context, handle class imbalance, and communicate predictions with calibrated uncertainty.',adv:'You deploy production-grade predictive systems. You monitor model drift. You translate prediction outputs into executable business decisions.',ex:'You build predictive modelling frameworks used by others. You have measurable forecasting accuracy improvements in real business contexts.'}},
+      {id:'data-storytelling',name:'Data Storytelling',icon:'📢',desc:'The ability to translate analytical findings into compelling, decision-relevant narratives for diverse audiences.',
+       lvls:{em:'You present data in tables and charts but narrative connection to business decisions is absent. Charts are technically accurate but not insight-directed.',dev:'You structure analytical presentations logically. Insights are present but buried in methodology. You are developing audience-calibration skill.',pro:'You lead with the headline, build evidence-based arguments, and calibrate depth to the audience. Visualisations are purposeful and direct attention to the key insight.',adv:'Your storytelling changes decisions. You can present to the boardroom or the algorithm team with equal effectiveness. You coach others in data storytelling.',ex:'You set the standard for analytical communication. Your frameworks and templates are used by others across the organisation.'}},
+      {id:'data-governance',name:'Data Governance',icon:'🔐',desc:'The capacity to design, implement, and advocate for responsible data management practices — including privacy, security, quality, and ethical use.',
+       lvls:{em:'You know data governance exists but have limited understanding of its components or business implications.',dev:'You understand major frameworks (DPDPA, GDPR, data lineage) and apply them in structured contexts. You identify governance gaps in assigned datasets.',pro:'You conduct data governance assessments, design basic governance frameworks, and integrate governance requirements into analytics project design.',adv:'You lead data governance initiatives. You translate regulatory requirements into operational practice. You build governance culture in teams.',ex:'You design enterprise data governance architecture. Your frameworks are adopted by organisations with demonstrable compliance and risk-reduction impact.'}}
+    ]},
+  fin:{name:'Finance',short:'Finance',icon:'💰',
+    areas:[
+      {id:'financial-analysis',name:'Financial Analysis',icon:'📊',desc:'The ability to read, interpret, and analyse financial statements and management accounts to assess business performance and financial health.',
+       lvls:{em:'You can read basic financial statements but rely on pre-calculated ratios. Interpretation is superficial and context-free.',dev:'You calculate and interpret key financial ratios. You identify performance trends but struggle with quality of earnings issues.',pro:'You conduct comprehensive financial statement analysis including quality of earnings, working capital dynamics, and peer benchmarking. You communicate findings as business conclusions.',adv:'You identify non-obvious financial signals — accounting policy changes, cash flow disconnects. Your analysis informs investment or strategic decisions.',ex:'Your financial analysis frameworks are used by others. You have a track record of financial insights that changed valuations, investment decisions, or strategic direction.'}},
+      {id:'investment-evaluation',name:'Investment Evaluation',icon:'💹',desc:'The capacity to evaluate investment opportunities using appropriate valuation methods, scenario analysis, and risk-return frameworks.',
+       lvls:{em:'You know DCF and multiples exist but cannot build or defend them independently. You accept terminal value assumptions uncritically.',dev:'You build basic DCF and comparable company models with guidance. You apply single-scenario thinking. You are developing sensitivity analysis skill.',pro:'You build multi-scenario investment models, justify assumptions, conduct sensitivity and scenario analysis, and synthesise a clear investment thesis with risk identification.',adv:'You build complex valuation models integrating multiple methods. You challenge management assumptions. Your investment theses are credible to professional investors.',ex:'Your investment frameworks are adopted by others. You have a track record of evaluations that influenced real capital allocation decisions.'}},
+      {id:'risk-assessment',name:'Risk Assessment',icon:'⚠️',desc:'The ability to identify, quantify, and communicate financial and non-financial risks in business contexts.',
+       lvls:{em:'You identify obvious risks when prompted. Risk assessment is qualitative and intuitive. You have limited understanding of risk quantification methods.',dev:'You apply risk frameworks in structured contexts. You identify and categorise risks but struggle to quantify or prioritise them systematically.',pro:'You conduct comprehensive risk assessments, quantify financial risks using appropriate methods (VaR, stress testing), and communicate risk-return trade-offs clearly.',adv:'You design risk management frameworks. You integrate ESG risks into financial risk analysis. Your assessments inform board-level decisions.',ex:'You build enterprise risk management architecture. Your frameworks are adopted institutionally. You have a track record of identifying risks before they materialised.'}},
+      {id:'corporate-finance',name:'Corporate Finance',icon:'🏦',desc:'The capacity to apply corporate finance principles to capital structure, dividend policy, M&A, and strategic financial decision-making.',
+       lvls:{em:'You understand WACC and capital structure concepts from coursework but cannot apply them to real company decisions independently.',dev:'You can calculate WACC and analyse capital structure with guidance. You understand M&A rationale in principle but have limited real application.',pro:'You independently analyse capital structure decisions, evaluate financing alternatives, and assess M&A value creation with synergy analysis.',adv:'You advise on complex capital structure optimisation. You conduct end-to-end M&A analysis. Your recommendations are credible to CFOs.',ex:'You have influenced real corporate finance decisions. Your frameworks are used by finance teams and your analysis has affected capital allocation at organisational level.'}},
+      {id:'strategic-financial',name:'Strategic Financial Decision Making',icon:'🎯',desc:'The ability to connect financial analysis to strategic business decisions — translating numbers into direction.',
+       lvls:{em:'Financial analysis and business strategy are treated as separate disciplines. You struggle to translate financial findings into strategic recommendations.',dev:'You can identify financial implications of strategic choices. Connections between strategy and financial outcomes are present but sometimes superficial.',pro:'You consistently translate financial analysis into strategic recommendations. You model financial implications of strategic alternatives and communicate trade-offs clearly.',adv:'You drive strategic financial decisions. Your financial modelling informs strategy under uncertainty. You communicate financial strategy to boards and investors.',ex:'You integrate financial strategy with corporate strategy at the highest level. You have a track record of financial insights that changed strategic direction.'}}
+    ]},
+  hrm:{name:'Human Resource Management',short:'HRM',icon:'👥',
+    areas:[
+      {id:'talent-management',name:'Talent Management',icon:'🌟',desc:'The capacity to design and implement systems that attract, develop, retain, and deploy talent in alignment with organisational strategy.',
+       lvls:{em:'You understand talent management frameworks from coursework. Application is theoretical. You cannot design or evaluate a talent system independently.',dev:'You can analyse talent gaps and apply workforce planning frameworks with guidance. You understand competency frameworks in principle.',pro:'You design competency frameworks, analyse workforce capability gaps, build succession pipelines, and evaluate talent management system effectiveness.',adv:'You build integrated talent management architectures. Your talent strategies connect to business outcomes with measurable impact.',ex:'You design talent management systems adopted at institutional scale. Your frameworks produce measurable capability uplift with industry recognition.'}},
+      {id:'employee-relations',name:'Employee Relations',icon:'🤝',desc:'The ability to navigate individual and collective employment relationships, manage conflict, and maintain positive organisational climates.',
+       lvls:{em:'You understand employment law basics and ER processes from coursework. You have not managed a real ER situation.',dev:'You can identify ER risk, apply grievance and disciplinary frameworks with guidance, and conduct structured conversations.',pro:'You independently manage grievances, disciplinary processes, and negotiations. You maintain constructive ER climates. You identify ER risks before they escalate.',adv:'You design ER frameworks and policies. You manage complex collective ER situations. Your interventions have measurable impact on employee trust.',ex:'You architect enterprise ER strategies. You have a track record of transforming adversarial ER environments into collaborative ones.'}},
+      {id:'org-development',name:'Organizational Development',icon:'🔄',desc:'The capacity to design and lead organisational change — restructuring, culture change, and capability transformation.',
+       lvls:{em:'You understand OD frameworks from coursework but have not led or participated substantively in organisational change.',dev:'You can analyse organisational dynamics, diagnose culture issues, and apply change frameworks with guidance.',pro:'You diagnose organisational capability gaps, design development interventions, manage change resistance, and evaluate OD outcomes with appropriate metrics.',adv:'You lead enterprise OD initiatives. You integrate culture, structure, and capability strategies. Your interventions produce measurable performance improvement.',ex:'You transform organisational systems. You have a track record of OD work that demonstrably improved organisational effectiveness at scale.'}},
+      {id:'hr-analytics',name:'HR Analytics',icon:'📊',desc:'The ability to design, conduct, and communicate people analytics to inform HR and organisational strategy.',
+       lvls:{em:'You are aware that HR analytics exists but have limited ability to design, conduct, or interpret people data analyses independently.',dev:'You can analyse basic HR metrics (attrition, engagement, time-to-hire) and build standard reports. You are developing causal inference skills.',pro:'You design people analytics studies, apply appropriate statistical methods, build predictive attrition models, and communicate findings as HR strategy recommendations.',adv:'You architect HR analytics infrastructure. You conduct advanced people analytics that inform C-suite decisions.',ex:'You define HR analytics strategy. Your people analytics frameworks are adopted at enterprise scale with demonstrable human capital ROI improvement.'}},
+      {id:'performance-mgmt',name:'Performance Management',icon:'🎯',desc:'The capacity to design, implement, and evaluate performance management systems that develop and motivate people.',
+       lvls:{em:'You understand performance management frameworks from coursework. You have limited experience designing or conducting performance conversations.',dev:'You apply performance frameworks with guidance. You conduct structured performance conversations. You identify performance gaps and propose basic interventions.',pro:'You design performance management systems, conduct high-quality performance conversations, build cascading goal frameworks, and evaluate system effectiveness.',adv:'You transform performance cultures. You integrate performance management with reward, learning, and talent strategy. Your systems produce measurable performance uplift.',ex:'You architect enterprise performance management systems. Your frameworks are adopted institutionally with documented performance transformation results.'}}
+    ]},
+  los:{name:'Lean Operations and Systems',short:'Operations',icon:'⚙️',
+    areas:[
+      {id:'process-improvement',name:'Process Improvement',icon:'🔄',desc:'The ability to diagnose operational inefficiencies and design, implement, and sustain improvement interventions.',
+       lvls:{em:'You are familiar with Lean and Six Sigma concepts from coursework. You can identify obvious waste in presented examples but have not applied tools in real processes.',dev:'You apply basic Lean tools (value stream mapping, 5S, fishbone) in controlled settings with guidance.',pro:'You independently diagnose process inefficiencies, design improvement interventions, manage implementation resistance, and measure and sustain improvement gains.',adv:'You design improvement programmes across multiple linked processes. You quantify financial impact. You build improvement capability in operational teams.',ex:'You architect enterprise improvement systems. Your programmes have documented financial and quality impact at scale.'}},
+      {id:'ops-planning',name:'Operations Planning',icon:'📋',desc:'The capacity to design and manage production, capacity, and resource planning systems that balance efficiency and responsiveness.',
+       lvls:{em:'You understand S&OP and capacity planning concepts. You have not designed or managed a real planning process.',dev:'You can apply demand forecasting, MRP, and basic capacity planning with guidance. You understand planning trade-offs in principle.',pro:'You design integrated operations planning processes, manage capacity trade-offs, develop contingency plans, and communicate decisions to operational and commercial stakeholders.',adv:'You integrate Sales & Operations Planning with financial planning. You manage planning under supply and demand uncertainty with measurable service and cost outcomes.',ex:'You design enterprise operations planning architectures. Your frameworks demonstrably improve service levels and reduce costs at organisational scale.'}},
+      {id:'supply-chain',name:'Supply Chain Management',icon:'🚚',desc:'The ability to design, manage, and optimise supply networks for cost, service, and resilience.',
+       lvls:{em:'You understand supply chain concepts from coursework but have not analysed or designed a real supply chain.',dev:'You can map supply chains, identify risk and inefficiency, and apply supplier evaluation frameworks with guidance.',pro:'You independently analyse supply chain performance, design supplier development programmes, manage supply risk, and evaluate make-buy-source decisions.',adv:'You design resilient supply chain strategies integrating sustainability, digital technology, and risk management.',ex:'You architect enterprise supply chain transformations with demonstrable improvements to supply resilience and cost at scale.'}},
+      {id:'quality-mgmt',name:'Quality Management',icon:'✅',desc:'The capacity to design and manage quality systems that prevent defects, ensure compliance, and drive continuous improvement.',
+       lvls:{em:'You know quality frameworks (TQM, ISO, Six Sigma) from coursework. You have not applied them to manage quality in real processes.',dev:'You apply quality tools (control charts, FMEA, root cause analysis) in controlled settings. You conduct basic quality audits with guidance.',pro:'You design quality management systems, conduct root cause analysis on real quality failures, build error-proofing solutions, and manage CAPA processes.',adv:'You architect enterprise quality management systems. You integrate quality into product and process design. Your programmes have measurable defect reduction and compliance impact.',ex:'You design quality cultures. Your frameworks are adopted at scale. You have a track record of quality transformation with auditable, sustained results.'}},
+      {id:'systems-thinking',name:'Systems Thinking',icon:'🔗',desc:'The ability to understand and manage complex adaptive systems — seeing interdependencies, feedback loops, and emergent behaviour.',
+       lvls:{em:'You approach operational problems with linear cause-effect thinking. You address symptoms rather than root causes. System interdependencies are not visible to you.',dev:'You apply basic systems thinking tools (causal loop diagrams, feedback identification) in structured contexts. You are developing the habit of looking for second-order effects.',pro:'You model complex operational systems, identify leverage points for intervention, anticipate unintended consequences, and communicate system dynamics to stakeholders.',adv:'You design systemic interventions that address root causes across organisational boundaries. You use system models to de-risk major operational decisions.',ex:'You build systems thinking capability in organisations. Your analyses have prevented major operational failures or created strategic operational advantage.'}}
+    ]},
+  mkt:{name:'Marketing',short:'Marketing',icon:'📣',
+    areas:[
+      {id:'consumer-insights',name:'Consumer Insights',icon:'🔍',desc:'The ability to generate deep, actionable understanding of consumer behaviour, motivations, and decision journeys.',
+       lvls:{em:'You can conduct structured surveys and present descriptive findings. Insight generation is surface-level — reporting what, not understanding why.',dev:'You apply qualitative and quantitative research methods in structured contexts. You identify consumer patterns but struggle to generate non-obvious insights.',pro:'You design multi-method consumer research programmes, synthesise insights across data sources, and translate consumer understanding into actionable marketing strategy.',adv:'You architect consumer intelligence systems. You generate insights that identify emerging needs before consumers articulate them.',ex:'You define consumer insight strategy. Your frameworks are adopted institutionally. You have a track record of insights that predicted market shifts.'}},
+      {id:'brand-mgmt',name:'Brand Management',icon:'💎',desc:'The capacity to build, manage, and protect brand equity across consumer touchpoints and market conditions.',
+       lvls:{em:'You understand brand frameworks from coursework. Brand management is theoretical — you have not managed a brand in a real context.',dev:'You can conduct brand audits, identify brand positioning gaps, and design brand communications with guidance.',pro:'You develop brand strategy, manage brand identity consistency across channels, measure brand equity, and defend brand decisions with consumer evidence.',adv:'You lead brand repositioning and extension strategies. You manage brands through crisis. Your brand decisions have measurable equity and revenue impact.',ex:'You architect brand portfolios. Your strategies demonstrably build long-term equity with industry recognition.'}},
+      {id:'marketing-analytics',name:'Marketing Analytics',icon:'📊',desc:'The ability to use data and analytics to measure, optimise, and predict marketing performance.',
+       lvls:{em:'You understand marketing metrics (CAC, LTV, ROAS) from coursework. You cannot design or conduct a marketing analytics study independently.',dev:'You build marketing dashboards and attribution models with guidance. You measure campaign performance but struggle with multi-touch attribution.',pro:'You design marketing measurement frameworks, conduct attribution analysis, build customer lifetime value models, and communicate ROI findings to non-technical stakeholders.',adv:'You build marketing analytics infrastructure (MMM, multi-touch attribution, predictive LTV). Your analytics directly improves marketing spend efficiency.',ex:'You architect enterprise marketing analytics capability. You have a track record of analytics-driven decisions with documented revenue impact.'}},
+      {id:'customer-experience',name:'Customer Experience',icon:'❤️',desc:'The capacity to design and manage seamless, value-creating customer journeys across all touchpoints.',
+       lvls:{em:'You understand CX frameworks from coursework. Journey mapping is theoretical. You have not designed or improved a real customer experience.',dev:'You can map customer journeys, identify pain points, and design improvement interventions with guidance.',pro:'You design end-to-end customer experience strategies, conduct service design research, implement journey improvements, and measure outcomes with NPS, CSAT, and effort scores.',adv:'You lead enterprise CX transformation. You integrate digital and physical experience design. Your interventions have measurable customer satisfaction and revenue impact.',ex:'You architect CX strategy at scale. Your frameworks are adopted institutionally. You have a track record of CX transformation with documented loyalty results.'}},
+      {id:'marketing-strategy',name:'Marketing Strategy',icon:'🎯',desc:'The ability to integrate marketing intelligence into competitive strategy and translate strategic intent into executable marketing plans.',
+       lvls:{em:'You understand the 4Ps and STP from coursework. Marketing strategy is theoretical — you have not developed or owned a real marketing strategy.',dev:'You can conduct situation analysis and design basic marketing strategies with guidance. Strategy-execution connection is improving.',pro:'You develop integrated marketing strategies from situation analysis through positioning to channel and activation planning. You defend strategy choices with market evidence.',adv:'You design marketing strategies that create competitive advantage. You integrate digital and traditional approaches. Your strategies have measurable market share and revenue impact.',ex:'You define category or market strategy. Your frameworks are adopted by organisations. You have a track record of strategy-led marketing outcomes at scale.'}}
+    ]},
+  ib:{name:'International Business',short:'International Business',icon:'✈️',
+    areas:[
+      {id:'global-market-analysis',name:'Global Market Analysis',icon:'🌍',desc:'The ability to analyse international market opportunities and risks using economic, political, competitive, and cultural frameworks.',
+       lvls:{em:'You understand PESTLE and Porter\'s Diamond from coursework. Real international market analysis is limited to structured academic cases.',dev:'You apply international market analysis frameworks with guidance. You identify entry barriers and opportunities but struggle with multi-market comparison.',pro:'You conduct comprehensive international market analysis integrating economic, political, cultural, and competitive dimensions. You make market prioritisation recommendations with evidence.',adv:'You design international market intelligence systems. You identify non-obvious emerging market opportunities. Your analyses inform real international entry or expansion decisions.',ex:'You define international market strategy. Your intelligence frameworks are adopted institutionally. You have a track record of analyses that shaped strategy.'}},
+      {id:'cross-cultural-mgmt',name:'Cross-Cultural Management',icon:'🤝',desc:'The capacity to lead, collaborate, and manage effectively across cultural boundaries.',
+       lvls:{em:'You have general cultural awareness. Cross-cultural management frameworks are theoretical. Real cross-cultural leadership experience is limited.',dev:'You apply cultural frameworks (Hofstede, Meyer, GLOBE) in structured contexts. You are developing cultural self-awareness and beginning to adapt your style.',pro:'You adapt leadership and communication style effectively across cultural contexts. You build genuine trust across cultural difference. You manage cross-cultural conflict constructively.',adv:'You lead high-performing multicultural teams. You facilitate cultural integration in international partnerships. Your cross-cultural leadership is documented and independently endorsed.',ex:'You build cross-cultural leadership capability in others. You design cultural integration frameworks used at organisational scale.'}},
+      {id:'intl-strategy',name:'International Strategy',icon:'🏢',desc:'The ability to design and implement strategies for international market entry, expansion, and competitive positioning.',
+       lvls:{em:'You understand internationalisation models (Uppsala, OLI) from coursework. International strategy design is theoretical.',dev:'You can apply entry mode frameworks, conduct basic international competitive analysis, and design entry strategies with guidance.',pro:'You design integrated international strategies — entry mode selection, market sequencing, competitive positioning, and operational model — with evidence-based justification.',adv:'You lead international strategy design and implementation. You manage multi-market strategic trade-offs. Your strategies have measurable international growth impact.',ex:'You architect global competitive strategies. Your international strategy frameworks are adopted at enterprise level with verifiable sustainable international advantage.'}},
+      {id:'global-trade',name:'Global Trade & Regulation',icon:'📜',desc:'The capacity to navigate international trade frameworks, regulatory environments, and compliance requirements.',
+       lvls:{em:'You know WTO, free trade agreements, and Incoterms exist. Application to real business decisions is limited.',dev:'You can identify relevant trade regulations, assess tariff implications, and apply basic customs compliance requirements for standard trade scenarios.',pro:'You navigate complex trade regulatory environments, conduct trade compliance assessments, manage customs documentation, and advise on trade finance instruments.',adv:'You design trade compliance frameworks. You manage regulatory complexity in multi-jurisdictional operations. Your trade advice has demonstrable cost and risk impact.',ex:'You architect trade strategy. Your regulatory frameworks are adopted institutionally with a track record of strategies that created measurable competitive advantage.'}},
+      {id:'intl-biz-dev',name:'International Business Development',icon:'🚀',desc:'The ability to identify, develop, and close international business opportunities — partnerships, clients, and market positions.',
+       lvls:{em:'You understand international business development principles. Real international BD experience is limited to structured academic contexts.',dev:'You can conduct international prospect research, adapt value propositions for international audiences, and manage basic international business development pipelines.',pro:'You independently develop international client and partner relationships. You adapt commercial approaches for cultural and regulatory context. You manage international negotiations.',adv:'You lead international business development strategy. You build international partnerships that create lasting competitive advantage. Your BD results are measurable and significant.',ex:'You architect international growth strategy. You have a track record of international BD outcomes — partnerships, market entries, client wins — with documented impact.'}}
+    ]}
+};
+// ═══════════════════════════════════════════════════
+// CORE NAVIGATION & VIEW ENGINE
+// ═══════════════════════════════════════════════════
+function setAP(idx) {
+  S.ap = idx;
+  document.querySelectorAll('.ap-tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+  refreshActiveView();
+  updateDashboard();
+}
+
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(s => s.classList.remove('active'));
+  const vEl = document.getElementById('view-'+id);
+  if (vEl) vEl.classList.add('active');
+  const sbEl = document.getElementById('sb-'+id);
+  if (sbEl) sbEl.classList.add('active');
+  renderView(id);
+}
+
+function refreshActiveView() {
+  const active = document.querySelector('.view.active');
+  if (!active) return;
+  renderView(active.id.replace('view-',''));
+}
+
+function renderView(id) {
+  if (id.startsWith('d')) {
+    const idx = parseInt(id.substring(1)) - 1;
+    if (idx >= 0 && idx < DOMAINS.length) {
+      const el = document.getElementById('view-'+id);
+      el.innerHTML = buildDomainHTML(DOMAINS[idx]);
+      renderDomainLongi(DOMAINS[idx]);
+    }
+  } else if (id === 'spec') {
+    buildSpecView();
+  } else if (id === 'graduation') {
+    updateGradDashboard();
+  } else if (id === 'dashboard') {
+    updateDashboard();
+  }
+}
+
+function toggleCard(hdr) {
+  hdr.closest('.section-card').classList.toggle('sc-open');
+}
+
+// ═══════════════════════════════════════════════════
+// DOMAIN VIEW BUILDER
+// ═══════════════════════════════════════════════════
+function buildDomainHTML(domain) {
+  const ap = APS[S.ap];
+  const key = domain.id + '_' + ap.code;
+  const saved = S.data[key] || {};
+  const prevAP = S.ap > 0 ? APS[S.ap-1] : null;
+  const prevSaved = prevAP ? (S.data[domain.id+'_'+prevAP.code] || {}) : {};
+
+  let h = `
+    <div class="assess-hero">
+      <span class="d-num">${domain.code} · ${ap.code} · ${ap.label}</span>
+      <h2>${domain.icon} <em>${domain.name}</em></h2>
+      <p>${domain.intro}</p>
+      <div class="po-tags"><span class="po-tag">${domain.po}</span><span class="po-tag">${ap.code}</span><span class="po-tag">Stage ${ap.stage}</span></div>
+    </div>
+
+    <div class="section-card sc-open">
+      <div class="sc-hdr" onclick="toggleCard(this)"><div class="sc-num">1</div><div class="sc-title">Current Level — Self Assessment</div><div class="sc-chev">▾</div></div>
+      <div class="sc-body">
+        <div class="level-hint">Read each level carefully. Select the one that honestly describes your <em>consistent, repeated behaviour</em> — not your best day. Click any level to expand its full descriptor.</div>
+        <div class="level-pills">`;
+
+  LVS.forEach(lv => {
+    const sel = saved.level === lv.id;
+    h += `<div class="level-pill ${sel ? lv.selcls : ''}" onclick="selectLevel('${domain.id}','${lv.id}','${ap.code}')">
+      <div class="lp-dot ${lv.cls}"></div>
+      <div class="lp-name ${sel ? lv.tcls : ''}">${lv.label}</div>
+      <div class="lp-num">L${lv.num}</div>
+    </div>`;
+  });
+
+  h += `</div>`;
+  LVS.forEach(lv => {
+    h += `<div class="level-desc ${saved.level===lv.id?'ld-open':''}" id="ld-${domain.id}-${lv.id}"><strong>${lv.label}:</strong> ${domain.lvls[lv.id]}</div>`;
+  });
+
+  h += `<div style="margin-top:12px;font-size:13px;color:var(--ink-l)">
+    ${prevSaved.level ? `Previous (${prevAP.code}): <strong style="color:var(--ink-m)">${lvl(prevSaved.level)?.label}</strong>` : 'No previous assessment for this domain.'}
+  </div></div></div>
+
+  <div class="section-card sc-open">
+    <div class="sc-hdr" onclick="toggleCard(this)"><div class="sc-num">↗</div><div class="sc-title">Longitudinal Progress — ${domain.name}</div><div class="sc-chev">▾</div></div>
+    <div class="sc-body"><div id="dlongi-${domain.id}"></div></div>
+  </div>
+
+  <div class="reflect-card">
+    <h3>Longitudinal Reflection</h3>
+    <div class="reflect-sub">Complete all six fields. Together they form your developmental narrative. Minimum 50 words per field for submission.</div>`;
+
+  const REFL_FIELDS = [
+    {id:'current-level',label:'Current Level Assessment'},
+    {id:'evidence',label:'Evidence Supporting My Assessment'},
+    {id:'development-since',label:'Development Since Previous Assessment'},
+    {id:'challenges',label:'Challenges Remaining'},
+    {id:'dev-goal',label:'Development Goal Before Next Assessment'},
+    {id:'action-plan',label:'Action Plan'}
+  ];
+
+  REFL_FIELDS.forEach((f, i) => {
+    const val = (saved.reflections || {})[f.id] || '';
+    const wc = val.trim() ? val.trim().split(/\s+/).length : 0;
+    const taId = `rft-${domain.id}-${f.id}-${ap.code}`;
+    const wcId = `wc-${domain.id}-${f.id}`;
+    h += `<div class="rf-field">
+      <div class="rf-lbl"><span class="rf-n">${i+1}</span>${f.label}</div>
+      <div class="rf-prompt">${domain.reflPrompts[i]}</div>
+      <textarea class="rf-ta" id="${taId}" rows="4"
+        oninput="updateWC('${taId}','${wcId}')"
+        onblur="saveReflField('${domain.id}','${f.id}','${ap.code}',this.value)"
+      >${val}</textarea>
+      <div class="wc ${wc>=50?'wc-ok':''}" id="${wcId}">${wc} words</div>
+    </div>`;
+  });
+
+  h += `<div class="flex-gap mt-3">
+    <button class="btn btn-primary btn-sm" onclick="saveDomain('${domain.id}','${ap.code}')">Save Assessment</button>
+    <button class="btn btn-secondary btn-sm" onclick="clearDomain('${domain.id}','${ap.code}')">Clear</button>
+  </div></div>
+
+  <div class="evidence-card">
+    <h3>Evidence Prompts</h3>
+    <p style="font-size:13px;color:var(--ink-l);margin-bottom:12px">These are the artifact types appropriate for this domain. Reference your evidence in the reflection fields above.</p>
+    ${domain.evPrompts.map(p=>`<div class="ev-prompt">${p}</div>`).join('')}
+  </div>`;
+
+  return h;
+}
+
+// ═══════════════════════════════════════════════════
+// SPECIALIZATION VIEW BUILDER
+// ═══════════════════════════════════════════════════
+function buildSpecView() {
+  const container = document.getElementById('spec-view-inner');
+  const ap = APS[S.ap];
+
+  if (S.ap < 3) {
+    container.innerHTML = `
+      <div class="assess-hero" style="margin-bottom:18px">
+        <span class="d-num">SPECIALIZATION TRACK</span>
+        <h2>🎓 <em>Specialization Assessment</em></h2>
+        <p>Specialization-specific capability assessment begins at A3, after you select your specialization at the end of Trimester 2.</p>
+      </div>
+      <div class="spec-locked">
+        <div class="spec-locked-icon">🔒</div>
+        <h3>Specialization Assessment Not Yet Active</h3>
+        <p>Specialization assessment begins after specialization allocation at the end of Trimester 2. This track becomes active from A3 onwards.</p>
+      </div>`;
+    return;
+  }
+
+  if (!S.spec) {
+    container.innerHTML = `
+      <div class="assess-hero" style="margin-bottom:18px">
+        <span class="d-num">SPECIALIZATION TRACK · ${ap.code}</span>
+        <h2>🎓 <em>Specialization Assessment</em></h2>
+        <p>Select your specialization from the Dashboard to activate this track.</p>
+      </div>
+      <div class="info-note"><strong>Action required:</strong> Please select your specialization in Dashboard → Student Profile to activate specialization assessment.</div>`;
+    return;
+  }
+
+  const spec = SPECS[S.spec];
+  let h = `
+    <div class="assess-hero" style="margin-bottom:18px">
+      <span class="d-num">SPECIALIZATION TRACK · ${ap.code} · ${ap.label}</span>
+      <h2>${spec.icon} <em>${spec.name}</em></h2>
+      <p>Five Day-1 professional capabilities assessed from A3 to A6. Each area tracks your readiness as a specialist.</p>
+      <div class="po-tags"><span class="po-tag">${ap.code}</span><span class="po-tag">Stage 2</span><span class="po-tag">Specialization Track</span></div>
+    </div>`;
+
+  spec.areas.forEach((area, aIdx) => {
+    const sKey = `${S.spec}_${area.id}_${ap.code}`;
+    const saved = S.sdata[sKey] || {};
+    const prevAP = S.ap > 3 ? APS[S.ap-1] : null;
+    const prevSaved = prevAP ? (S.sdata[`${S.spec}_${area.id}_${prevAP.code}`] || {}) : {};
+
+    h += `<div class="section-card sc-open" style="margin-bottom:16px">
+      <div class="sc-hdr" onclick="toggleCard(this)">
+        <div class="sc-num">${aIdx+1}</div>
+        <div class="sc-title">${area.icon} ${area.name}</div>
+        <div class="sc-chev">▾</div>
+      </div>
+      <div class="sc-body">
+        <p style="font-size:13px;color:var(--ink-m);margin-bottom:14px">${area.desc}</p>
+        <div class="level-pills">`;
+
+    LVS.forEach(lv => {
+      const sel = saved.level === lv.id;
+      h += `<div class="level-pill ${sel ? lv.selcls : ''}"
+        onclick="selectSpecLevel('${S.spec}','${area.id}','${lv.id}','${ap.code}')">
+        <div class="lp-dot ${lv.cls}"></div>
+        <div class="lp-name ${sel?lv.tcls:''}">${lv.label}</div>
+        <div class="lp-num">L${lv.num}</div>
+      </div>`;
+    });
+
+    h += `</div>`;
+    LVS.forEach(lv => {
+      h += `<div class="level-desc ${saved.level===lv.id?'ld-open':''}" id="sld-${area.id}-${lv.id}">${area.lvls[lv.id]}</div>`;
+    });
+
+    h += `<div style="margin:12px 0;font-size:13px;color:var(--ink-l)">
+      ${prevSaved.level ? `Previous (${prevAP.code}): <strong style="color:var(--ink-m)">${lvl(prevSaved.level)?.label}</strong>` : (S.ap===3 ? 'First specialization assessment point.' : 'No previous specialization assessment.')}
+    </div>
+    <div class="rf-field mt-3">
+      <div class="rf-lbl"><span class="rf-n">✎</span>Specialist Reflection</div>
+      <div class="rf-prompt">What specific evidence from this trimester demonstrates your ${area.name} capability? How has it developed since your last assessment? What is your development goal before the next assessment?</div>
+      <textarea class="rf-ta" id="srf-${S.spec}-${area.id}-${ap.code}" rows="4"
+        onblur="saveSpecRefl('${S.spec}','${area.id}','${ap.code}',this.value)">${saved.reflection||''}</textarea>
+    </div>
+    <button class="btn btn-primary btn-sm mt-3" onclick="saveSpec('${S.spec}','${area.id}','${ap.code}')">Save</button>
+    </div></div>`;
+  });
+
+  container.innerHTML = h;
+}
+
+// ═══════════════════════════════════════════════════
+// RADAR CHART RENDERER
+// ═══════════════════════════════════════════════════
+function drawRadar(containerId, labels, values, prevValues) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  const n = labels.length;
+  if (n < 3) { el.innerHTML = '<text x="0" y="0" font-size="10" text-anchor="middle" fill="#6B6B88">Select an assessment to view profile</text>'; return; }
+  const R = 88;
+  const angles = labels.map((_,i) => (i/n)*2*Math.PI - Math.PI/2);
+  const px = (r,a) => r*Math.cos(a);
+  const py = (r,a) => r*Math.sin(a);
+
+  let svg = '';
+  // Rings
+  for (let ring = 1; ring <= 5; ring++) {
+    const pts = angles.map(a => `${px(R*ring/5,a)},${py(R*ring/5,a)}`).join(' ');
+    svg += `<polygon points="${pts}" fill="none" stroke="${ring===5?'#CBD5E8':'#EEF1F8'}" stroke-width="${ring===5?1.5:0.7}"/>`;
+  }
+  // Spokes
+  angles.forEach(a => { svg += `<line x1="0" y1="0" x2="${px(R,a)}" y2="${py(R,a)}" stroke="#EEF1F8" stroke-width="0.8"/>`; });
+  // Ring labels
+  [1,2,3,4,5].forEach(ring => {
+    const lvLabel = LVS[ring-1]?.label.substring(0,3);
+    svg += `<text x="${px(R*ring/5+2, -Math.PI/2)}" y="${py(R*ring/5, -Math.PI/2)-3}" font-size="6.5" fill="#9BA8BC" font-family="DM Mono,monospace">${lvLabel}</text>`;
+  });
+  // Previous polygon (dashed)
+  if (prevValues && prevValues.some(v=>v>0)) {
+    const pp = angles.map((a,i) => `${px(R*(prevValues[i]||0)/5,a)},${py(R*(prevValues[i]||0)/5,a)}`).join(' ');
+    svg += `<polygon points="${pp}" fill="rgba(41,87,164,.06)" stroke="rgba(41,87,164,.3)" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+  }
+  // Current polygon
+  if (values.some(v=>v>0)) {
+    const cp = angles.map((a,i) => `${px(R*(values[i]||0)/5,a)},${py(R*(values[i]||0)/5,a)}`).join(' ');
+    svg += `<polygon points="${cp}" fill="rgba(41,87,164,.16)" stroke="#2957A4" stroke-width="2"/>`;
+    angles.forEach((a,i) => {
+      if (values[i]) svg += `<circle cx="${px(R*values[i]/5,a)}" cy="${py(R*values[i]/5,a)}" r="3.5" fill="#2957A4"/>`;
+    });
+  }
+  // Labels
+  angles.forEach((a,i) => {
+    const lx = px(R+20,a), ly = py(R+20,a);
+    const anchor = Math.abs(lx)<8 ? 'middle' : lx>0 ? 'start' : 'end';
+    const txt = labels[i].length>14 ? labels[i].substring(0,12)+'…' : labels[i];
+    svg += `<text x="${lx}" y="${ly+4}" font-size="8.5" text-anchor="${anchor}" fill="#3D3D55" font-family="DM Sans,sans-serif">${txt}</text>`;
+  });
+  el.innerHTML = svg;
+}
+
+// ═══════════════════════════════════════════════════
+// LONGITUDINAL BAR RENDERER
+// ═══════════════════════════════════════════════════
+function renderLongiBars() {
+  const container = document.getElementById('longi-bars');
+  if (!container) return;
+  const LCOL = {em:'#C0392B',dev:'#E67E22',pro:'#2E86AB',adv:'#27AE60',ex:'#6C3483'};
+  let h = '';
+  DOMAINS.forEach(d => {
+    h += `<div class="longi-row">
+      <div class="longi-lbl">${d.icon} ${d.short}</div>
+      <div class="longi-bars">`;
+    APS.forEach(ap => {
+      const saved = S.data[d.id+'_'+ap.code];
+      const lv = saved?.level ? lvl(saved.level) : null;
+      const pct = lv ? lv.num/5*100 : 0;
+      const isCur = APS[S.ap].code === ap.code;
+      h += `<div class="longi-bw">
+        <div class="longi-b" style="height:${Math.max(pct,4)}%;background:${lv?LCOL[lv.id]:'#DDE3EE'};${isCur?'outline:2px solid #1B3A6E;outline-offset:1px':''}" title="${ap.code}: ${lv?.label||'Not assessed'}"></div>
+        <div class="longi-bl">${ap.code}</div>
+      </div>`;
+    });
+    h += `</div></div>`;
+  });
+  container.innerHTML = h;
+}
+
+function renderDomainLongi(domain) {
+  const el = document.getElementById('dlongi-'+domain.id);
+  if (!el) return;
+  const LCOL = {em:'#C0392B',dev:'#E67E22',pro:'#2E86AB',adv:'#27AE60',ex:'#6C3483'};
+  let h = `<div class="longi-row">
+    <div class="longi-lbl" style="width:80px">Level</div>
+    <div class="longi-bars">`;
+  APS.forEach(ap => {
+    const saved = S.data[domain.id+'_'+ap.code];
+    const lv = saved?.level ? lvl(saved.level) : null;
+    const pct = lv ? lv.num/5*100 : 0;
+    const isCur = APS[S.ap].code === ap.code;
+    h += `<div class="longi-bw">
+      <div class="longi-b" style="height:${Math.max(pct,4)}%;background:${lv?LCOL[lv.id]:'#DDE3EE'};${isCur?'outline:2px solid #1B3A6E;outline-offset:1px':''}" title="${ap.code}: ${lv?.label||'Not assessed'}"></div>
+      <div class="longi-bl">${ap.code}</div>
+    </div>`;
+  });
+  h += `</div></div>
+  <div class="longi-legend">`;
+  LVS.forEach(l => h += `<div class="longi-li"><div class="longi-ld ${l.cls}"></div>${l.label}</div>`);
+  h += '</div>';
+  el.innerHTML = h;
+}
+
+function renderDomainSummary() {
+  const el = document.getElementById('dom-summary');
+  if (!el) return;
+  const ap = APS[S.ap];
+  let h = `<table class="cap-table"><thead><tr><th>Domain</th><th>PO</th><th>${ap.code} Level</th><th>Previous</th><th>Trend</th></tr></thead><tbody>`;
+  DOMAINS.forEach(d => {
+    const cur = S.data[d.id+'_'+ap.code];
+    const prevAP = S.ap > 0 ? APS[S.ap-1] : null;
+    const prev = prevAP ? S.data[d.id+'_'+prevAP.code] : null;
+    const cLv = cur?.level ? lvl(cur.level) : null;
+    const pLv = prev?.level ? lvl(prev.level) : null;
+    let trend = '—', tcolor = 'color:var(--ink-l)';
+    if (cLv && pLv) {
+      if (cLv.num > pLv.num) { trend = '↑ Growth'; tcolor = 'color:var(--adv)'; }
+      else if (cLv.num === pLv.num) { trend = '→ Stable'; tcolor = 'color:var(--ink-l)'; }
+      else { trend = '↓ Review'; tcolor = 'color:var(--em)'; }
+    }
+    h += `<tr onclick="showView('${d.id}')" style="cursor:pointer">
+      <td><strong>${d.icon} ${d.name}</strong></td>
+      <td><span style="font-family:var(--mono);font-size:11px">${d.po}</span></td>
+      <td>${cLv ? `<span class="lb ${cLv.lb}">${cLv.label}</span>` : '<span class="lb lb-none">Not assessed</span>'}</td>
+      <td>${pLv ? `<span class="lb ${pLv.lb}">${pLv.label}</span>` : '<span style="color:var(--ink-l);font-size:12px">—</span>'}</td>
+      <td style="font-size:12px;font-weight:500;${tcolor}">${trend}</td>
+    </tr>`;
+  });
+  h += '</tbody></table><p style="font-size:11px;color:var(--ink-l);margin-top:6px">Click any row to open that domain assessment.</p>';
+  el.innerHTML = h;
+}
+
+// ═══════════════════════════════════════════════════
+// DASHBOARD UPDATE
+// ═══════════════════════════════════════════════════
+function updateDashboard() {
+  const ap = APS[S.ap];
+
+  // AP progress dots
+  const dotsEl = document.getElementById('ap-progress-dots');
+  if (dotsEl) {
+    let h = '';
+    APS.forEach((a,i) => {
+      const state = i < S.ap ? 'done' : i === S.ap ? 'current' : '';
+      h += `<div class="apd"><div class="apd-c ${state}">${a.code}</div><div class="apd-l">${a.trim}</div></div>`;
+      if (i < APS.length-1) h += `<div class="apc ${i < S.ap ? 'done' : ''}"></div>`;
+    });
+    dotsEl.innerHTML = h;
+  }
+
+  // KPIs
+  const setKPI = (id, val) => { const el = document.getElementById(id); if(el) el.textContent = val; };
+  setKPI('kpi-ap', ap.code);
+  setKPI('kpi-ap-sub', ap.label);
+  setKPI('kpi-stage', ap.stage);
+  setKPI('kpi-stage-sub', ap.stage===1 ? 'Foundation MBA Development' : 'Specialization Development');
+
+  let assessed = 0, totalNum = 0;
+  DOMAINS.forEach(d => {
+    const saved = S.data[d.id+'_'+ap.code];
+    if (saved?.level) { assessed++; totalNum += lvlNum(saved.level); }
+  });
+  setKPI('kpi-doms', `${assessed}/8`);
+  if (assessed > 0) {
+    const avgN = totalNum/assessed;
+    const closest = LVS.reduce((p,c) => Math.abs(c.num-avgN) < Math.abs(p.num-avgN) ? c : p);
+    setKPI('kpi-avg', closest.label);
+    setKPI('kpi-avg-sub', `Across ${assessed} domain${assessed!==1?'s':''} assessed`);
+  } else {
+    setKPI('kpi-avg', '—');
+    setKPI('kpi-avg-sub', 'No assessments yet');
+  }
+
+  // MBA Radar
+  const mbaVals = DOMAINS.map(d => lvlNum(S.data[d.id+'_'+ap.code]?.level));
+  const prevAP = S.ap > 0 ? APS[S.ap-1] : null;
+  const prevVals = prevAP ? DOMAINS.map(d => lvlNum(S.data[d.id+'_'+prevAP.code]?.level)) : null;
+  drawRadar('mba-radar', DOMAINS.map(d=>d.short), mbaVals, prevVals);
+
+  // Spec Radar
+  const specSubEl = document.getElementById('spec-chart-sub');
+  if (S.spec && S.ap >= 3) {
+    const spec = SPECS[S.spec];
+    const specVals = spec.areas.map(a => lvlNum(S.sdata[`${S.spec}_${a.id}_${ap.code}`]?.level));
+    const specPrevVals = prevAP && S.ap > 3 ? spec.areas.map(a => lvlNum(S.sdata[`${S.spec}_${a.id}_${prevAP.code}`]?.level)) : null;
+    drawRadar('spec-radar', spec.areas.map(a=>a.name), specVals, specPrevVals);
+    if (specSubEl) specSubEl.textContent = `${spec.name} · A3 → A6`;
+  } else {
+    drawRadar('spec-radar', [], [], null);
+    if (specSubEl) specSubEl.textContent = S.spec ? 'Active from A3 onwards' : 'Active from A3 after specialization selection';
+  }
+
+  renderLongiBars();
+  renderDomainSummary();
+}
+
+// ═══════════════════════════════════════════════════
+// GRADUATION DASHBOARD
+// ═══════════════════════════════════════════════════
+function updateGradDashboard() {
+  const ap6 = APS[6];
+  const strengths = [], priorities = [];
+  let totalN = 0, cnt = 0;
+
+  DOMAINS.forEach(d => {
+    const saved = S.data[d.id+'_'+ap6.code];
+    const lv = saved?.level ? lvl(saved.level) : null;
+    if (lv) { totalN += lv.num; cnt++; }
+    if (lv && lv.num >= 4) strengths.push({name:d.name, icon:d.icon, lv});
+    if (!lv || lv.num <= 2) priorities.push({name:d.name, icon:d.icon, lv});
+  });
+
+  const avgN = cnt > 0 ? totalN/cnt : 0;
+  const avgLv = avgN > 0 ? LVS.reduce((p,c) => Math.abs(c.num-avgN) < Math.abs(p.num-avgN) ? c : p) : null;
+
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('grad-mba', avgLv ? avgLv.label.substring(0,4)+'.' : '—');
+  set('grad-day1', avgLv && avgLv.num >= 3 ? 'Ready' : avgLv ? 'Devel.' : '—');
+
+  const strEl = document.getElementById('mba-strengths');
+  if (strEl) {
+    strEl.innerHTML = strengths.length
+      ? strengths.map(s=>`<li><span class="sl-dot ${s.lv.cls}"></span>${s.icon} ${s.name} — ${s.lv.label}</li>`).join('')
+      : '<li><span class="sl-dot" style="background:var(--rule)"></span>Complete A6 assessments to identify strengths</li>';
+  }
+
+  const priEl = document.getElementById('dev-priorities');
+  if (priEl) {
+    priEl.innerHTML = priorities.length
+      ? priorities.map(p=>`<li>${p.icon} ${p.name}${p.lv?' — '+p.lv.label:' — Not yet assessed'}</li>`).join('')
+      : '<li>All domains at Proficient or above — strong graduation portfolio</li>';
+  }
+
+  // MBA table A0 vs A6
+  const tEl = document.getElementById('grad-mba-table');
+  if (tEl) {
+    let h = `<table class="cap-table"><thead><tr><th>Domain</th><th>A0</th><th>A6</th><th>Growth</th></tr></thead><tbody>`;
+    DOMAINS.forEach(d => {
+      const a0 = S.data[d.id+'_A0'];
+      const a6 = S.data[d.id+'_A6'];
+      const lv0 = a0?.level ? lvl(a0.level) : null;
+      const lv6 = a6?.level ? lvl(a6.level) : null;
+      const diff = (lv6?.num||0) - (lv0?.num||0);
+      const growthStr = diff > 0 ? `<span style="color:var(--adv)">+${diff} ↑</span>` : diff < 0 ? `<span style="color:var(--em)">${diff} ↓</span>` : `<span style="color:var(--ink-l)">—</span>`;
+      h += `<tr><td>${d.icon} ${d.short}</td>
+        <td>${lv0?`<span class="lb ${lv0.lb}">${lv0.label}</span>`:'—'}</td>
+        <td>${lv6?`<span class="lb ${lv6.lb}">${lv6.label}</span>`:'—'}</td>
+        <td>${growthStr}</td></tr>`;
+    });
+    h += '</tbody></table>';
+    tEl.innerHTML = h;
+  }
+
+  // Spec section
+  if (S.spec) {
+    const spec = SPECS[S.spec];
+    set('grad-spec-sub', spec.short);
+    let specTotal = 0, specCnt = 0;
+    const specStr = [];
+    spec.areas.forEach(a => {
+      const saved = S.sdata[`${S.spec}_${a.id}_A6`];
+      const lv = saved?.level ? lvl(saved.level) : null;
+      if (lv) { specTotal += lv.num; specCnt++; }
+      if (lv && lv.num >= 4) specStr.push({name:a.name, icon:a.icon, lv});
+    });
+    const specAvgN = specCnt > 0 ? specTotal/specCnt : 0;
+    const specAvgLv = specAvgN > 0 ? LVS.reduce((p,c) => Math.abs(c.num-specAvgN) < Math.abs(p.num-specAvgN) ? c : p) : null;
+    set('grad-spec', specAvgLv ? specAvgLv.label.substring(0,4)+'.' : '—');
+    const spEl = document.getElementById('spec-strengths');
+    if (spEl) {
+      spEl.innerHTML = specStr.length
+        ? specStr.map(s=>`<li><span class="sl-dot ${s.lv.cls}"></span>${s.icon} ${s.name} — ${s.lv.label}</li>`).join('')
+        : '<li><span class="sl-dot" style="background:var(--rule)"></span>Complete specialization A6 assessments</li>';
+    }
+  }
+}
+
+function generateGradReport() {
+  updateGradDashboard();
+  showToast('Graduation Readiness Report generated — review all sections above');
+}
+
+// ═══════════════════════════════════════════════════
+// STATE MUTATORS
+// ═══════════════════════════════════════════════════
+function selectLevel(domainId, levelId, apCode) {
+  const key = domainId+'_'+apCode;
+  if (!S.data[key]) S.data[key] = {};
+  S.data[key].level = levelId;
+  // Update pill styles
+  const pills = document.querySelectorAll(`#view-${domainId} .level-pill`);
+  pills.forEach(p => LVS.forEach(l => p.classList.remove(l.selcls)));
+  // Open descriptor
+  document.querySelectorAll(`#view-${domainId} .level-desc`).forEach(d => d.classList.remove('ld-open'));
+  const desc = document.getElementById(`ld-${domainId}-${levelId}`);
+  if (desc) desc.classList.add('ld-open');
+  // Refresh pill highlight — rebuild view to keep sync
+  showView(domainId);
+  updateDashboard();
+  showToast('Level recorded — complete your reflection below');
+}
+
+function selectSpecLevel(specId, areaId, levelId, apCode) {
+  const key = `${specId}_${areaId}_${apCode}`;
+  if (!S.sdata[key]) S.sdata[key] = {};
+  S.sdata[key].level = levelId;
+  document.querySelectorAll(`[id^="sld-${areaId}-"]`).forEach(d => d.classList.remove('ld-open'));
+  const desc = document.getElementById(`sld-${areaId}-${levelId}`);
+  if (desc) desc.classList.add('ld-open');
+  buildSpecView();
+  updateDashboard();
+  showToast('Specialization level saved');
+}
+
+function saveReflField(domainId, fieldId, apCode, value) {
+  const key = domainId+'_'+apCode;
+  if (!S.data[key]) S.data[key] = {};
+  if (!S.data[key].reflections) S.data[key].reflections = {};
+  S.data[key].reflections[fieldId] = value;
+}
+
+function saveSpecRefl(specId, areaId, apCode, value) {
+  const key = `${specId}_${areaId}_${apCode}`;
+  if (!S.sdata[key]) S.sdata[key] = {};
+  S.sdata[key].reflection = value;
+}
+
+function saveDomain(domainId, apCode) {
+  showToast('Assessment saved successfully');
+  updateDashboard();
+}
+
+function saveSpec(specId, areaId, apCode) {
+  showToast('Specialization assessment saved');
+  updateDashboard();
+}
+
+function clearDomain(domainId, apCode) {
+  delete S.data[domainId+'_'+apCode];
+  showView(domainId);
+  updateDashboard();
+  showToast('Assessment cleared');
+}
+
+function selectSpec(specId) {
+  S.spec = specId;
+  document.querySelectorAll('.spec-opt').forEach(o => o.classList.remove('sel'));
+  document.getElementById('sopt-'+specId)?.classList.add('sel');
+  const spec = SPECS[specId];
+  document.getElementById('hdr-spec').textContent = spec.short;
+  document.getElementById('sb-spec-lbl').textContent = spec.short;
+  updateDashboard();
+  showToast(`Specialization set: ${spec.name}`);
+}
+
+function updateProfile() {
+  const name = document.getElementById('inp-name')?.value || 'Student Name';
+  S.name = name;
+  document.getElementById('hdr-name').textContent = name || 'Student Name';
+}
+
+function updateWC(taId, wcId) {
+  const ta = document.getElementById(taId);
+  const wc = document.getElementById(wcId);
+  if (!ta || !wc) return;
+  const words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+  wc.textContent = words + ' words';
+  wc.className = 'wc' + (words >= 50 ? ' wc-ok' : '');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  updateDashboard();
+});
+</script>
+</body>
+</html>
